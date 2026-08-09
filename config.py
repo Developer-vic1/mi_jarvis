@@ -22,18 +22,19 @@ MODELO_VOZ = os.path.join(MODELOS_VOZ_DIR, "es_ES-davefx-medium.onnx")
 SAMPLE_RATE_VOZ = 22050          # Hz del modelo Piper es_ES-davefx-medium
 
 # ─────────────────────────────────────────────────────────────────────────────
-# RECONOCIMIENTO DE VOZ
+# RECONOCIMIENTO DE VOZ Y MICRÓFONO
 # ─────────────────────────────────────────────────────────────────────────────
 IDIOMA_STR = "es-ES"
 TIMEOUT_ESCUCHA = 5              # segundos esperando que el usuario hable
 PHRASE_TIME_LIMIT = 12           # segundos máximos de una frase
 AJUSTE_RUIDO_DURATION = 0.5      # segundos para calibrar ruido (mejorado de 1s)
+MICROPHONE_DEVICE = os.getenv("MICROPHONE_DEVICE", None)  # Nombre o índice explícito de micrófono físico
 
 # ─────────────────────────────────────────────────────────────────────────────
 # SESIÓN CONVERSACIONAL
 # ─────────────────────────────────────────────────────────────────────────────
 TIMEOUT_SESION = 30              # segundos de inactividad antes de volver a reposo
-WAKE_WORDS = ["jarvis", "oye jarvis", "hey jarvis", "eh jarvis"]
+WAKE_WORDS = ["jarvis", "oye jarvis", "hey jarvis", "eh jarvis", "yarvis", "jarbi", "xarvis", "harvis", "yarbi", "jarbis"]
 SLEEP_WORDS = ["descansa", "hasta luego", "bye", "adiós", "apagar sistema",
                "desconectar", "salir", "apágate"]
 

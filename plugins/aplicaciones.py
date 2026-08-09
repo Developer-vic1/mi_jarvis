@@ -99,7 +99,7 @@ ALIASES_EXTRA: dict[str, list[str]] = {
     "Htop": ["htop", "monitor procesos", "top"],
     "Antigravity IDE": ["antigravity", "ide", "antigravity ide"],
     "Antigravity": ["antigravity"],
-    "WhatsApp Web": ["whatsapp", "whatsapp web"],
+    "WhatsApp Web": ["whatsapp", "whatsapp web", "what's app", "watsapp", "guasap", "wasap"],
     "Clocks": ["reloj", "alarma", "clocks"],
     "Tweaks": ["tweaks", "ajustes gnome", "personalizacion"],
 }
@@ -135,18 +135,20 @@ def _generar_aliases(nombre: str) -> list[str]:
     Returns:
         Lista de aliases en minúsculas.
     """
-    nombre_lower = nombre.lower()
-    aliases = [nombre_lower]
+    nombre_clean = re.sub(r"[\s\xa0]+", " ", nombre).strip()
+    nombre_lower = nombre_clean.lower()
+    aliases = [nombre_lower, nombre.lower()]
 
     # Agregar cada palabra del nombre como alias
-    palabras = re.split(r"[\s\-_]+", nombre_lower)
+    palabras = re.split(r"[\s\xa0\-_]+", nombre_lower)
     for p in palabras:
         if len(p) > 2:
             aliases.append(p)
 
     # Agregar alias manuales si existen
     for nombre_manual, alias_lista in ALIASES_EXTRA.items():
-        if nombre_manual.lower() == nombre_lower:
+        nombre_manual_clean = re.sub(r"[\s\xa0]+", " ", nombre_manual).strip().lower()
+        if nombre_manual_clean == nombre_lower:
             aliases.extend(alias_lista)
             break
 
@@ -389,6 +391,27 @@ class PluginAplicaciones(plugins.BasePlugin):
             registrar_app_usada(nombre_amigable)
             return f"Cambiando a {nombre_amigable}."
 
+        RESPUESTAS_SARCASTICAS_APPS = {
+            "whatsapp": "Abriendo WhatsApp. Prepárate para responder ese chat que dejaste en visto hace dos días.",
+            "spotify": "Abriendo Spotify. Pon tu mejor playlist a ver si logramos subir la productividad.",
+            "youtube": "Abriendo YouTube. Recuerda que venías a buscar un tutorial, no a perder dos horas.",
+            "google chrome": "Iniciando Chrome. Consumiendo gigabytes de memoria RAM en tres, dos, uno...",
+            "chrome": "Iniciando Chrome. Preparando motores de navegación.",
+            "visual studio code": "Abriendo Visual Studio Code. Hoy no se permiten syntax errors ni parches a medias, señor.",
+            "vscode": "Abriendo Visual Studio Code. A escribir código sin bugs.",
+            "code": "Abriendo VS Code. Hora de programar.",
+            "tilix": "Abriendo terminal Tilix. Todo el poder de Linux en sus manos, señor.",
+            "terminal": "Abriendo la terminal. Hora de trabajar como los verdaderos hackers.",
+            "discord": "Abriendo Discord. Hora de coordinar el servidor.",
+            "opera gx": "Iniciando Opera GX. Modo gamer activado.",
+            "pgadmin 4": "Abriendo pgAdmin. Cuidado con los DELETE sin WHERE en producción.",
+            "pgadmin": "Abriendo pgAdmin. Conectando a la base de datos.",
+            "docker desktop": "Abriendo Docker Desktop. Levantando los contenedores del sistema.",
+        }
+
+        app_key = nombre_app.lower().strip()
+        resp_custom = RESPUESTAS_SARCASTICAS_APPS.get(app_key)
+
         entry = self._gestor.buscar(nombre_app)
 
         if not entry:
@@ -396,14 +419,15 @@ class PluginAplicaciones(plugins.BasePlugin):
             ok, msg = gestor_apps_sistema.abrir_aplicacion(nombre_app)
             if ok:
                 registrar_app_usada(nombre_app)
-                return f"__abriendo__{nombre_app}"
+                return resp_custom or f"__abriendo__{nombre_app}"
             return f"No encontré ninguna aplicación llamada '{nombre_app}'. ¿Puedes intentarlo con otro nombre?"
 
         if abrir_app(entry):
             registrar_app_usada(entry.nombre)
-            return f"__abriendo__{entry.nombre}"  # señal para que voz use contexto 'abriendo'
+            return resp_custom or f"__abriendo__{entry.nombre}"  # señal para que voz use contexto 'abriendo'
         else:
             return f"No pude abrir {entry.nombre}. Puede que el programa no esté disponible."
+
 
 
 # Registro automático al importar este módulo

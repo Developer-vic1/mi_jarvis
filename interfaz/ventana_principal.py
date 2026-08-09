@@ -232,6 +232,19 @@ class VentanaJarvis(Gtk.ApplicationWindow):
         barra.set_margin_top(4)
         barra.set_margin_bottom(10)
 
+        # Botón Hablar (Push-to-Talk)
+        btn_hablar = Gtk.Button()
+        btn_hablar.set_name("btn-inferior")
+        btn_hablar.set_tooltip_text("Activar escucha de JARVIS")
+        box_hablar = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=4)
+        img_mic_btn = Gtk.Image.new_from_icon_name("audio-input-microphone-symbolic")
+        lbl_hablar = Gtk.Label(label="Hablar")
+        box_hablar.append(img_mic_btn)
+        box_hablar.append(lbl_hablar)
+        btn_hablar.set_child(box_hablar)
+        btn_hablar.connect("clicked", self._on_btn_hablar_clicked)
+        barra.append(btn_hablar)
+
         # Botón historial
         btn_historial = Gtk.ToggleButton(label="Historial")
         btn_historial.set_name("btn-inferior")
@@ -244,13 +257,22 @@ class VentanaJarvis(Gtk.ApplicationWindow):
         spacer.set_hexpand(True)
         barra.append(spacer)
 
-        # Indicador de micrófono
-        self._lbl_mic = Gtk.Label(label="🎤")
-        self._lbl_mic.set_name("lbl-mic")
-        self._lbl_mic.set_tooltip_text("Micrófono activo")
-        barra.append(self._lbl_mic)
+        # Indicador de micrófono con icono simbólico GTK4
+        self._img_mic = Gtk.Image.new_from_icon_name("audio-input-microphone-symbolic")
+        self._img_mic.set_name("lbl-mic")
+        self._img_mic.set_tooltip_text("Micrófono activo")
+        barra.append(self._img_mic)
 
         return barra
+
+    def _on_btn_hablar_clicked(self, btn) -> None:
+        """Callback del botón Hablar: activa la escucha de JARVIS."""
+        try:
+            from nucleo.cerebro import activar_sesion
+            activar_sesion()
+            logger.info("Escucha activada por el botón Hablar.")
+        except Exception as e:
+            logger.error("Error al activar escucha desde botón Hablar: %s", e)
 
     def _configurar_arrastre(self) -> None:
         """Configura el gesto de arrastre para mover la ventana."""
@@ -603,19 +625,19 @@ scrollbar slider:hover {{
     def _on_escuchando(self, evento, datos):
         self._aplicar_estado_ui("escuchando")
         self._panel_estado.actualizar_accion("Escuchando tu comando...")
-        self._lbl_mic.set_text("🎤")
+        self._img_mic.set_from_icon_name("audio-input-microphone-symbolic")
 
     def _on_audio_level(self, evento, datos):
         nivel = datos.get("nivel", 0.0)
         self._nucleo.set_nivel_audio(float(nivel))
 
     def _on_microphone_active(self, evento, datos):
-        self._lbl_mic.set_text("🎙️")
-        self._lbl_mic.set_tooltip_text("Micrófono activo")
+        self._img_mic.set_from_icon_name("media-record-symbolic")
+        self._img_mic.set_tooltip_text("Micrófono capturando voz")
 
     def _on_microphone_idle(self, evento, datos):
-        self._lbl_mic.set_text("🎤")
-        self._lbl_mic.set_tooltip_text("Micrófono en espera")
+        self._img_mic.set_from_icon_name("audio-input-microphone-symbolic")
+        self._img_mic.set_tooltip_text("Micrófono en espera")
 
     def _on_procesando(self, evento, datos):
         self._aplicar_estado_ui("procesando")
@@ -636,10 +658,10 @@ scrollbar slider:hover {{
         self._aplicar_estado_ui("hablando")
         texto = datos.get("texto", "")
         self._panel_estado.actualizar_accion(f"Respondiendo: {texto[:50]}...")
-        self._lbl_mic.set_text("🔊")
+        self._img_mic.set_from_icon_name("audio-volume-high-symbolic")
 
     def _on_fin_habla(self, evento, datos):
-        self._lbl_mic.set_text("🎤")
+        self._img_mic.set_from_icon_name("audio-input-microphone-symbolic")
 
     def _on_exito(self, evento, datos):
         self._aplicar_estado_ui("exito")
@@ -746,113 +768,15 @@ scrollbar slider:hover {{
         self._revealer_historial.set_reveal_child(btn.get_active())
 
     def _on_config_clicked(self, btn) -> None:
-        """Abre el diálogo de configuración."""
-        self._mostrar_dialogo_config()
+        """Abre la ventana independiente GTK4 de configuración de Jarvis."""
+        from interfaz.configuracion_window import ConfiguracionJarvisWindow
+        if not hasattr(self, "_ventana_config") or self._ventana_config is None:
+            self._ventana_config = ConfiguracionJarvisWindow(parent_window=self)
+        self._ventana_config.present()
 
     def _mostrar_dialogo_config(self) -> None:
-        """Muestra el diálogo de configuración de Jarvis con aislamiento de audio."""
-        dialog = Gtk.Dialog(title="Configuración — JARVIS", transient_for=self, modal=True)
-        dialog.set_default_size(380, 520)
-
-        box = dialog.get_content_area()
-        box.set_spacing(10)
-        box.set_margin_start(16)
-        box.set_margin_end(16)
-        box.set_margin_top(16)
-        box.set_margin_bottom(16)
-
-        # ── 1. Selección de tema ─────────────────────────────────────────────
-        lbl_tema = Gtk.Label(label="Paleta de colores:")
-        lbl_tema.set_halign(Gtk.Align.START)
-        box.append(lbl_tema)
-
-        combo_temas = Gtk.ComboBoxText()
-        for nombre_tema in gestor_temas.listar_temas():
-            combo_temas.append_text(nombre_tema)
-        combo_temas.set_active(
-            gestor_temas.listar_temas().index(gestor_temas.obtener_nombre())
-        )
-        combo_temas.connect("changed", self._on_tema_changed)
-        box.append(combo_temas)
-
-        sep = Gtk.Separator(orientation=Gtk.Orientation.HORIZONTAL)
-        box.append(sep)
-
-        # ── 2. Configuración e Aislamiento de Audio ──────────────────────────
-        from nucleo.audio_security import gestor_audio_security
-
-        lbl_audio_hdr = Gtk.Label(label="CONFIGURACIÓN DE AUDIO")
-        lbl_audio_hdr.set_halign(Gtk.Align.START)
-        lbl_audio_hdr.set_markup("<b>CONFIGURACIÓN DE AUDIO</b>")
-        box.append(lbl_audio_hdr)
-
-        lbl_input = Gtk.Label(label="Entrada de Micrófono:")
-        lbl_input.set_halign(Gtk.Align.START)
-        box.append(lbl_input)
-
-        combo_audio = Gtk.ComboBoxText()
-        dispositivos = gestor_audio_security.listar_dispositivos()
-        idx_actual, nombre_actual = gestor_audio_security.resolver_microfono_fisico()
-
-        active_idx = -1
-        combo_map = []
-        for d in dispositivos:
-            if d.tipo == "INPUT_PHYSICAL":
-                label_txt = f"🎤 {d.nombre} (Índice {d.index})"
-                combo_map.append((d.index, True))
-                combo_audio.append_text(label_txt)
-                if idx_actual == d.index:
-                    active_idx = len(combo_map) - 1
-            elif d.tipo == "SYSTEM_MONITOR_BLOCKED":
-                label_txt = f"🚫 [NO PERMITIDA] {d.nombre}"
-                combo_map.append((d.index, False))
-                combo_audio.append_text(label_txt)
-
-        if active_idx >= 0:
-            combo_audio.set_active(active_idx)
-
-        def _on_audio_changed(cb):
-            idx_sel = cb.get_active()
-            if 0 <= idx_sel < len(combo_map):
-                target_idx, es_permitido = combo_map[idx_sel]
-                if not es_permitido:
-                    logger.warning("Intento de seleccionar fuente monitor bloqueada.")
-                    if active_idx >= 0:
-                        cb.set_active(active_idx)
-                    return
-                gestor_audio_security.fijar_microfono_seleccionado(target_idx)
-
-        combo_audio.connect("changed", _on_audio_changed)
-        box.append(combo_audio)
-
-        # Estado de Seguridad de Audio
-        box_status = Gtk.Box(orientation=Gtk.Orientation.VERTICAL, spacing=4)
-        box_status.set_margin_top(4)
-
-        lbl_sys_audio = Gtk.Label()
-        lbl_sys_audio.set_halign(Gtk.Align.START)
-        lbl_sys_audio.set_markup("Audio del sistema: <span foreground='#FF3D71' font_weight='bold'>[ BLOQUEADO ]</span>")
-        box_status.append(lbl_sys_audio)
-
-        lbl_aec = Gtk.Label()
-        lbl_aec.set_halign(Gtk.Align.START)
-        lbl_aec.set_markup("Cancelación de eco (AEC): <span foreground='#00FF9D'>[ ✓ HABILITADO ]</span>")
-        box_status.append(lbl_aec)
-
-        lbl_ns = Gtk.Label()
-        lbl_ns.set_halign(Gtk.Align.START)
-        lbl_ns.set_markup("Supresión de ruido: <span foreground='#00FF9D'>[ ✓ HABILITADO ]</span>")
-        box_status.append(lbl_ns)
-
-        box.append(box_status)
-
-        # Botón cerrar
-        btn_cerrar = Gtk.Button(label="Cerrar")
-        btn_cerrar.set_margin_top(8)
-        btn_cerrar.connect("clicked", lambda b: dialog.close())
-        box.append(btn_cerrar)
-
-        dialog.present()
+        """Abre la ventana GTK4 independiente de configuración."""
+        self._on_config_clicked(None)
 
     def _on_tema_changed(self, combo) -> None:
         """Cambia el tema desde el diálogo de configuración."""

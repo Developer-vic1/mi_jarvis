@@ -26,15 +26,15 @@ class PanelEstado(Gtk.Box):
     """
 
     ICONOS_ESTADO = {
-        "reposo":       ("😴", "REPOSO"),
-        "despertando":  ("⚡", "DESPERTANDO"),
-        "escuchando":   ("👂", "ESCUCHANDO"),
-        "procesando":   ("🧠", "PROCESANDO"),
-        "ejecutando":   ("⚙️", "EJECUTANDO"),
-        "hablando":     ("🔊", "HABLANDO"),
-        "exito":        ("✓", "ÉXITO"),
-        "error":        ("✗", "ERROR"),
-        "esperando":    ("⏳", "ESPERANDO"),
+        "reposo":       ("night-light-symbolic", "REPOSO"),
+        "despertando":  ("dialog-information-symbolic", "DESPERTANDO"),
+        "escuchando":   ("audio-input-microphone-symbolic", "ESCUCHANDO"),
+        "procesando":   ("process-working-symbolic", "PROCESANDO"),
+        "ejecutando":   ("system-run-symbolic", "EJECUTANDO"),
+        "hablando":     ("audio-volume-high-symbolic", "HABLANDO"),
+        "exito":        ("emblem-ok-symbolic", "ÉXITO"),
+        "error":        ("dialog-error-symbolic", "ERROR"),
+        "esperando":    ("dialog-warning-symbolic", "ESPERANDO"),
     }
 
     COLORES_ESTADO = {

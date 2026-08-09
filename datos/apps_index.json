@@ -1,5 +1,5 @@
 {
-  "generado_en": 1786076857.6381931,
+  "generado_en": 1786091192.2386637,
   "apps": [
     {
       "nombre": "Antigravity",
@@ -14,9 +14,9 @@
       "nombre": "auto-cpufreq",
       "exec_cmd": "auto-cpufreq-gtk",
       "aliases": [
+        "cpufreq",
         "auto",
-        "auto-cpufreq",
-        "cpufreq"
+        "auto-cpufreq"
       ],
       "icono": "auto-cpufreq",
       "categorias": "System;"
@@ -25,10 +25,10 @@
       "nombre": "Tilix",
       "exec_cmd": "tilix",
       "aliases": [
-        "tilix",
-        "consola",
         "tilix terminal",
-        "terminal"
+        "tilix",
+        "terminal",
+        "consola"
       ],
       "icono": "com.gexperts.Tilix",
       "categorias": "System;TerminalEmulator;X-GNOME-Utilities;"
@@ -37,9 +37,9 @@
       "nombre": "Extension Manager",
       "exec_cmd": "extension-manager %U",
       "aliases": [
+        "extension",
         "extension manager",
-        "manager",
-        "extension"
+        "manager"
       ],
       "icono": "com.mattjakeman.ExtensionManager",
       "categorias": "GTK;Utility"
@@ -48,8 +48,8 @@
       "nombre": "Warp",
       "exec_cmd": "warp-terminal %U",
       "aliases": [
-        "warp terminal",
-        "warp"
+        "warp",
+        "warp terminal"
       ],
       "icono": "dev.warp.Warp",
       "categorias": "System;TerminalEmulator;"
@@ -58,10 +58,10 @@
       "nombre": "ImageMagick (color depth=q16)",
       "exec_cmd": "/usr/bin/display-im6.q16 -nostdin %F",
       "aliases": [
-        "depth=q16)",
-        "imagemagick",
         "imagemagick (color depth=q16)",
-        "(color"
+        "(color",
+        "depth=q16)",
+        "imagemagick"
       ],
       "icono": "display-im6.q16",
       "categorias": "Graphics;"
@@ -70,10 +70,10 @@
       "nombre": "Docker Desktop",
       "exec_cmd": "/opt/docker-desktop/bin/docker-desktop",
       "aliases": [
-        "desktop",
-        "contenedores",
         "docker",
-        "docker desktop"
+        "docker desktop",
+        "contenedores",
+        "desktop"
       ],
       "icono": "/opt/docker-desktop/share/icon.original.png",
       "categorias": "Development;"
@@ -93,8 +93,8 @@
       "nombre": "Startup Applications",
       "exec_cmd": "gnome-session-properties",
       "aliases": [
-        "applications",
         "startup applications",
+        "applications",
         "startup"
       ],
       "icono": "session-properties",
@@ -104,12 +104,12 @@
       "nombre": "GNOME System Monitor",
       "exec_cmd": "gnome-system-monitor",
       "aliases": [
-        "gnome monitor",
-        "system",
+        "procesos",
         "monitor",
         "gnome",
+        "system",
         "gnome system monitor",
-        "procesos"
+        "gnome monitor"
       ],
       "icono": "org.gnome.SystemMonitor",
       "categorias": "GNOME;GTK;System;Monitor;"
@@ -118,11 +118,11 @@
       "nombre": "Google Chrome",
       "exec_cmd": "/usr/bin/google-chrome-stable %U",
       "aliases": [
-        "chrome",
+        "google",
         "chromium",
-        "google chrome",
         "navegador",
-        "google"
+        "chrome",
+        "google chrome"
       ],
       "icono": "google-chrome",
       "categorias": "Network;WebBrowser;"
@@ -142,9 +142,9 @@
       "nombre": "Input Method",
       "exec_cmd": "im-config",
       "aliases": [
+        "method",
         "input method",
-        "input",
-        "method"
+        "input"
       ],
       "icono": "input-keyboard",
       "categorias": "Settings"
@@ -162,10 +162,10 @@
       "nombre": "Advanced Network Configuration",
       "exec_cmd": "nm-connection-editor",
       "aliases": [
-        "advanced network configuration",
+        "network",
         "advanced",
-        "configuration",
-        "network"
+        "advanced network configuration",
+        "configuration"
       ],
       "icono": "preferences-system-network",
       "categorias": "GNOME;GTK;Settings;X-GNOME-NetworkSettings;X-GNOME-Utilities;"
@@ -174,10 +174,10 @@
       "nombre": "NVIDIA X Server Settings",
       "exec_cmd": "/usr/bin/nvidia-settings",
       "aliases": [
-        "nvidia",
         "server",
-        "nvidia x server settings",
-        "settings"
+        "settings",
+        "nvidia",
+        "nvidia x server settings"
       ],
       "icono": "nvidia-settings",
       "categorias": "System;Settings;"
@@ -187,8 +187,8 @@
       "exec_cmd": "opera-gx %U",
       "aliases": [
         "opera gx",
-        "navegador opera",
-        "opera"
+        "opera",
+        "navegador opera"
       ],
       "icono": "opera-gx",
       "categorias": "Network;WebBrowser;"
@@ -197,9 +197,9 @@
       "nombre": "IBus Preferences",
       "exec_cmd": "ibus-setup",
       "aliases": [
-        "ibus preferences",
+        "preferences",
         "ibus",
-        "preferences"
+        "ibus preferences"
       ],
       "icono": "ibus-setup",
       "categorias": "Settings;"
@@ -208,8 +208,8 @@
       "nombre": "Calculator",
       "exec_cmd": "gnome-calculator",
       "aliases": [
-        "calculadora",
-        "calculator"
+        "calculator",
+        "calculadora"
       ],
       "icono": "org.gnome.Calculator",
       "categorias": "GNOME;GTK;Utility;Calculator;"
@@ -236,12 +236,12 @@
       "nombre": "Document Viewer",
       "exec_cmd": "evince %U",
       "aliases": [
-        "viewer",
-        "document viewer",
+        "evince",
         "visor de documentos",
-        "document",
+        "document viewer",
         "pdf",
-        "evince"
+        "document",
+        "viewer"
       ],
       "icono": "org.gnome.Evince",
       "categorias": "GNOME;GTK;Office;Viewer;Graphics;2DGraphics;VectorGraphics;"
@@ -259,10 +259,10 @@
       "nombre": "Files",
       "exec_cmd": "nautilus --new-window %U",
       "aliases": [
-        "nautilus",
         "explorador",
+        "archivos",
         "files",
-        "archivos"
+        "nautilus"
       ],
       "icono": "org.gnome.Nautilus",
       "categorias": "GNOME;GTK;Utility;Core;FileManager;"
@@ -272,8 +272,8 @@
       "exec_cmd": "gnome-power-statistics",
       "aliases": [
         "power statistics",
-        "statistics",
-        "power"
+        "power",
+        "statistics"
       ],
       "icono": "org.gnome.PowerStats",
       "categorias": "GNOME;GTK;System;Monitor;"
@@ -282,8 +282,8 @@
       "nombre": "Settings",
       "exec_cmd": "gnome-control-center",
       "aliases": [
-        "ajustes",
         "settings",
+        "ajustes",
         "configuracion"
       ],
       "icono": "org.gnome.Settings",
@@ -293,9 +293,9 @@
       "nombre": "Software",
       "exec_cmd": "gnome-software %U",
       "aliases": [
+        "software",
         "tienda",
-        "gnome software",
-        "software"
+        "gnome software"
       ],
       "icono": "org.gnome.Software",
       "categorias": "GNOME;GTK;System;PackageManager;"
@@ -304,9 +304,9 @@
       "nombre": "System Monitor",
       "exec_cmd": "gnome-system-monitor",
       "aliases": [
-        "system",
-        "system monitor",
         "monitor del sistema",
+        "system monitor",
+        "system",
         "monitor"
       ],
       "icono": "org.gnome.SystemMonitor",
@@ -316,8 +316,8 @@
       "nombre": "Terminal",
       "exec_cmd": "gnome-terminal",
       "aliases": [
-        "consola gnome",
         "gnome terminal",
+        "consola gnome",
         "terminal gnome",
         "terminal"
       ],
@@ -328,11 +328,11 @@
       "nombre": "Text Editor",
       "exec_cmd": "gnome-text-editor %U",
       "aliases": [
-        "editor de texto",
+        "bloc de notas",
+        "editor",
         "text editor",
         "text",
-        "bloc de notas",
-        "editor"
+        "editor de texto"
       ],
       "icono": "org.gnome.TextEditor",
       "categorias": "GNOME;GTK;Utility;TextEditor;"
@@ -341,10 +341,10 @@
       "nombre": "Disk Usage Analyzer",
       "exec_cmd": "baobab %U",
       "aliases": [
-        "analyzer",
-        "disk",
         "usage",
-        "disk usage analyzer"
+        "disk usage analyzer",
+        "disk",
+        "analyzer"
       ],
       "icono": "org.gnome.baobab",
       "categorias": "GTK;GNOME;System;Filesystem;X-GNOME-Utilities;"
@@ -353,9 +353,9 @@
       "nombre": "Clocks",
       "exec_cmd": "gnome-clocks",
       "aliases": [
-        "alarma",
+        "reloj",
         "clocks",
-        "reloj"
+        "alarma"
       ],
       "icono": "org.gnome.clocks",
       "categorias": "GNOME;GTK;Utility;Clock;"
@@ -364,12 +364,12 @@
       "nombre": "Image Viewer",
       "exec_cmd": "eog %U",
       "aliases": [
-        "viewer",
-        "galeria",
         "fotos",
         "image",
         "image viewer",
-        "visor de imagenes"
+        "visor de imagenes",
+        "galeria",
+        "viewer"
       ],
       "icono": "org.gnome.eog",
       "categorias": "GNOME;GTK;Graphics;2DGraphics;RasterGraphics;Viewer;"
@@ -387,10 +387,10 @@
       "nombre": "Passwords and Keys",
       "exec_cmd": "seahorse %u",
       "aliases": [
-        "passwords",
+        "keys",
         "passwords and keys",
-        "and",
-        "keys"
+        "passwords",
+        "and"
       ],
       "icono": "org.gnome.seahorse.Application",
       "categorias": "GNOME;GTK;Security;Utility;DesktopSettings;X-XFCE-SettingsDialog;"
@@ -400,8 +400,8 @@
       "exec_cmd": "gnome-tweaks",
       "aliases": [
         "tweaks",
-        "personalizacion",
-        "ajustes gnome"
+        "ajustes gnome",
+        "personalizacion"
       ],
       "icono": "org.gnome.tweaks",
       "categorias": "GNOME;GTK;Settings;"
@@ -410,11 +410,11 @@
       "nombre": "pgAdmin 4",
       "exec_cmd": "/usr/pgadmin4/bin/pgadmin4",
       "aliases": [
+        "pg admin",
         "pgadmin 4",
-        "pgadmin",
         "postgres admin",
-        "base de datos",
-        "pg admin"
+        "pgadmin",
+        "base de datos"
       ],
       "icono": "pgadmin4",
       "categorias": "Application;Development;"
@@ -423,9 +423,9 @@
       "nombre": "Additional Drivers",
       "exec_cmd": "/usr/bin/software-properties-gtk --open-tab=4",
       "aliases": [
-        "additional drivers",
+        "drivers",
         "additional",
-        "drivers"
+        "additional drivers"
       ],
       "icono": "jockey",
       "categorias": "X-XFCE;GTK;Settings;HardwareSettings"
@@ -434,8 +434,8 @@
       "nombre": "Software & Updates",
       "exec_cmd": "software-properties-gtk",
       "aliases": [
-        "updates",
         "software & updates",
+        "updates",
         "software"
       ],
       "icono": "software-properties",
@@ -445,8 +445,8 @@
       "nombre": "Software Updater",
       "exec_cmd": "/usr/bin/update-manager",
       "aliases": [
-        "software updater",
         "updater",
+        "software updater",
         "software"
       ],
       "icono": "system-software-update",
@@ -474,9 +474,9 @@
       "nombre": "Antigravity IDE",
       "exec_cmd": "/usr/local/bin/antigravity-ide %U",
       "aliases": [
-        "antigravity ide",
         "antigravity",
-        "ide"
+        "ide",
+        "antigravity ide"
       ],
       "icono": "/opt/antigravity-ide/resources/app/resources/linux/code.png",
       "categorias": "Development;IDE;"
@@ -485,12 +485,26 @@
       "nombre": "WhatsApp Web",
       "exec_cmd": "/opt/google/chrome/google-chrome --profile-directory=Default --app-id=hnpfjngllnobngcgfapefoaidbinmjnm",
       "aliases": [
-        "whatsapp web",
         "web",
+        "watsapp",
+        "wasap",
+        "whatsapp web",
+        "guasap",
+        "whatsapp web",
+        "what's app",
         "whatsapp"
       ],
       "icono": "chrome-hnpfjngllnobngcgfapefoaidbinmjnm-Default",
       "categorias": ""
+    },
+    {
+      "nombre": "JARVIS",
+      "exec_cmd": "/home/victor/mi_jarvis/jarvis_launcher.sh",
+      "aliases": [
+        "jarvis"
+      ],
+      "icono": "/home/victor/mi_jarvis/jarvis_icon.svg",
+      "categorias": "Utility;AudioVideo;GTK;"
     }
   ]
 }

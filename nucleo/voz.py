@@ -14,7 +14,7 @@ import random
 import subprocess
 import logging
 import threading
-from typing import Optional
+from typing import Optional, Tuple
 
 from config import MODELO_VOZ, SAMPLE_RATE_VOZ
 from eventos.bus import bus, Eventos
@@ -24,6 +24,9 @@ logger = logging.getLogger("jarvis.voz")
 _tts_queue: "queue.Queue[Optional[str]]" = queue.Queue()
 _tts_worker: Optional[threading.Thread] = None
 _tts_lock = threading.Lock()
+_proc_lock = threading.Lock()
+_proc_piper: Optional[subprocess.Popen] = None
+_proc_aplay: Optional[subprocess.Popen] = None
 
 # ─────────────────────────────────────────────────────────────────────────────
 # POOL DE RESPUESTAS NATURALES
@@ -189,10 +192,62 @@ def _obtener_piper_cmd() -> str:
     return venv_piper if os.path.exists(venv_piper) else "piper"
 
 
+def interrumpir_tts() -> None:
+    """
+    Interrumpe la síntesis/reproducción TTS actual inmediatamente (Barge-in).
+
+    Acciones:
+    1. Vacía la cola de frases pendientes.
+    2. Cancela/mata los procesos activos `proc_piper` y `proc_aplay`.
+    3. Emite eventos de interrupción en EventBus.
+    """
+    global _proc_piper, _proc_aplay
+    logger.info("[Barge-In] Interrumpiendo reproducción TTS...")
+
+    # Vaciar cola de frases pendientes
+    with _tts_queue.mutex:
+        _tts_queue.queue.clear()
+
+    # Matar procesos de reproducción activos
+    with _proc_lock:
+        if _proc_piper and _proc_piper.poll() is None:
+            try:
+                _proc_piper.terminate()
+                _proc_piper.kill()
+            except Exception as e:
+                logger.debug("Error terminando piper: %s", e)
+            _proc_piper = None
+
+        if _proc_aplay and _proc_aplay.poll() is None:
+            try:
+                _proc_aplay.terminate()
+                _proc_aplay.kill()
+            except Exception as e:
+                logger.debug("Error terminando aplay: %s", e)
+            _proc_aplay = None
+
+    bus.emitir(Eventos.VOICE_INTERRUPTED, {"motivo": "barge_in"})
+    bus.emitir(Eventos.FIN_HABLA, {"texto": "interrumpido"})
+    bus.emitir(Eventos.VOICE_FINISHED, {"texto": "interrumpido"})
+    logger.info("[Barge-In] TTS interrumpido con éxito.")
+
+
+def esta_hablando_tts() -> bool:
+    """Devuelve True si el motor TTS está reproduciendo audio actualmente."""
+    with _proc_lock:
+        if _proc_piper and _proc_piper.poll() is None:
+            return True
+        if _proc_aplay and _proc_aplay.poll() is None:
+            return True
+    return not _tts_queue.empty()
+
+
 def _reproducir_tts(texto: str) -> None:
     """
     Sintetiza y reproduce una frase. Se ejecuta exclusivamente en el worker TTS.
     """
+    global _proc_piper, _proc_aplay
+
     print(f"\n🤖 Jarvis: {texto}")
     logger.info("TTS: %s", texto)
 
@@ -209,29 +264,32 @@ def _reproducir_tts(texto: str) -> None:
     try:
         piper_cmd = _obtener_piper_cmd()
 
-        # Piper: lee desde stdin, escribe PCM raw en stdout
-        proc_piper = subprocess.Popen(
-            [piper_cmd, "--model", MODELO_VOZ, "--output-raw"],
-            stdin=subprocess.PIPE,
-            stdout=subprocess.PIPE,
-            stderr=subprocess.DEVNULL,
-        )
+        with _proc_lock:
+            # Piper: lee desde stdin, escribe PCM raw en stdout
+            _proc_piper = subprocess.Popen(
+                [piper_cmd, "--model", MODELO_VOZ, "--output-raw"],
+                stdin=subprocess.PIPE,
+                stdout=subprocess.PIPE,
+                stderr=subprocess.DEVNULL,
+            )
 
-        # aplay: lee PCM raw desde stdin y lo reproduce
-        proc_aplay = subprocess.Popen(
-            ["aplay", "-r", str(SAMPLE_RATE_VOZ), "-f", "S16_LE", "-t", "raw", "-"],
-            stdin=proc_piper.stdout,
-            stdout=subprocess.DEVNULL,
-            stderr=subprocess.DEVNULL,
-        )
+            # aplay: lee PCM raw desde stdin y lo reproduce
+            _proc_aplay = subprocess.Popen(
+                ["aplay", "-r", str(SAMPLE_RATE_VOZ), "-f", "S16_LE", "-t", "raw", "-"],
+                stdin=_proc_piper.stdout,
+                stdout=subprocess.DEVNULL,
+                stderr=subprocess.DEVNULL,
+            )
 
         # Enviar texto a piper y esperar
-        if proc_piper.stdin:
-            proc_piper.stdin.write(texto.encode("utf-8"))
-            proc_piper.stdin.close()
+        if _proc_piper and _proc_piper.stdin:
+            _proc_piper.stdin.write(texto.encode("utf-8"))
+            _proc_piper.stdin.close()
 
-        proc_piper.wait()
-        proc_aplay.wait()
+        if _proc_piper:
+            _proc_piper.wait()
+        if _proc_aplay:
+            _proc_aplay.wait()
 
     except FileNotFoundError as e:
         logger.error("No se encontró el ejecutable requerido para TTS: %s", e)
@@ -240,6 +298,9 @@ def _reproducir_tts(texto: str) -> None:
         logger.error("Error en TTS: %s", e)
         bus.emitir(Eventos.ERROR, {"mensaje": f"Error en TTS: {e}"})
     finally:
+        with _proc_lock:
+            _proc_piper = None
+            _proc_aplay = None
         # Siempre notificar que terminó de hablar
         bus.emitir(Eventos.FIN_HABLA, {"texto": texto})
         bus.emitir(Eventos.VOICE_FINISHED, {"texto": texto})
@@ -309,21 +370,57 @@ def hablar_contexto(contexto: str, sufijo: Optional[str] = None) -> None:
     """
     Habla una frase aleatoria del contexto especificado,
     opcionalmente concatenando un sufijo informativo.
-
-    Args:
-        contexto: Clave del grupo de frases.
-        sufijo: Texto adicional a añadir tras la frase aleatoria.
-
-    Ejemplo:
-        hablar_contexto("abriendo", "Google Chrome")
-        → "Iniciando Google Chrome."
     """
     frase = frase_aleatoria(contexto)
     if sufijo:
-        # Quitar el punto final antes de añadir el sufijo
         if frase.endswith("."):
             frase = frase[:-1]
         texto = f"{frase} {sufijo}."
     else:
         texto = frase
     hablar(texto)
+
+
+def generar_saludo_dinamico(clima_info: Optional[Tuple[float, str]] = None) -> str:
+    """
+    Genera un saludo inicial elegante y contextualizado con fecha, hora y clima.
+
+    Args:
+        clima_info: Tupla (temperatura_celsius, descripcion_clima) o None.
+
+    Returns:
+        Frase completa de saludo dinámico.
+    """
+    import datetime
+
+    now = datetime.datetime.now()
+    dias = ["lunes", "martes", "miércoles", "jueves", "viernes", "sábado", "domingo"]
+    meses = [
+        "enero", "febrero", "marzo", "abril", "mayo", "junio",
+        "julio", "agosto", "septiembre", "octubre", "noviembre", "diciembre"
+    ]
+
+    dia_nombre = dias[now.weekday()]
+    mes_nombre = meses[now.month - 1]
+    hora_str = now.strftime("%H:%M")
+
+    hora = now.hour
+    if 5 <= hora < 12:
+        saludo_inicial = "Buenos días, señor."
+        momento = "de la mañana"
+    elif 12 <= hora < 19:
+        saludo_inicial = "Buenas tardes, señor."
+        momento = "de la tarde"
+    else:
+        saludo_inicial = "Buenas noches, señor."
+        momento = "de la noche"
+
+    saludo_base = f"{saludo_inicial} Son las {hora_str} {momento}, del día {now.day} de {mes_nombre} de {now.year}."
+
+    if clima_info:
+        temp, desc = clima_info
+        saludo_clima = f"La temperatura actual es de {int(round(temp))} grados con {desc}."
+    else:
+        saludo_clima = "No pude consultar el clima en este momento, pero todos mis sistemas están listos."
+
+    return f"{saludo_base} {saludo_clima} ¿En qué puedo ayudarle?"

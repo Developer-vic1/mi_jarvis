@@ -71,14 +71,13 @@ class Escuchador:
         """
         Escucha el micrófono físico y devuelve el texto reconocido.
 
-        Auto-descarta captura si JARVIS está hablando (previene auto-escucha por TTS).
+        Si JARVIS está hablando (TTS activo), ejecuta una escucha ligera de 
+        detección de wake word ("Jarvis") para permitir interrupción (Barge-In).
 
         Returns:
             Texto reconocido en minúsculas, o None.
         """
-        if gestor_audio_security.esta_mic_pausado_por_tts():
-            logger.debug("Escucha pausada: JARVIS está hablando mediante TTS.")
-            return None
+        esta_hablando = gestor_audio_security.esta_mic_pausado_por_tts()
 
         idx, nombre = gestor_audio_security.resolver_microfono_fisico()
         if idx is None:
@@ -93,24 +92,42 @@ class Escuchador:
 
         try:
             with sr.Microphone(device_index=idx) as origen:
-                print(f"[👂 Escuchando en '{nombre}'...]")
-                audio = self._reconocedor.listen(
-                    origen,
-                    timeout=TIMEOUT_ESCUCHA,
-                    phrase_time_limit=PHRASE_TIME_LIMIT,
-                )
+                if esta_hablando:
+                    # Canal ligero Barge-in mientras TTS habla
+                    audio = self._reconocedor.listen(
+                        origen,
+                        timeout=1.5,
+                        phrase_time_limit=3,
+                    )
+                else:
+                    print(f"[👂 Escuchando en '{nombre}'...]")
+                    audio = self._reconocedor.listen(
+                        origen,
+                        timeout=TIMEOUT_ESCUCHA,
+                        phrase_time_limit=PHRASE_TIME_LIMIT,
+                    )
 
-            # Volver a verificar si empezó a hablar TTS durante el grabado
-            if gestor_audio_security.esta_mic_pausado_por_tts():
-                logger.debug("Audio grabado ignorado: TTS se activó durante la captura.")
-                return None
-
-            print("[⚙️  Procesando audio...]")
             texto = self._reconocedor.recognize_google(
                 audio, language=IDIOMA_STR
             )
             texto = texto.strip().lower()
             logger.info("Texto reconocido: '%s'", texto)
+
+            # Si JARVIS estaba hablando y se detecta "jarvis" o palabra de parada -> BARGE-IN
+            from config import WAKE_WORDS
+            variantes_interrupcion = WAKE_WORDS + ["jarbi", "yarvis", "xarvis", "parar", "silencio", "cancela"]
+            es_interrupcion = any(w in texto for w in variantes_interrupcion)
+
+            if esta_hablando:
+                if es_interrupcion:
+                    from nucleo.voz import interrumpir_tts
+                    interrumpir_tts()
+                    logger.info("[Barge-in] Interrupción activada por el usuario durante habla TTS: '%s'", texto)
+                    return "jarvis"
+                else:
+                    # Ignorar audio ambiental/propia voz de jarvis si no es la wake word
+                    return None
+
             return texto
 
         except sr.WaitTimeoutError:

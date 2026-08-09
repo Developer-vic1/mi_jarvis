@@ -426,8 +426,8 @@ class NucleoVisual(Gtk.DrawingArea):
             # ── 3. Anillos de energía ────────────────────────────────────────────
             self._dibujar_anillos(cr, cx, cy, r, cr_r, cr_g, cr_b)
 
-            # ── 4. Conexiones tipo red neuronal (PROCESANDO / EJECUTANDO) ───────
-            if self._estado in (self.ESTADO_PROCESANDO, self.ESTADO_EJECUTANDO, self.ESTADO_DESPERTANDO):
+            # ── 4. Conexiones tipo red neuronal ("neuronas trabajando") ──────────
+            if self._estado in (self.ESTADO_PROCESANDO, self.ESTADO_EJECUTANDO, self.ESTADO_DESPERTANDO, self.ESTADO_ESCUCHANDO, self.ESTADO_HABLANDO):
                 self._dibujar_red_neural(cr, cx, cy, r, cr_r, cr_g, cr_b)
 
             # ── 5. Partículas orbitales ──────────────────────────────────────────
@@ -447,7 +447,9 @@ class NucleoVisual(Gtk.DrawingArea):
             logger.error("Error en _dibujar NucleoVisual: %s", e)
 
     def _dibujar_red_neural(self, cr, cx, cy, r, cr_r, cr_g, cr_b):
-        """Dibuja conexiones de energía tipo red neuronal entre partículas cercanas."""
+        """
+        Dibuja una red neuronal viva con nodos sinápticos e impulsos eléctricos dinámicos.
+        """
         diam = min(cx * 2, cy * 2)
         coords = []
         for p in self._particulas:
@@ -455,21 +457,43 @@ class NucleoVisual(Gtk.DrawingArea):
             py = p.y * diam - (diam / 2 - cy)
             coords.append((px, py, p.alpha * p.vida))
 
-        max_dist_sq = (r * 0.45) ** 2
-        cr.set_line_width(0.8)
+        max_dist_sq = (r * 0.48) ** 2
+        t = time.time()
+
+        # Conexiones sinápticas (axones/dendritas)
         for i in range(len(coords)):
             x1, y1, a1 = coords[i]
-            for j in range(i + 1, min(i + 6, len(coords))):
+            for j in range(i + 1, min(i + 7, len(coords))):
                 x2, y2, a2 = coords[j]
                 dist_sq = (x2 - x1) ** 2 + (y2 - y1) ** 2
                 if dist_sq < max_dist_sq:
+                    dist = math.sqrt(dist_sq)
                     factor = 1.0 - (dist_sq / max_dist_sq)
-                    alpha_linea = factor * min(a1, a2) * self._intensidad * 0.6
+                    alpha_linea = factor * min(a1, a2) * self._intensidad * 0.7
                     if alpha_linea > 0.03:
+                        # Axón base
+                        cr.set_line_width(1.0)
                         cr.set_source_rgba(cr_r, cr_g, cr_b, alpha_linea)
                         cr.move_to(x1, y1)
                         cr.line_to(x2, y2)
                         cr.stroke()
+
+                        # Impulso sináptico en viaje
+                        fase_impulso = ((t * 2.5 + (x1 + y1) * 0.01) % 1.0)
+                        ix = x1 + (x2 - x1) * fase_impulso
+                        iy = y1 + (y2 - y1) * fase_impulso
+                        cr.set_source_rgba(1.0, 1.0, 1.0, alpha_linea * 0.9)
+                        cr.arc(ix, iy, 1.8, 0, 2 * math.pi)
+                        cr.fill()
+
+            # Nodo neuronal (cuerpo celular)
+            cr.set_source_rgba(cr_r, cr_g, cr_b, a1 * self._intensidad * 0.8)
+            cr.arc(x1, y1, 2.5, 0, 2 * math.pi)
+            cr.fill()
+            cr.set_source_rgba(1.0, 1.0, 1.0, a1 * self._intensidad * 0.9)
+            cr.arc(x1, y1, 1.0, 0, 2 * math.pi)
+            cr.fill()
+
 
     def _dibujar_resplandor(self, cr, cx, cy, r, cr_r, cr_g, cr_b):
         """Dibuja el halo de resplandor exterior."""

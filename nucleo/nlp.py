@@ -25,6 +25,13 @@ logger = logging.getLogger("jarvis.nlp")
 # Palabras que suelen malescribirse o malescucharse. Se aplican antes del NLP.
 # ─────────────────────────────────────────────────────────────────────────────
 CORRECCIONES_FONETICAS: dict[str, str] = {
+    # Variantes de activación de Jarvis
+    "yarvis": "jarvis",
+    "jarbi": "jarvis",
+    "xarvis": "jarvis",
+    "yarbi": "jarvis",
+    "harvis": "jarvis",
+    "yarvis,": "jarvis",
     # Aplicaciones
     "doker": "docker",
     "dóker": "docker",
@@ -489,7 +496,13 @@ def extraer_intencion(texto: str) -> tuple[Optional[str], float]:
     Returns:
         Tupla (intención, confianza). Intención es None si no se detecta.
     """
+    from config import WAKE_WORDS
+    texto_norm = texto.lower().strip()
+    if texto_norm in WAKE_WORDS or texto_norm in ["jarvis", "yarvis", "jarbi", "xarvis", "harvis"]:
+        return None, 0.0
+
     # 1. Búsqueda exacta nivel por nivel de prioridad
+
     for nivel in NIVELES_PRIORIDAD:
         frases_nivel = [
             frase for intencion in nivel
@@ -692,6 +705,17 @@ def analizar(texto_crudo: str) -> ResultadoNLP:
     """
     texto_norm = normalizar(texto_crudo)
     texto_corr = corregir_fonetico(texto_norm)
+
+    from config import WAKE_WORDS
+    if texto_corr in WAKE_WORDS or texto_norm in WAKE_WORDS or texto_corr in ["jarvis", "yarvis", "jarbi", "xarvis", "harvis"]:
+        return ResultadoNLP(
+            texto_original=texto_crudo,
+            texto_normalizado=texto_corr,
+            intencion=None,
+            confianza=0.0,
+            entidades={},
+        )
+
     intencion, confianza = extraer_intencion(texto_corr)
     entidades = extraer_entidades(texto_corr, intencion)
 

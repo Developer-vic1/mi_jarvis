@@ -135,11 +135,15 @@ def iniciar_jarvis_app(modo_demo: bool = False) -> int:
     app = AppJarvis(modo_demo=modo_demo)
     _app_ref.append(app)
 
-    # Saludo inicial en hilo separado (NO bloquear GTK)
+    # Saludo inicial dinámico con clima en hilo separado (NO bloquear GTK)
     def saludo_inicial() -> None:
         import time
-        time.sleep(1.5)  # Esperar a que la ventana aparezca
-        hablar(frase_aleatoria("saludo"))
+        from servicios.clima import obtener_clima_actual
+        from nucleo.voz import generar_saludo_dinamico
+        time.sleep(1.0)  # Esperar a que aparezca la ventana GTK
+        clima = obtener_clima_actual(timeout=1.8)
+        saludo = generar_saludo_dinamico(clima)
+        hablar(saludo)
 
     threading.Thread(target=saludo_inicial, daemon=True, name="SaludoJarvis").start()
 

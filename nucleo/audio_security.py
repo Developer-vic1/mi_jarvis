@@ -224,7 +224,19 @@ class GestorSeguridadAudio:
             logger.error("[Audio] Se rehúsa explícitamente el uso de fuentes monitor/audio del sistema.")
             return None, None
 
-        # 1. Si hay preferencia del usuario, verificar si sigue siendo física
+        # 0. Si MICROPHONE_DEVICE está configurado explícitamente en config.py / entorno
+        try:
+            from config import MICROPHONE_DEVICE
+            if MICROPHONE_DEVICE:
+                mic_target = str(MICROPHONE_DEVICE).strip().lower()
+                for f in fisicos:
+                    if mic_target == str(f.index) or mic_target in f.nombre.lower():
+                        logger.info("[Audio] Micrófono físico seleccionado mediante MICROPHONE_DEVICE: '%s' (Índice %d)", f.nombre, f.index)
+                        return f.index, f.nombre
+        except Exception as e:
+            logger.debug("Error comprobando MICROPHONE_DEVICE: %s", e)
+
+        # 1. Si hay preferencia del usuario guardada, verificar si sigue siendo física
         if self._dispositivo_seleccionado_index is not None:
             for f in fisicos:
                 if f.index == self._dispositivo_seleccionado_index:

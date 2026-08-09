@@ -94,6 +94,12 @@ ALIAS_PROCESOS_VENTANAS: Dict[str, Dict[str, List[str]]] = {
         "procesos": ["opera", "opera-gx"],
         "exec": ["opera-gx", "opera"],
     },
+    "whatsapp": {
+        "nombres": ["whatsapp", "whatsapp web", "what's app", "watsapp", "guasap", "wasap"],
+        "clases": ["crx_hnpfjngllnobngcgfapefoaidbinmjnm", "whatsapp", "whatsapp-desktop"],
+        "procesos": ["chrome", "whatsapp"],
+        "exec": ["/opt/google/chrome/google-chrome --profile-directory=Default --app-id=hnpfjngllnobngcgfapefoaidbinmjnm", "whatsapp-desktop", "whatsapp"],
+    },
 }
 
 
@@ -341,28 +347,38 @@ class GestorAplicaciones:
         Returns:
             Tupla (éxito: bool, mensaje: str)
         """
+        logger.info("[APP] Solicitud: %s", nombre_app)
         ventana_existente = self.buscar_ventana(nombre_app)
         if ventana_existente:
             self.enfocar_ventana(ventana_existente.window_id)
             self.estado.ultima_ventana_activa = ventana_existente.titulo
             msg = f"La aplicación {nombre_app} ya estaba abierta. Se ha traído al frente."
-            logger.info(msg)
+            logger.info("[APP] Alias encontrado: %s", nombre_app)
+            logger.info("[APP] Método: ventana_existente")
+            logger.info("[APP] PID: %d", ventana_existente.pid)
+            logger.info("[APP] Resultado: SUCCESS")
             bus.emitir(Eventos.APPLICATION_DETECTED, {"app": nombre_app, "ventana": ventana_existente.to_dict()})
             return True, msg
 
         # Si no existe ventana, determinar comando Exec
         cmd_args: List[str] = []
+        metodo = "exec"
+        desktop_file = ""
+
         if exec_cmd:
             import shlex
             cmd_args = shlex.split(exec_cmd)
+            metodo = "exec_cmd"
         else:
             # Buscar en mapeo interno
             nombre_lower = nombre_app.lower().strip()
             for info in _infos_alias(nombre_lower):
                 for ex in info["exec"]:
-                    path = shutil.which(ex)
-                    if path:
-                        cmd_args = [path]
+                    import shlex
+                    parts = shlex.split(ex)
+                    if parts and (shutil.which(parts[0]) or os.path.exists(parts[0])):
+                        cmd_args = parts
+                        metodo = "alias_exec"
                         break
                 if cmd_args:
                     break
@@ -372,27 +388,45 @@ class GestorAplicaciones:
                 path = shutil.which(nombre_lower)
                 if path:
                     cmd_args = [path]
+                    metodo = "path_which"
 
         if not cmd_args:
             msg = f"No se encontró el ejecutable para la aplicación '{nombre_app}'."
-            logger.error(msg)
+            logger.error("[APP] Resultado: ERROR")
+            logger.error("[APP] Motivo: %s", msg)
             return False, msg
 
+        logger.info("[APP] Alias encontrado: %s", nombre_app)
+        logger.info("[APP] Método: %s", metodo)
+        if desktop_file:
+            logger.info("[APP] Desktop file: %s", desktop_file)
+        logger.info("[APP] Exec: %s", " ".join(cmd_args))
+
         try:
-            subprocess.Popen(cmd_args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
-            logger.info("Aplicación iniciada: %s", cmd_args)
-            # Esperar brevemente a que cree su ventana
+            proc = subprocess.Popen(cmd_args, stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL)
+            logger.info("[APP] PID: %d", proc.pid)
+
+            # Esperar brevemente a que inicie la aplicación
             time.sleep(1.2)
+
+            # Verificar si el proceso sigue vivo o ya creó ventana
+            if proc.poll() is not None and proc.poll() != 0:
+                logger.error("[APP] Resultado: ERROR")
+                logger.error("[APP] Motivo: El proceso terminó con código %d", proc.poll())
+                return False, f"La aplicación {nombre_app} falló al iniciar."
+
             v_nueva = self.buscar_ventana(nombre_app)
             if v_nueva:
                 self.enfocar_ventana(v_nueva.window_id)
                 self.estado.ultima_ventana_activa = v_nueva.titulo
 
+            logger.info("[APP] Resultado: SUCCESS")
             bus.emitir(Eventos.APPLICATION_OPENED, {"app": nombre_app})
             return True, f"Abriendo {nombre_app}."
         except Exception as e:
             msg = f"Error al abrir la aplicación {nombre_app}: {e}"
-            logger.error(msg)
+            logger.error("[APP] Resultado: ERROR")
+            logger.error("[APP] Motivo: %s", e)
             return False, msg
 
     def cerrar_aplicacion(self, nombre_app: str) -> Tuple[bool, str]:

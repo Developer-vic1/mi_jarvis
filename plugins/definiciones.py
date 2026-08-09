@@ -93,15 +93,41 @@ def _buscar_wiktionary(palabra: str) -> Optional[str]:
     return None
 
 
+def _buscar_pydictionary(palabra: str) -> Optional[str]:
+    """
+    Consulta la librería de Python PyDictionary como fallback.
+
+    Args:
+        palabra: Palabra a definir.
+
+    Returns:
+        Definición o None.
+    """
+    try:
+        from PyDictionary import PyDictionary
+        dictionary = PyDictionary()
+        meaning = dictionary.meaning(palabra)
+        if meaning:
+            partes = []
+            for pos, defs in meaning.items():
+                if defs:
+                    partes.append(f"{pos}: {defs[0]}")
+            if partes:
+                return ". ".join(partes)
+    except Exception as e:
+        logger.debug("Error en PyDictionary: %s", e)
+    return None
+
+
 class PluginDefiniciones(plugins.BasePlugin):
-    """Plugin de definiciones usando APIs de diccionario libres."""
+    """Plugin de definiciones usando PyDictionary y diccionarios libres."""
 
     def __init__(self) -> None:
         super().__init__(
             nombre="definiciones",
             intenciones=["DEFINIR"],
             descripcion=(
-                "Define palabras usando diccionarios en línea. "
+                "Define palabras usando librería PyDictionary y diccionarios en línea. "
                 "Ej: '¿qué significa algoritmo?', 'define resiliencia'."
             ),
             categoria="Información",
@@ -119,19 +145,23 @@ class PluginDefiniciones(plugins.BasePlugin):
 
         logger.info("Buscando definición de: '%s'", palabra)
 
-        # Intentar primera API
+        # 1. Intentar primera API
         definicion = _buscar_dictionaryapi(palabra)
 
-        # Fallback a Wiktionary
+        # 2. Fallback a Wiktionary
         if not definicion:
             definicion = _buscar_wiktionary(palabra)
 
+        # 3. Fallback a librería PyDictionary
+        if not definicion:
+            definicion = _buscar_pydictionary(palabra)
+
         if definicion:
-            return f"{palabra.capitalize()}: {definicion}"
+            return f"Señor, la definición de {palabra} es: {definicion}"
         else:
             return (
-                f"No encontré una definición para '{palabra}'. "
-                f"Puede que sea un término muy especializado o un nombre propio."
+                f"No he localizado una definición para '{palabra}'. "
+                f"¿Desea que la busque en la web, señor?"
             )
 
 

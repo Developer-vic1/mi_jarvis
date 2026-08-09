@@ -192,6 +192,7 @@ class Eventos:
     STATE_CHANGED        = "jarvis.state.changed"
     VOICE_STARTED        = "jarvis.voice.started"
     VOICE_FINISHED       = "jarvis.voice.finished"
+    VOICE_INTERRUPTED    = "jarvis.voice.interrupted"
     COMMAND_RECEIVED     = "jarvis.command.received"
     COMMAND_COMPLETED    = "jarvis.command.completed"
     APPLICATION_DETECTED = "jarvis.application.detected"

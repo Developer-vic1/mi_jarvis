@@ -123,6 +123,14 @@ class Cerebro:
         bus.emitir(Eventos.STATE_CHANGED, {"estado": "escuchando"})
         logger.info("Sesión activada.")
 
+    def _activar_sesion_silenciosa(self) -> None:
+        """Activa la sesión conversacional sin emitir frase inicial."""
+        self._estado = EstadoJarvis.ESCUCHANDO
+        self._ultima_actividad = time.time()
+        self._contexto = {}
+        bus.emitir(Eventos.ESCUCHANDO)
+        bus.emitir(Eventos.STATE_CHANGED, {"estado": "escuchando"})
+
     def _actualizar_actividad(self) -> None:
         """Actualiza el timestamp de última actividad para evitar timeout."""
         self._ultima_actividad = time.time()
@@ -156,59 +164,53 @@ class Cerebro:
         return False
 
     def es_wake_word(self, texto: str) -> bool:
-        """
-        Verifica si el texto contiene una wake word.
+        """Verifica si el texto contiene o es una wake word."""
+        es_wake, _ = self.analizar_wake_word(texto)
+        return es_wake
 
-        Args:
-            texto: Texto normalizado del usuario.
+    def analizar_wake_word(self, texto: str) -> tuple[bool, str]:
+        """
+        Analiza si el texto contiene una wake word y extrae el comando restante.
 
         Returns:
-            True si contiene una wake word.
+            (es_wake_word: bool, comando_restante: str)
+            - Si solo es wake word: (True, "")
+            - Si es wake word + comando: (True, "abre firefox")
+            - Si no contiene wake word: (False, texto)
         """
+        if not texto:
+            return False, ""
+        import re
         texto_norm = texto.lower().strip()
-        return any(w in texto_norm for w in WAKE_WORDS)
+        texto_limpio = re.sub(r"^[^\w\s]+|[^\w\s]+$", "", texto_norm).strip()
+
+        for wake in sorted(WAKE_WORDS, key=len, reverse=True):
+            wake_norm = wake.lower().strip()
+            if texto_norm == wake_norm or texto_limpio == wake_norm:
+                return True, ""
+            if texto_norm.startswith(wake_norm):
+                resto = texto_norm[len(wake_norm):].strip()
+                resto = re.sub(r"^[\s,.:;!?-]+", "", resto).strip()
+                return True, resto
+            if texto_limpio.startswith(wake_norm):
+                resto = texto_limpio[len(wake_norm):].strip()
+                resto = re.sub(r"^[\s,.:;!?-]+", "", resto).strip()
+                return True, resto
+
+        return False, texto
 
     def es_sleep_word(self, texto: str) -> bool:
-        """
-        Verifica si el texto es una instrucción de reposo.
-
-        Args:
-            texto: Texto normalizado del usuario.
-
-        Returns:
-            True si es una instrucción de reposo.
-        """
+        """Verifica si el texto es una instrucción de reposo."""
         texto_norm = texto.lower().strip()
         return any(w in texto_norm for w in SLEEP_WORDS)
 
     def _extraer_tras_wake_word(self, texto: str) -> str:
-        """
-        Extrae el comando que va después de la wake word.
-
-        Ejemplo: "jarvis abre chrome" → "abre chrome"
-
-        Args:
-            texto: Texto completo incluyendo wake word.
-
-        Returns:
-            Texto del comando sin la wake word, o string vacío.
-        """
-        texto_lower = texto.lower().strip()
-        for wake in sorted(WAKE_WORDS, key=len, reverse=True):
-            if texto_lower.startswith(wake):
-                resto = texto[len(wake):].strip()
-                return resto
-        return ""
+        _, resto = self.analizar_wake_word(texto)
+        return resto
 
     def _manejar_confirmacion(self, texto: str) -> Optional[str]:
         """
         Maneja respuestas de confirmación (sí/no) cuando hay acción pendiente.
-
-        Args:
-            texto: Respuesta del usuario.
-
-        Returns:
-            Respuesta de Jarvis o None si no había confirmación pendiente.
         """
         if not self._confirmacion_pendiente:
             return None
@@ -224,7 +226,6 @@ class Cerebro:
                           "no gracias", "espera", "para"]
 
         if any(r in texto_lower for r in respuestas_si):
-            # Ejecutar la acción confirmada
             accion = datos.get("accion")
             if accion == "eliminar":
                 from plugins.archivos import PluginArchivos
@@ -242,36 +243,69 @@ class Cerebro:
         """
         Procesa un texto del usuario y devuelve la respuesta de Jarvis.
 
-        Esta es la función principal del cerebro. Maneja el ciclo completo:
-        NLP → Plugin → Respuesta → Memoria.
-
-        Args:
-            texto_crudo: Texto tal como viene del reconocedor de voz.
-
-        Returns:
-            Texto de respuesta, o None si no hay nada que decir.
+        Maneja el ciclo completo:
+        Barge-in → Wake Word detection → NLP → Plugin → Respuesta → Memoria.
         """
         if not texto_crudo or not texto_crudo.strip():
             return None
 
-        logger.info("Procesando: '%s' (estado=%s)", texto_crudo, self._estado.name)
+        # ── Interrupción Barge-in si TTS está hablando ────────────────────────
+        from nucleo.voz import interrumpir_tts, esta_hablando_tts
+        if esta_hablando_tts():
+            interrumpir_tts()
 
-        # ── Verificar timeout ─────────────────────────────────────────────────
-        if self.verificar_timeout():
-            hablar_contexto("reposo")
+        # ── Analizar presencia de Wake Word ──────────────────────────────────
+        tiene_wake, comando_restante = self.analizar_wake_word(texto_crudo)
+
+        # ── Verificar cancellation explícita ─────────────────────────────────
+        texto_norm = texto_crudo.lower().strip()
+        if any(c in texto_norm for c in ["cancelar", "cancela", "olvídate", "olvidalo"]):
+            from nucleo.conversacion import gestor_conversacion
+            gestor_conversacion.cancelar()
+            self._confirmacion_pendiente = None
+            self._estado = EstadoJarvis.ESCUCHANDO
+            respuesta = "Operación cancelada, señor."
+            hablar(respuesta)
+            return respuesta
+
+        # ── Verificar timeout conversacional ─────────────────────────────────
+        from nucleo.conversacion import gestor_conversacion
+        if gestor_conversacion.verificar_timeout():
+            respuesta = "No he recibido una respuesta. Quedo en espera."
+            hablar(respuesta)
+            self._estado = EstadoJarvis.ESCUCHANDO
+            return respuesta
+
+        # ── Verificar conversación multi-turno pendiente ──────────────────────
+        if gestor_conversacion.hay_conversacion_pendiente:
+            self._actualizar_actividad()
+            intencion_resuelta, entidades_resueltas = gestor_conversacion.resolver_respuesta(texto_crudo)
+            if intencion_resuelta:
+                return self._ejecutar_intencion_directa(intencion_resuelta, entidades_resueltas, texto_crudo)
+
+        # ── MANEJO DE WAKE WORD PURA ("Jarvis", "yarvis", "jarbi") ────────────
+        if tiene_wake and not comando_restante:
+            # Wake word pura: cancelar conversaciones pendientes y activar sesión
+            from nucleo.conversacion import gestor_conversacion
+            gestor_conversacion.cancelar()
+            self._activar_sesion()
+            respuesta = "Sí, señor. ¿En qué puedo ayudarle?"
+            hablar(respuesta)
+            return respuesta
+
+
+        # ── MANEJO DE WAKE WORD + COMANDO ("Jarvis, abre Firefox") ────────────
+        if tiene_wake and comando_restante:
+            self._activar_sesion_silenciosa()
+            return self._procesar_comando(comando_restante)
+
+        # ── ESTADO REPOSO sin wake word: ignorar ──────────────────────────────
+        if self._estado == EstadoJarvis.REPOSO:
             return None
 
-        # ── Estado REPOSO: solo escuchar wake word ────────────────────────────
-        if self._estado == EstadoJarvis.REPOSO:
-            if self.es_wake_word(texto_crudo):
-                self._activar_sesion()
-                comando_inline = self._extraer_tras_wake_word(texto_crudo)
-                hablar_contexto("activado")
-                if comando_inline:
-                    # "Jarvis, abre chrome" → procesar "abre chrome" inmediatamente
-                    return self._procesar_comando(comando_inline)
-                return None
-            # Ignorar silenciosamente si no es wake word
+        # ── Verificar timeout general de sesión ───────────────────────────────
+        if self.verificar_timeout():
+            hablar_contexto("reposo")
             return None
 
         # ── Estado ESPERANDO_CONFIRMACION ─────────────────────────────────────
@@ -298,6 +332,39 @@ class Cerebro:
 
         return None
 
+
+    def _ejecutar_intencion_directa(
+        self, intencion: str, entidades: dict, texto_crudo: str
+    ) -> Optional[str]:
+        """Ejecuta un plugin directamente pasando intencion y entidades completadas."""
+        self._estado = EstadoJarvis.EJECUTANDO
+        bus.emitir(Eventos.EJECUTANDO, {
+            "accion": intencion,
+            "descripcion": f"Ejecutando {intencion} con parámetros completados",
+        })
+
+        plugin = plugins.obtener_plugin(intencion)
+        if not plugin:
+            respuesta = f"No encontré la función para {intencion}."
+            hablar(respuesta)
+            self._estado = EstadoJarvis.ESCUCHANDO
+            return respuesta
+
+        respuesta_raw = plugin.manejar(intencion, entidades, self._contexto)
+        respuesta = self._procesar_respuesta_plugin_con_pregunta(
+            respuesta_raw, intencion, entidades
+        )
+
+        if respuesta:
+            hablar(respuesta)
+            guardar_interaccion(texto_crudo, intencion, respuesta)
+            bus.emitir(Eventos.EXITO, {"resultado": respuesta})
+            bus.emitir(Eventos.COMMAND_COMPLETED, {"texto": texto_crudo, "respuesta": respuesta})
+
+        self._estado = EstadoJarvis.ESCUCHANDO
+        bus.emitir(Eventos.ESCUCHANDO)
+        return respuesta
+
     def _procesar_comando(self, texto_crudo: str) -> Optional[str]:
         """
         Procesa un comando específico (sin gestión de estado).
@@ -310,6 +377,17 @@ class Cerebro:
         Returns:
             Texto de respuesta o None.
         """
+        # Proteger contra procesar una wake word pura como comando
+        tiene_wake, resto = self.analizar_wake_word(texto_crudo)
+        if tiene_wake and not resto:
+            self._estado = EstadoJarvis.ESCUCHANDO
+            bus.emitir(Eventos.ESCUCHANDO)
+            respuesta = "Sí, señor. ¿En qué puedo ayudarle?"
+            hablar(respuesta)
+            return respuesta
+        if tiene_wake and resto:
+            texto_crudo = resto
+
         self._estado = EstadoJarvis.PROCESANDO
         bus.emitir(Eventos.TEXTO_USUARIO, {"texto": texto_crudo})
         bus.emitir(Eventos.PROCESANDO, {"texto": texto_crudo})
@@ -473,6 +551,24 @@ class Cerebro:
                 frase = frase[:-1]
             return f"{frase} {nombre_app}."
 
+        # ── Verificar si el plugin solicita un parámetro pendiente con una pregunta ─
+        if "?" in respuesta_raw or "¿" in respuesta_raw:
+            from nucleo.conversacion import gestor_conversacion
+            param_map = {
+                "CREAR_CARPETA": "nombre",
+                "CREAR_ARCHIVO": "nombre",
+                "ABRIR_CARPETA": "carpeta",
+                "BUSCAR_ARCHIVO": "objeto",
+                "DEFINIR": "palabra",
+            }
+            param_faltante = param_map.get(resultado_nlp.intencion or "", "parametro")
+            gestor_conversacion.registrar_pregunta(
+                intencion=resultado_nlp.intencion or "GENERAL",
+                parametro_faltante=param_faltante,
+                pregunta=respuesta_raw,
+                entidades_existentes=resultado_nlp.entidades,
+            )
+
         # ── Verificar si hay confirmación pendiente en el contexto ────────────
         ruta_eliminar = self._contexto.pop("_confirmar_eliminar", None)
         if ruta_eliminar:
@@ -482,6 +578,23 @@ class Cerebro:
             }
             self._estado = EstadoJarvis.ESPERANDO_CONFIRMACION
 
+        return respuesta_raw
+
+    def _procesar_respuesta_plugin_con_pregunta(
+        self, respuesta_raw: str, intencion: str, entidades: dict
+    ) -> str:
+        """Procesa respuestas devueltas durante ejecuciones directas multi-turno."""
+        if not respuesta_raw:
+            return frase_aleatoria("exito")
+
+        if "?" in respuesta_raw or "¿" in respuesta_raw:
+            from nucleo.conversacion import gestor_conversacion
+            gestor_conversacion.registrar_pregunta(
+                intencion=intencion,
+                parametro_faltante="parametro",
+                pregunta=respuesta_raw,
+                entidades_existentes=entidades,
+            )
         return respuesta_raw
 
 
