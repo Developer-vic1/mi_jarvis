@@ -6798,3 +6798,145 @@ NameError: name 'entry' is not defined
 2026-08-08 23:49:57 | INFO     | jarvis.monitor_audio | MonitorAudio detenido.
 2026-08-08 23:49:57 | INFO     | jarvis.single_instance | SingleInstance: lock liberado.
 2026-08-08 23:49:57 | INFO     | jarvis.main          | Jarvis terminado.
+2026-08-09 05:13:13 | INFO     | jarvis.main          | ==================================================
+2026-08-09 05:13:13 | INFO     | jarvis.main          | Jarvis GTK iniciando...
+2026-08-09 05:13:13 | INFO     | jarvis.single_instance | SingleInstance: lock adquirido. Socket: /home/victor/.jarvis_single_instance.sock
+2026-08-09 05:13:13 | INFO     | jarvis.plugins       | Plugin registrado: 'aplicaciones' (1 intenciones).
+2026-08-09 05:13:13 | INFO     | jarvis.plugins       | Plugin registrado: 'ventanas' (7 intenciones).
+2026-08-09 05:13:13 | INFO     | jarvis.plugins       | Plugin registrado: 'linux' (14 intenciones).
+2026-08-09 05:13:13 | INFO     | jarvis.plugins       | Plugin registrado: 'web' (2 intenciones).
+2026-08-09 05:13:13 | INFO     | jarvis.plugins       | Plugin registrado: 'archivos' (8 intenciones).
+2026-08-09 05:13:13 | INFO     | jarvis.plugins       | Plugin registrado: 'calculadora' (1 intenciones).
+2026-08-09 05:13:13 | INFO     | jarvis.plugins       | Plugin registrado: 'datetime' (5 intenciones).
+2026-08-09 05:13:13 | INFO     | jarvis.plugins       | Plugin registrado: 'definiciones' (1 intenciones).
+2026-08-09 05:13:13 | WARNING  | jarvis.plugins       | Intención 'CAMBIAR_VENTANA' ya registrada por 'ventanas'. Será reemplazada por 'desarrollo'.
+2026-08-09 05:13:13 | INFO     | jarvis.plugins       | Plugin registrado: 'desarrollo' (11 intenciones).
+2026-08-09 05:13:13 | INFO     | jarvis.plugins       | Plugin registrado: 'ayuda' (1 intenciones).
+2026-08-09 05:13:13 | INFO     | jarvis.cerebro       | Inicializando cerebro de Jarvis...
+2026-08-09 05:13:13 | INFO     | jarvis.plugins       | Plugins cargados: 0 nuevos (10 total).
+2026-08-09 05:13:13 | INFO     | jarvis.macros.gestor | Macro registrada correctamente: ABRIR_INTEGRADOR
+2026-08-09 05:13:13 | INFO     | jarvis.macros.gestor | Macro registrada correctamente: MACRO_FLUTTER
+2026-08-09 05:13:13 | INFO     | jarvis.macros.gestor | Macro registrada correctamente: MACRO_PYTHON
+2026-08-09 05:13:13 | INFO     | jarvis.macros.gestor | Macro registrada correctamente: MACRO_LARAVEL
+2026-08-09 05:13:13 | INFO     | jarvis.macros.gestor | Todas las macros han sido cargadas. Total registradas: 4
+2026-08-09 05:13:13 | INFO     | jarvis.cerebro       | Plugins cargados: 10 (51 intenciones).
+2026-08-09 05:13:13 | INFO     | jarvis.audio.vad.silero | Modelo Silero VAD ONNX no encontrado en rutas locales. Usando fallback energético.
+2026-08-09 05:13:13 | INFO     | jarvis.audio.vad.silero | Modelo Silero VAD ONNX no encontrado en rutas locales. Usando fallback energético.
+2026-08-09 05:13:14 | INFO     | jarvis.monitor_audio | MonitorAudio: modo legacy (stream PyAudio propio).
+2026-08-09 05:13:14 | INFO     | jarvis.monitor_audio | MonitorAudio iniciado (modo=legacy).
+2026-08-09 05:13:14 | INFO     | jarvis.listener_voz  | Listener de voz iniciado.
+2026-08-09 05:13:14 | INFO     | jarvis.audio_security | [Audio] Dispositivos de audio inspeccionados:
+2026-08-09 05:13:14 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 5: 'USB Composite Device: Audio (hw:2,0)' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:14 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 7: 'pipewire' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:14 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 8: 'default' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:14 | INFO     | jarvis.audio_security | [Audio] Micrófono físico seleccionado por usuario: 'USB Composite Device: Audio (hw:2,0)' (Índice 5)
+2026-08-09 05:13:14 | ERROR    | jarvis.monitor_audio | No se pudo abrir el stream de micrófono físico: [Errno -9997] Invalid sample rate
+2026-08-09 05:13:14 | INFO     | jarvis.audio_security | [Audio] Dispositivos de audio inspeccionados:
+2026-08-09 05:13:14 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 5: 'USB Composite Device: Audio (hw:2,0)' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:14 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 7: 'pipewire' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:14 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 8: 'default' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:14 | INFO     | jarvis.audio_security | [Audio] Micrófono físico seleccionado por usuario: 'USB Composite Device: Audio (hw:2,0)' (Índice 5)
+2026-08-09 05:13:14 | INFO     | jarvis.audio_security | [Audio] Dispositivos de audio inspeccionados:
+2026-08-09 05:13:14 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 5: 'USB Composite Device: Audio (hw:2,0)' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:14 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 7: 'pipewire' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:14 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 8: 'default' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:14 | INFO     | jarvis.audio_security | [Audio] Micrófono físico seleccionado por usuario: 'USB Composite Device: Audio (hw:2,0)' (Índice 5)
+2026-08-09 05:13:14 | INFO     | jarvis.escucha       | Recalibrando ruido ambiental en micrófono físico índice 5.
+2026-08-09 05:13:14 | INFO     | jarvis.interfaz.nucleo_visual | NucleoVisual inicializado.
+2026-08-09 05:13:15 | INFO     | jarvis.eventos.bus   | EventBus configurado con GLib.idle_add para thread-safety GTK4.
+2026-08-09 05:13:15 | INFO     | jarvis.interfaz.ventana | EventBus conectado a la UI.
+2026-08-09 05:13:15 | INFO     | jarvis.interfaz.ventana | VentanaJarvis inicializada.
+2026-08-09 05:13:15 | INFO     | jarvis.escucha       | Calibración completada.
+2026-08-09 05:13:15 | INFO     | jarvis.cerebro       | Sesión activada.
+2026-08-09 05:13:15 | INFO     | jarvis.interfaz.ventana | Escucha activada por el botón Hablar.
+2026-08-09 05:13:16 | INFO     | jarvis.servicios.clima | Clima obtenido: 2.4°C (despejado y agradable)
+2026-08-09 05:13:16 | INFO     | jarvis.voz           | TTS: Buenos días, señor. Son las 05:13 de la mañana, del día 9 de agosto de 2026. La temperatura actual es de 2 grados con despejado y agradable. ¿En qué puedo ayudarle?
+2026-08-09 05:13:21 | INFO     | jarvis.escucha       | Texto reconocido: 'buenos días señor son las 5:13'
+2026-08-09 05:13:21 | INFO     | jarvis.voz           | [Barge-In] Interrumpiendo reproducción TTS...
+2026-08-09 05:13:21 | INFO     | jarvis.voz           | [Barge-In] TTS interrumpido con éxito.
+2026-08-09 05:13:21 | INFO     | jarvis.nlp           | NLP: 'buenos días señor son las 5:13' → intent=CALCULAR (67%) ent={'expresion': 'buenos dias señor son las 5 13'}
+2026-08-09 05:13:21 | INFO     | jarvis.audio_security | [Audio] Dispositivos de audio inspeccionados:
+2026-08-09 05:13:21 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 5: 'USB Composite Device: Audio (hw:2,0)' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:21 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 7: 'pipewire' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:21 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 8: 'default' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:21 | INFO     | jarvis.audio_security | [Audio] Micrófono físico seleccionado por usuario: 'USB Composite Device: Audio (hw:2,0)' (Índice 5)
+2026-08-09 05:13:21 | INFO     | jarvis.voz           | TTS: El resultado es 18.
+2026-08-09 05:13:24 | INFO     | jarvis.audio_security | [Audio] Dispositivos de audio inspeccionados:
+2026-08-09 05:13:24 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 5: 'USB Composite Device: Audio (hw:2,0)' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:24 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 7: 'pipewire' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:24 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 8: 'default' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:24 | INFO     | jarvis.audio_security | [Audio] Micrófono físico seleccionado por usuario: 'USB Composite Device: Audio (hw:2,0)' (Índice 5)
+2026-08-09 05:13:27 | INFO     | jarvis.audio_security | [Audio] Dispositivos de audio inspeccionados:
+2026-08-09 05:13:27 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 5: 'USB Composite Device: Audio (hw:2,0)' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:27 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 7: 'pipewire' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:27 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 8: 'default' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:27 | INFO     | jarvis.audio_security | [Audio] Micrófono físico seleccionado por usuario: 'USB Composite Device: Audio (hw:2,0)' (Índice 5)
+2026-08-09 05:13:29 | INFO     | jarvis.audio_security | [Audio] Dispositivos de audio inspeccionados:
+2026-08-09 05:13:29 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 5: 'USB Composite Device: Audio (hw:2,0)' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:29 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 7: 'pipewire' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:29 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 8: 'default' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:29 | INFO     | jarvis.audio_security | [Audio] Micrófono físico seleccionado por usuario: 'USB Composite Device: Audio (hw:2,0)' (Índice 5)
+2026-08-09 05:13:32 | INFO     | jarvis.audio_security | [Audio] Dispositivos de audio inspeccionados:
+2026-08-09 05:13:32 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 5: 'USB Composite Device: Audio (hw:2,0)' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:32 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 7: 'pipewire' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:32 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 8: 'default' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:32 | INFO     | jarvis.audio_security | [Audio] Micrófono físico seleccionado por usuario: 'USB Composite Device: Audio (hw:2,0)' (Índice 5)
+2026-08-09 05:13:33 | INFO     | jarvis.listener_voz  | Listener de voz detenido.
+2026-08-09 05:13:33 | INFO     | jarvis.monitor_audio | MonitorAudio detenido.
+2026-08-09 05:13:33 | INFO     | jarvis.single_instance | SingleInstance: lock liberado.
+2026-08-09 05:13:33 | INFO     | jarvis.main          | Jarvis terminado.
+2026-08-09 05:13:36 | INFO     | jarvis.main          | ==================================================
+2026-08-09 05:13:36 | INFO     | jarvis.main          | Jarvis GTK iniciando...
+2026-08-09 05:13:36 | INFO     | jarvis.single_instance | SingleInstance: lock adquirido. Socket: /home/victor/.jarvis_single_instance.sock
+2026-08-09 05:13:36 | INFO     | jarvis.plugins       | Plugin registrado: 'aplicaciones' (1 intenciones).
+2026-08-09 05:13:36 | INFO     | jarvis.plugins       | Plugin registrado: 'ventanas' (7 intenciones).
+2026-08-09 05:13:36 | INFO     | jarvis.plugins       | Plugin registrado: 'linux' (14 intenciones).
+2026-08-09 05:13:36 | INFO     | jarvis.plugins       | Plugin registrado: 'web' (2 intenciones).
+2026-08-09 05:13:36 | INFO     | jarvis.plugins       | Plugin registrado: 'archivos' (8 intenciones).
+2026-08-09 05:13:36 | INFO     | jarvis.plugins       | Plugin registrado: 'calculadora' (1 intenciones).
+2026-08-09 05:13:36 | INFO     | jarvis.plugins       | Plugin registrado: 'datetime' (5 intenciones).
+2026-08-09 05:13:36 | INFO     | jarvis.plugins       | Plugin registrado: 'definiciones' (1 intenciones).
+2026-08-09 05:13:36 | WARNING  | jarvis.plugins       | Intención 'CAMBIAR_VENTANA' ya registrada por 'ventanas'. Será reemplazada por 'desarrollo'.
+2026-08-09 05:13:36 | INFO     | jarvis.plugins       | Plugin registrado: 'desarrollo' (11 intenciones).
+2026-08-09 05:13:36 | INFO     | jarvis.plugins       | Plugin registrado: 'ayuda' (1 intenciones).
+2026-08-09 05:13:36 | INFO     | jarvis.cerebro       | Inicializando cerebro de Jarvis...
+2026-08-09 05:13:36 | INFO     | jarvis.plugins       | Plugins cargados: 0 nuevos (10 total).
+2026-08-09 05:13:36 | INFO     | jarvis.macros.gestor | Macro registrada correctamente: ABRIR_INTEGRADOR
+2026-08-09 05:13:36 | INFO     | jarvis.macros.gestor | Macro registrada correctamente: MACRO_FLUTTER
+2026-08-09 05:13:36 | INFO     | jarvis.macros.gestor | Macro registrada correctamente: MACRO_PYTHON
+2026-08-09 05:13:36 | INFO     | jarvis.macros.gestor | Macro registrada correctamente: MACRO_LARAVEL
+2026-08-09 05:13:36 | INFO     | jarvis.macros.gestor | Todas las macros han sido cargadas. Total registradas: 4
+2026-08-09 05:13:36 | INFO     | jarvis.cerebro       | Plugins cargados: 10 (51 intenciones).
+2026-08-09 05:13:36 | INFO     | jarvis.audio.vad.silero | Modelo Silero VAD ONNX no encontrado en rutas locales. Usando fallback energético.
+2026-08-09 05:13:36 | INFO     | jarvis.audio.vad.silero | Modelo Silero VAD ONNX no encontrado en rutas locales. Usando fallback energético.
+2026-08-09 05:13:36 | INFO     | jarvis.monitor_audio | MonitorAudio: modo legacy (stream PyAudio propio).
+2026-08-09 05:13:36 | INFO     | jarvis.monitor_audio | MonitorAudio iniciado (modo=legacy).
+2026-08-09 05:13:36 | INFO     | jarvis.listener_voz  | Listener de voz iniciado.
+2026-08-09 05:13:36 | INFO     | jarvis.audio_security | [Audio] Dispositivos de audio inspeccionados:
+2026-08-09 05:13:36 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 5: 'USB Composite Device: Audio (hw:2,0)' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:36 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 7: 'pipewire' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:36 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 8: 'default' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:36 | INFO     | jarvis.audio_security | [Audio] Micrófono físico seleccionado por usuario: 'USB Composite Device: Audio (hw:2,0)' (Índice 5)
+2026-08-09 05:13:36 | ERROR    | jarvis.monitor_audio | No se pudo abrir el stream de micrófono físico: [Errno -9997] Invalid sample rate
+2026-08-09 05:13:36 | INFO     | jarvis.audio_security | [Audio] Dispositivos de audio inspeccionados:
+2026-08-09 05:13:36 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 5: 'USB Composite Device: Audio (hw:2,0)' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:36 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 7: 'pipewire' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:36 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 8: 'default' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:36 | INFO     | jarvis.audio_security | [Audio] Micrófono físico seleccionado por usuario: 'USB Composite Device: Audio (hw:2,0)' (Índice 5)
+2026-08-09 05:13:36 | INFO     | jarvis.audio_security | [Audio] Dispositivos de audio inspeccionados:
+2026-08-09 05:13:36 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 5: 'USB Composite Device: Audio (hw:2,0)' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:36 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 7: 'pipewire' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:36 | INFO     | jarvis.audio_security |   [Audio] Dispositivo 8: 'default' -> MICRÓFONO FÍSICO PERMITIDO
+2026-08-09 05:13:36 | INFO     | jarvis.audio_security | [Audio] Micrófono físico seleccionado por usuario: 'USB Composite Device: Audio (hw:2,0)' (Índice 5)
+2026-08-09 05:13:36 | INFO     | jarvis.escucha       | Recalibrando ruido ambiental en micrófono físico índice 5.
+2026-08-09 05:13:36 | INFO     | jarvis.interfaz.nucleo_visual | NucleoVisual inicializado.
+2026-08-09 05:13:37 | INFO     | jarvis.eventos.bus   | EventBus configurado con GLib.idle_add para thread-safety GTK4.
+2026-08-09 05:13:37 | INFO     | jarvis.interfaz.ventana | EventBus conectado a la UI.
+2026-08-09 05:13:37 | INFO     | jarvis.interfaz.ventana | VentanaJarvis inicializada.
+2026-08-09 05:13:37 | INFO     | jarvis.escucha       | Calibración completada.
+2026-08-09 05:13:38 | INFO     | jarvis.servicios.clima | Clima obtenido: 2.4°C (despejado y agradable)
+2026-08-09 05:13:38 | INFO     | jarvis.voz           | TTS: Buenos días, señor. Son las 05:13 de la mañana, del día 9 de agosto de 2026. La temperatura actual es de 2 grados con despejado y agradable. ¿En qué puedo ayudarle?
+2026-08-09 05:13:53 | INFO     | jarvis.listener_voz  | Listener de voz detenido.
+2026-08-09 05:13:53 | INFO     | jarvis.monitor_audio | MonitorAudio detenido.
+2026-08-09 05:13:54 | INFO     | jarvis.single_instance | SingleInstance: lock liberado.
+2026-08-09 05:13:54 | INFO     | jarvis.main          | Jarvis terminado.

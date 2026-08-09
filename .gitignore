@@ -1,2 +1,19 @@
 venv/
 __pycache__/
+
+# JARVIS private voice data and local training artifacts
+/data/voice/
+/datos/voice/
+/voice/
+*.wav
+*.flac
+*.pcm
+*.raw
+*.onnx
+*.tflite
+*.pt
+*.pth
+*.ckpt
+*.gguf
+*.npz
+*.npy

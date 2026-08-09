@@ -6,6 +6,13 @@ Responsabilidades:
 - Publicar eventos a EventBus sin acoplarse a la interfaz GTK.
 - Emitir eventos de actividad / reposo del micrófono.
 - Ser thread-safe y no bloquear el hilo principal.
+
+MODO DUAL:
+  Si el AudioEngine está activo, consume frames del RingBuffer compartido
+  (sin abrir un segundo stream PyAudio — eliminando el doble stream).
+
+  Si el AudioEngine NO está activo, abre su propio stream PyAudio
+  (comportamiento legacy — compatibilidad total).
 """
 
 import array
@@ -44,6 +51,16 @@ class MonitorAudio:
         self._stop_event = threading.Event()
         self._active_state = False
         self._ultima_actividad = 0.0
+        self._use_engine = False  # True si consumimos del AudioEngine
+
+    def _usar_engine_disponible(self) -> bool:
+        """Detecta si el AudioEngine está activo y disponible."""
+        try:
+            from nucleo.audio.engine import audio_engine
+            from nucleo.audio.state import AudioState
+            return audio_engine.is_running
+        except Exception:
+            return False
 
     def _crear_pyaudio(self):
         if self._pyaudio is None:
@@ -65,15 +82,29 @@ class MonitorAudio:
         if self._thread and self._thread.is_alive():
             return
 
-        self._crear_pyaudio()
-        if self._pyaudio is None:
-            bus.emitir(Eventos.ERROR, {"mensaje": "Micrófono no disponible"})
-            return
-
         self._stop_event.clear()
+        self._use_engine = self._usar_engine_disponible()
+
+        if self._use_engine:
+            logger.info("MonitorAudio: modo AudioEngine (RingBuffer compartido).")
+            # Registrar como consumidor del RingBuffer
+            try:
+                from nucleo.audio.engine import audio_engine
+                audio_engine.ring_buffer.register_consumer("monitor_audio")
+            except Exception as e:
+                logger.warning("No se pudo registrar en RingBuffer: %s. Modo legacy.", e)
+                self._use_engine = False
+
+        if not self._use_engine:
+            logger.info("MonitorAudio: modo legacy (stream PyAudio propio).")
+            self._crear_pyaudio()
+            if self._pyaudio is None:
+                bus.emitir(Eventos.ERROR, {"mensaje": "Micrófono no disponible"})
+                return
+
         self._thread = threading.Thread(target=self._run, daemon=True, name="MonitorAudio")
         self._thread.start()
-        logger.info("MonitorAudio iniciado.")
+        logger.info("MonitorAudio iniciado (modo=%s).", "engine" if self._use_engine else "legacy")
 
     def detener(self) -> None:
         """Detiene el monitor de audio y cierra el stream con limpieza."""
@@ -81,6 +112,15 @@ class MonitorAudio:
         if self._thread and self._thread.is_alive():
             self._thread.join(timeout=2.0)
 
+        # Desregistrar del RingBuffer si estábamos en modo engine
+        if self._use_engine:
+            try:
+                from nucleo.audio.engine import audio_engine
+                audio_engine.ring_buffer.unregister_consumer("monitor_audio")
+            except Exception:
+                pass
+
+        # Cerrar stream PyAudio legacy si existía
         if self._stream is not None:
             try:
                 self._stream.stop_stream()
@@ -102,7 +142,7 @@ class MonitorAudio:
         logger.info("MonitorAudio detenido.")
 
     def _abrir_stream(self) -> bool:
-        """Intenta abrir el stream del micrófono físico resuelto por AudioSecurity."""
+        """(Modo legacy) Intenta abrir el stream del micrófono físico."""
         if self._pyaudio_module is None:
             logger.error("No hay módulo PyAudio disponible para abrir el stream.")
             return False
@@ -110,7 +150,7 @@ class MonitorAudio:
         from nucleo.audio_security import gestor_audio_security
         idx, nombre = gestor_audio_security.resolver_microfono_fisico()
         if idx is None:
-            logger.error("MonitorAudio: No se encontró ningún micrófono físico. Stream no abierto.")
+            logger.error("MonitorAudio: No se encontró ningún micrófono físico.")
             return False
 
         try:
@@ -125,7 +165,7 @@ class MonitorAudio:
                 kwargs["input_device_index"] = idx
 
             self._stream = self._pyaudio.open(**kwargs)
-            logger.info("MonitorAudio: Stream abierto en micrófono físico '%s' (Índice %d).", nombre, idx)
+            logger.info("MonitorAudio: Stream legacy abierto en '%s' (Índice %d).", nombre, idx)
             return True
         except Exception as e:
             logger.error("No se pudo abrir el stream de micrófono físico: %s", e)
@@ -134,7 +174,6 @@ class MonitorAudio:
     def _calcular_nivel(self, frame_data: bytes) -> float:
         """Calcula el nivel normalizado del audio a partir del frame de PCM."""
         try:
-            # Interpretar bytes como enteros con signo de 16 bits (PCM)
             samples = array.array("h", frame_data)
             if not samples:
                 return 0.0
@@ -143,12 +182,52 @@ class MonitorAudio:
         except Exception:
             return 0.0
 
-        # Convertir RMS a una escala logarítmica perceptual.
         nivel = math.log1p(rms) / math.log1p(32767)
         return max(0.0, min(1.0, nivel))
 
     def _run(self) -> None:
         """Bucle principal del monitor de audio."""
+        if self._use_engine:
+            self._run_engine_mode()
+        else:
+            self._run_legacy_mode()
+
+    def _run_engine_mode(self) -> None:
+        """
+        Modo AudioEngine: consume frames del RingBuffer.
+        El AudioEngine ya maneja la emisión de AUDIO_LEVEL y MICROPHONE_ACTIVE/IDLE.
+        El MonitorAudio en este modo solo mantiene la lógica de actividad propia
+        sin emitir eventos duplicados.
+        """
+        try:
+            from nucleo.audio.engine import audio_engine
+        except Exception as e:
+            logger.error("Error importando AudioEngine: %s. Cambiando a modo legacy.", e)
+            self._use_engine = False
+            self._run_legacy_mode()
+            return
+
+        logger.debug("MonitorAudio: bucle engine iniciado.")
+
+        while not self._stop_event.is_set():
+            frame = audio_engine.ring_buffer.get("monitor_audio", timeout=0.1)
+            if frame is None:
+                continue
+
+            nivel = self._calcular_nivel(frame.data)
+            # El AudioEngine ya emite AUDIO_LEVEL y MICROPHONE_ACTIVE/IDLE.
+            # Solo actualizamos estado interno sin duplicar eventos.
+            ahora = time.time()
+            if nivel >= self.threshold:
+                self._ultima_actividad = ahora
+                self._active_state = True
+            elif self._active_state and (ahora - self._ultima_actividad) > self.idle_timeout:
+                self._active_state = False
+
+        logger.debug("MonitorAudio: bucle engine terminado.")
+
+    def _run_legacy_mode(self) -> None:
+        """Modo legacy: usa stream PyAudio propio (comportamiento original)."""
         if not self._abrir_stream():
             bus.emitir(Eventos.ERROR, {"mensaje": "Micrófono no disponible"})
             return
@@ -163,7 +242,7 @@ class MonitorAudio:
                 time.sleep(0.15)
                 continue
 
-            # Si JARVIS está hablando por TTS, forzar nivel a 0 y no activar micrófono
+            # Si JARVIS está hablando por TTS, forzar nivel a 0
             if gestor_audio_security.esta_mic_pausado_por_tts():
                 bus.emitir(Eventos.AUDIO_LEVEL, {"nivel": 0.0})
                 if self._active_state:
@@ -173,9 +252,7 @@ class MonitorAudio:
                 continue
 
             nivel = self._calcular_nivel(frame)
-            eventos = {
-                "nivel": nivel,
-            }
+            eventos = {"nivel": nivel}
             bus.emitir(Eventos.AUDIO_LEVEL, eventos)
 
             ahora = time.time()
