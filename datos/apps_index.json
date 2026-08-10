@@ -1,5 +1,5 @@
 {
-  "generado_en": 1786251245.281989,
+  "generado_en": 1786339470.3067076,
   "apps": [
     {
       "nombre": "Antigravity",
@@ -8,7 +8,9 @@
         "antigravity"
       ],
       "icono": "antigravity",
-      "categorias": "TextEditor;Development;IDE;"
+      "categorias": "TextEditor;Development;IDE;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "auto-cpufreq",
@@ -19,7 +21,9 @@
         "cpufreq"
       ],
       "icono": "auto-cpufreq",
-      "categorias": "System;"
+      "categorias": "System;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Tilix",
@@ -27,22 +31,26 @@
       "aliases": [
         "tilix",
         "tilix terminal",
-        "terminal",
-        "consola"
+        "consola",
+        "terminal"
       ],
       "icono": "com.gexperts.Tilix",
-      "categorias": "System;TerminalEmulator;X-GNOME-Utilities;"
+      "categorias": "System;TerminalEmulator;X-GNOME-Utilities;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Extension Manager",
       "exec_cmd": "extension-manager %U",
       "aliases": [
+        "manager",
         "extension manager",
-        "extension",
-        "manager"
+        "extension"
       ],
       "icono": "com.mattjakeman.ExtensionManager",
-      "categorias": "GTK;Utility"
+      "categorias": "GTK;Utility",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Warp",
@@ -52,102 +60,106 @@
         "warp terminal"
       ],
       "icono": "dev.warp.Warp",
-      "categorias": "System;TerminalEmulator;"
+      "categorias": "System;TerminalEmulator;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "ImageMagick (color depth=q16)",
       "exec_cmd": "/usr/bin/display-im6.q16 -nostdin %F",
       "aliases": [
+        "imagemagick (color depth=q16)",
         "imagemagick",
         "(color",
-        "imagemagick (color depth=q16)",
         "depth=q16)"
       ],
       "icono": "display-im6.q16",
-      "categorias": "Graphics;"
-    },
-    {
-      "nombre": "Docker Desktop",
-      "exec_cmd": "/opt/docker-desktop/bin/docker-desktop",
-      "aliases": [
-        "desktop",
-        "docker",
-        "docker desktop",
-        "contenedores"
-      ],
-      "icono": "/opt/docker-desktop/share/icon.original.png",
-      "categorias": "Development;"
+      "categorias": "Graphics;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Language Support",
       "exec_cmd": "/usr/bin/gnome-language-selector",
       "aliases": [
-        "language",
         "support",
-        "language support"
+        "language support",
+        "language"
       ],
       "icono": "preferences-desktop-locale",
-      "categorias": "GNOME;GTK;Settings;DesktopSettings;X-GNOME-Settings-Panel;X-Unity-Settings-Panel;X-GNOME-PersonalSettings"
+      "categorias": "GNOME;GTK;Settings;DesktopSettings;X-GNOME-Settings-Panel;X-Unity-Settings-Panel;X-GNOME-PersonalSettings",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Startup Applications",
       "exec_cmd": "gnome-session-properties",
       "aliases": [
+        "startup applications",
         "startup",
-        "applications",
-        "startup applications"
+        "applications"
       ],
       "icono": "session-properties",
-      "categorias": "GTK;GNOME;Settings;X-GNOME-PersonalSettings;"
+      "categorias": "GTK;GNOME;Settings;X-GNOME-PersonalSettings;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "GNOME System Monitor",
       "exec_cmd": "gnome-system-monitor",
       "aliases": [
-        "gnome monitor",
+        "system",
         "gnome",
-        "monitor",
-        "gnome system monitor",
         "procesos",
-        "system"
+        "gnome system monitor",
+        "gnome monitor",
+        "monitor"
       ],
       "icono": "org.gnome.SystemMonitor",
-      "categorias": "GNOME;GTK;System;Monitor;"
+      "categorias": "GNOME;GTK;System;Monitor;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Google Chrome",
       "exec_cmd": "/usr/bin/google-chrome-stable %U",
       "aliases": [
-        "google",
-        "chromium",
-        "chrome",
         "google chrome",
-        "navegador"
+        "navegador",
+        "chromium",
+        "google",
+        "chrome"
       ],
       "icono": "google-chrome",
-      "categorias": "Network;WebBrowser;"
+      "categorias": "Network;WebBrowser;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Htop",
       "exec_cmd": "htop",
       "aliases": [
-        "monitor procesos",
         "top",
+        "monitor procesos",
         "htop"
       ],
       "icono": "htop",
-      "categorias": "System;Monitor;ConsoleOnly;"
+      "categorias": "System;Monitor;ConsoleOnly;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Input Method",
       "exec_cmd": "im-config",
       "aliases": [
-        "input",
+        "input method",
         "method",
-        "input method"
+        "input"
       ],
       "icono": "input-keyboard",
-      "categorias": "Settings"
+      "categorias": "Settings",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "TeXInfo",
@@ -156,63 +168,120 @@
         "texinfo"
       ],
       "icono": "dialog-information",
-      "categorias": "Utility;Documentation;ConsoleOnly;"
+      "categorias": "Utility;Documentation;ConsoleOnly;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Advanced Network Configuration",
       "exec_cmd": "nm-connection-editor",
       "aliases": [
         "advanced",
+        "network",
         "advanced network configuration",
-        "configuration",
-        "network"
+        "configuration"
       ],
       "icono": "preferences-system-network",
-      "categorias": "GNOME;GTK;Settings;X-GNOME-NetworkSettings;X-GNOME-Utilities;"
+      "categorias": "GNOME;GTK;Settings;X-GNOME-NetworkSettings;X-GNOME-Utilities;",
+      "launch_type": "desktop",
+      "host_app": ""
+    },
+    {
+      "nombre": "NVIDIA Nsight Compute 2026.1.1",
+      "exec_cmd": "/opt/nvidia/nsight-compute/2026.1.1/host/linux-desktop-glibc_2_11_3-x64/ncu-ui",
+      "aliases": [
+        "nsight",
+        "nvidia",
+        "2026.1.1",
+        "compute",
+        "nvidia nsight compute 2026.1.1"
+      ],
+      "icono": "/opt/nvidia/nsight-compute/2026.1.1/host/linux-desktop-glibc_2_11_3-x64/ncu-ui.png",
+      "categorias": "Development;Profiling;ParallelComputing",
+      "launch_type": "desktop",
+      "host_app": ""
+    },
+    {
+      "nombre": "Nsight Eclipse Edition",
+      "exec_cmd": "/usr/local/cuda-13.2/bin/nsight",
+      "aliases": [
+        "edition",
+        "eclipse",
+        "nsight",
+        "nsight eclipse edition"
+      ],
+      "icono": "/usr/local/cuda-13.2/libnsight/icon.xpm",
+      "categorias": "Development;IDE;Debugger;ParallelComputing",
+      "launch_type": "desktop",
+      "host_app": ""
+    },
+    {
+      "nombre": "NVIDIA Nsight Systems 2025.6.3",
+      "exec_cmd": "/opt/nvidia/nsight-systems/2025.6.3/host-linux-x64/nsys-ui",
+      "aliases": [
+        "nsight",
+        "nvidia",
+        "systems",
+        "nvidia nsight systems 2025.6.3",
+        "2025.6.3"
+      ],
+      "icono": "/opt/nvidia/nsight-systems/2025.6.3/host-linux-x64/nsys-ui.png",
+      "categorias": "Application;Development;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "NVIDIA X Server Settings",
       "exec_cmd": "/usr/bin/nvidia-settings",
       "aliases": [
         "server",
-        "nvidia",
+        "nvidia x server settings",
         "settings",
-        "nvidia x server settings"
+        "nvidia"
       ],
       "icono": "nvidia-settings",
-      "categorias": "System;Settings;"
+      "categorias": "System;Settings;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
-      "nombre": "Opera GX",
-      "exec_cmd": "opera-gx %U",
+      "nombre": "NVIDIA Visual Profiler",
+      "exec_cmd": "/usr/local/cuda-13.2/bin/nvvp",
       "aliases": [
-        "navegador opera",
-        "opera",
-        "opera gx"
+        "visual",
+        "profiler",
+        "nvidia visual profiler",
+        "nvidia"
       ],
-      "icono": "opera-gx",
-      "categorias": "Network;WebBrowser;"
+      "icono": "/usr/local/cuda-13.2/libnvvp/icon.xpm",
+      "categorias": "Development;Profiling;ParallelComputing",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "IBus Preferences",
       "exec_cmd": "ibus-setup",
       "aliases": [
-        "preferences",
+        "ibus preferences",
         "ibus",
-        "ibus preferences"
+        "preferences"
       ],
       "icono": "ibus-setup",
-      "categorias": "Settings;"
+      "categorias": "Settings;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Calculator",
       "exec_cmd": "gnome-calculator",
       "aliases": [
-        "calculadora",
-        "calculator"
+        "calculator",
+        "calculadora"
       ],
       "icono": "org.gnome.Calculator",
-      "categorias": "GNOME;GTK;Utility;Calculator;"
+      "categorias": "GNOME;GTK;Utility;Calculator;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Characters",
@@ -221,7 +290,9 @@
         "characters"
       ],
       "icono": "org.gnome.Characters",
-      "categorias": "GNOME;GTK;Utility;X-GNOME-Utilities;"
+      "categorias": "GNOME;GTK;Utility;X-GNOME-Utilities;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Disks",
@@ -230,21 +301,25 @@
         "disks"
       ],
       "icono": "org.gnome.DiskUtility",
-      "categorias": "GNOME;GTK;Utility;X-GNOME-Utilities;Settings;HardwareSettings;"
+      "categorias": "GNOME;GTK;Utility;X-GNOME-Utilities;Settings;HardwareSettings;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Document Viewer",
       "exec_cmd": "evince %U",
       "aliases": [
-        "visor de documentos",
-        "viewer",
+        "document viewer",
         "pdf",
         "document",
-        "document viewer",
+        "viewer",
+        "visor de documentos",
         "evince"
       ],
       "icono": "org.gnome.Evince",
-      "categorias": "GNOME;GTK;Office;Viewer;Graphics;2DGraphics;VectorGraphics;"
+      "categorias": "GNOME;GTK;Office;Viewer;Graphics;2DGraphics;VectorGraphics;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Logs",
@@ -253,41 +328,49 @@
         "logs"
       ],
       "icono": "org.gnome.Logs",
-      "categorias": "GTK;GNOME;System;Monitor;Utility;X-GNOME-Utilities;"
+      "categorias": "GTK;GNOME;System;Monitor;Utility;X-GNOME-Utilities;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Files",
       "exec_cmd": "nautilus --new-window %U",
       "aliases": [
-        "nautilus",
+        "files",
         "archivos",
         "explorador",
-        "files"
+        "nautilus"
       ],
       "icono": "org.gnome.Nautilus",
-      "categorias": "GNOME;GTK;Utility;Core;FileManager;"
+      "categorias": "GNOME;GTK;Utility;Core;FileManager;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Power Statistics",
       "exec_cmd": "gnome-power-statistics",
       "aliases": [
+        "power",
         "power statistics",
-        "statistics",
-        "power"
+        "statistics"
       ],
       "icono": "org.gnome.PowerStats",
-      "categorias": "GNOME;GTK;System;Monitor;"
+      "categorias": "GNOME;GTK;System;Monitor;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Settings",
       "exec_cmd": "gnome-control-center",
       "aliases": [
+        "ajustes",
         "configuracion",
-        "settings",
-        "ajustes"
+        "settings"
       ],
       "icono": "org.gnome.Settings",
-      "categorias": "GNOME;GTK;Settings;"
+      "categorias": "GNOME;GTK;Settings;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Software",
@@ -298,81 +381,95 @@
         "gnome software"
       ],
       "icono": "org.gnome.Software",
-      "categorias": "GNOME;GTK;System;PackageManager;"
+      "categorias": "GNOME;GTK;System;PackageManager;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "System Monitor",
       "exec_cmd": "gnome-system-monitor",
       "aliases": [
         "monitor",
-        "monitor del sistema",
+        "system",
         "system monitor",
-        "system"
+        "monitor del sistema"
       ],
       "icono": "org.gnome.SystemMonitor",
-      "categorias": "GNOME;GTK;System;Monitor;"
+      "categorias": "GNOME;GTK;System;Monitor;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Terminal",
       "exec_cmd": "gnome-terminal",
       "aliases": [
-        "terminal",
-        "gnome terminal",
         "terminal gnome",
-        "consola gnome"
+        "gnome terminal",
+        "consola gnome",
+        "terminal"
       ],
       "icono": "org.gnome.Terminal",
-      "categorias": "GNOME;GTK;System;TerminalEmulator;"
+      "categorias": "GNOME;GTK;System;TerminalEmulator;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Text Editor",
       "exec_cmd": "gnome-text-editor %U",
       "aliases": [
-        "bloc de notas",
-        "editor de texto",
         "editor",
+        "bloc de notas",
         "text",
+        "editor de texto",
         "text editor"
       ],
       "icono": "org.gnome.TextEditor",
-      "categorias": "GNOME;GTK;Utility;TextEditor;"
+      "categorias": "GNOME;GTK;Utility;TextEditor;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Disk Usage Analyzer",
       "exec_cmd": "baobab %U",
       "aliases": [
-        "analyzer",
+        "usage",
         "disk usage analyzer",
         "disk",
-        "usage"
+        "analyzer"
       ],
       "icono": "org.gnome.baobab",
-      "categorias": "GTK;GNOME;System;Filesystem;X-GNOME-Utilities;"
+      "categorias": "GTK;GNOME;System;Filesystem;X-GNOME-Utilities;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Clocks",
       "exec_cmd": "gnome-clocks",
       "aliases": [
-        "reloj",
         "clocks",
-        "alarma"
+        "alarma",
+        "reloj"
       ],
       "icono": "org.gnome.clocks",
-      "categorias": "GNOME;GTK;Utility;Clock;"
+      "categorias": "GNOME;GTK;Utility;Clock;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Image Viewer",
       "exec_cmd": "eog %U",
       "aliases": [
-        "visor de imagenes",
-        "viewer",
         "image viewer",
-        "fotos",
+        "galeria",
+        "viewer",
+        "visor de imagenes",
         "image",
-        "galeria"
+        "fotos"
       ],
       "icono": "org.gnome.eog",
-      "categorias": "GNOME;GTK;Graphics;2DGraphics;RasterGraphics;Viewer;"
+      "categorias": "GNOME;GTK;Graphics;2DGraphics;RasterGraphics;Viewer;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Fonts",
@@ -381,54 +478,64 @@
         "fonts"
       ],
       "icono": "org.gnome.font-viewer",
-      "categorias": "GTK;GNOME;Utility;X-GNOME-Utilities;"
+      "categorias": "GTK;GNOME;Utility;X-GNOME-Utilities;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Passwords and Keys",
       "exec_cmd": "seahorse %u",
       "aliases": [
         "and",
-        "passwords and keys",
         "passwords",
-        "keys"
+        "keys",
+        "passwords and keys"
       ],
       "icono": "org.gnome.seahorse.Application",
-      "categorias": "GNOME;GTK;Security;Utility;DesktopSettings;X-XFCE-SettingsDialog;"
+      "categorias": "GNOME;GTK;Security;Utility;DesktopSettings;X-XFCE-SettingsDialog;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Tweaks",
       "exec_cmd": "gnome-tweaks",
       "aliases": [
-        "tweaks",
+        "personalizacion",
         "ajustes gnome",
-        "personalizacion"
+        "tweaks"
       ],
       "icono": "org.gnome.tweaks",
-      "categorias": "GNOME;GTK;Settings;"
+      "categorias": "GNOME;GTK;Settings;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "pgAdmin 4",
       "exec_cmd": "/usr/pgadmin4/bin/pgadmin4",
       "aliases": [
-        "pgadmin",
         "pg admin",
+        "postgres admin",
+        "pgadmin",
         "base de datos",
-        "pgadmin 4",
-        "postgres admin"
+        "pgadmin 4"
       ],
       "icono": "pgadmin4",
-      "categorias": "Application;Development;"
+      "categorias": "Application;Development;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Additional Drivers",
       "exec_cmd": "/usr/bin/software-properties-gtk --open-tab=4",
       "aliases": [
-        "additional drivers",
         "drivers",
-        "additional"
+        "additional",
+        "additional drivers"
       ],
       "icono": "jockey",
-      "categorias": "X-XFCE;GTK;Settings;HardwareSettings"
+      "categorias": "X-XFCE;GTK;Settings;HardwareSettings",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Software & Updates",
@@ -439,18 +546,22 @@
         "software"
       ],
       "icono": "software-properties",
-      "categorias": "GNOME;GTK;Settings;X-GNOME-SystemSettings;X-GNOME-Settings-Panel;X-Unity-Settings-Panel;"
+      "categorias": "GNOME;GTK;Settings;X-GNOME-SystemSettings;X-GNOME-Settings-Panel;X-Unity-Settings-Panel;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Software Updater",
       "exec_cmd": "/usr/bin/update-manager",
       "aliases": [
-        "software updater",
         "software",
-        "updater"
+        "updater",
+        "software updater"
       ],
       "icono": "system-software-update",
-      "categorias": "System;Settings;"
+      "categorias": "System;Settings;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Vim",
@@ -459,7 +570,9 @@
         "vim"
       ],
       "icono": "gvim",
-      "categorias": "Utility;TextEditor;"
+      "categorias": "Utility;TextEditor;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Help",
@@ -468,43 +581,51 @@
         "help"
       ],
       "icono": "org.gnome.Yelp",
-      "categorias": "GNOME;GTK;Core;Documentation;Utility;"
+      "categorias": "GNOME;GTK;Core;Documentation;Utility;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "Antigravity IDE",
       "exec_cmd": "/usr/local/bin/antigravity-ide %U",
       "aliases": [
-        "ide",
         "antigravity",
-        "antigravity ide"
+        "antigravity ide",
+        "ide"
       ],
       "icono": "/opt/antigravity-ide/resources/app/resources/linux/code.png",
-      "categorias": "Development;IDE;"
+      "categorias": "Development;IDE;",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "WhatsApp Web",
       "exec_cmd": "/opt/google/chrome/google-chrome --profile-directory=Default --app-id=hnpfjngllnobngcgfapefoaidbinmjnm",
       "aliases": [
-        "whatsapp",
-        "whatsapp web",
-        "what's app",
-        "whatsapp web",
         "web",
-        "guasap",
         "wasap",
-        "watsapp"
+        "whatsapp web",
+        "watsapp",
+        "whatsapp",
+        "what's app",
+        "guasap",
+        "whatsapp web"
       ],
       "icono": "chrome-hnpfjngllnobngcgfapefoaidbinmjnm-Default",
-      "categorias": ""
+      "categorias": "",
+      "launch_type": "desktop",
+      "host_app": ""
     },
     {
       "nombre": "JARVIS",
-      "exec_cmd": "/home/victor/mi_jarvis/jarvis_launcher.sh",
+      "exec_cmd": "/home/victor/.local/bin/jarvis",
       "aliases": [
         "jarvis"
       ],
-      "icono": "/home/victor/mi_jarvis/jarvis_icon.svg",
-      "categorias": "Utility;AudioVideo;GTK;"
+      "icono": "/home/victor/mi_jarvis/interface/godot/resources/icons/jarvis.svg",
+      "categorias": "Utility;AI;Audio;",
+      "launch_type": "desktop",
+      "host_app": ""
     }
   ]
 }

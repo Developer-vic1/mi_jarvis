@@ -722,3 +722,312 @@
 2026-08-09 21:33:54 | INFO     | jarvis.audio.engine  | Deteniendo AudioEngine...
 2026-08-09 21:33:54 | INFO     | jarvis.audio.engine  | [AudioEngine] Bucle de captura terminado.
 2026-08-09 21:33:54 | INFO     | jarvis.audio.engine  | AudioEngine detenido.
+2026-08-10 00:14:24 | INFO     | jarvis.plugins       | Plugin registrado: 'aplicaciones' (1 intenciones).
+2026-08-10 00:14:24 | INFO     | jarvis.plugins       | Plugin registrado: 'ventanas' (7 intenciones).
+2026-08-10 00:14:24 | INFO     | jarvis.plugins       | Plugin registrado: 'linux' (14 intenciones).
+2026-08-10 00:14:24 | INFO     | jarvis.plugins       | Plugin registrado: 'web' (2 intenciones).
+2026-08-10 00:14:24 | INFO     | jarvis.plugins       | Plugin registrado: 'archivos' (8 intenciones).
+2026-08-10 00:14:24 | INFO     | jarvis.plugins       | Plugin registrado: 'calculadora' (1 intenciones).
+2026-08-10 00:14:24 | INFO     | jarvis.plugins       | Plugin registrado: 'datetime' (5 intenciones).
+2026-08-10 00:14:24 | INFO     | jarvis.plugins       | Plugin registrado: 'definiciones' (1 intenciones).
+2026-08-10 00:14:24 | WARNING  | jarvis.plugins       | Intención 'CAMBIAR_VENTANA' ya registrada por 'ventanas'. Será reemplazada por 'desarrollo'.
+2026-08-10 00:14:24 | INFO     | jarvis.plugins       | Plugin registrado: 'desarrollo' (11 intenciones).
+2026-08-10 00:14:24 | INFO     | jarvis.plugins       | Plugin registrado: 'ayuda' (2 intenciones).
+2026-08-10 00:14:24 | INFO     | jarvis.audio.vad.silero | Modelo Silero VAD ONNX no encontrado en rutas locales. Usando fallback energético.
+2026-08-10 00:14:24 | INFO     | jarvis.audio.vad.silero | Modelo Silero VAD ONNX no encontrado en rutas locales. Usando fallback energético.
+2026-08-10 00:14:24 | INFO     | jarvis.cerebro       | Inicializando cerebro de Jarvis...
+2026-08-10 00:14:24 | INFO     | jarvis.plugins       | Plugins cargados: 0 nuevos (10 total).
+2026-08-10 00:14:24 | INFO     | jarvis.macros.gestor | Macro registrada correctamente: ABRIR_INTEGRADOR
+2026-08-10 00:14:24 | INFO     | jarvis.macros.gestor | Macro registrada correctamente: MACRO_FLUTTER
+2026-08-10 00:14:24 | INFO     | jarvis.macros.gestor | Macro registrada correctamente: MACRO_PYTHON
+2026-08-10 00:14:24 | INFO     | jarvis.macros.gestor | Macro registrada correctamente: MACRO_LARAVEL
+2026-08-10 00:14:24 | INFO     | jarvis.macros.gestor | Todas las macros han sido cargadas. Total registradas: 4
+2026-08-10 00:14:24 | INFO     | jarvis.cerebro       | Plugins cargados: 10 (52 intenciones).
+2026-08-10 00:14:24 | INFO     | jarvis.audio.engine  | Iniciando AudioEngine...
+2026-08-10 00:14:25 | INFO     | jarvis.audio.device_manager | [DeviceManager] Mic auto-seleccionado: 'HD-Audio Generic: ALC257 Analog (hw:1,0)' (4)
+2026-08-10 00:14:25 | INFO     | jarvis.audio.device_manager | [DeviceManager] Dispositivos de audio (8 total):
+2026-08-10 00:14:25 | INFO     | jarvis.audio.device_manager |   [0] 'HDA NVidia: HDMI 0 (hw:0,3)' → ✗ OUTPUT_ONLY
+2026-08-10 00:14:25 | INFO     | jarvis.audio.device_manager |   [1] 'HDA NVidia: HDMI 1 (hw:0,7)' → ✗ OUTPUT_ONLY
+2026-08-10 00:14:25 | INFO     | jarvis.audio.device_manager |   [2] 'HDA NVidia: HDMI 2 (hw:0,8)' → ✗ OUTPUT_ONLY
+2026-08-10 00:14:25 | INFO     | jarvis.audio.device_manager |   [3] 'HDA NVidia: HDMI 3 (hw:0,9)' → ✗ OUTPUT_ONLY
+2026-08-10 00:14:25 | INFO     | jarvis.audio.device_manager |   [4] 'HD-Audio Generic: ALC257 Analog (hw:1,0)' → ✓ FÍSICO
+2026-08-10 00:14:25 | INFO     | jarvis.audio.device_manager |   [5] 'hdmi' → ✗ OUTPUT_ONLY
+2026-08-10 00:14:25 | INFO     | jarvis.audio.device_manager |   [6] 'pipewire' → ✓ FÍSICO
+2026-08-10 00:14:25 | INFO     | jarvis.audio.device_manager |   [7] 'default' → ✓ FÍSICO
+2026-08-10 00:14:25 | INFO     | jarvis.audio.engine  | [AudioEngine] Stream abierto: 44100Hz, 1ch, chunk=1024 (preferido=16000Hz, nativo=44100)
+2026-08-10 00:14:25 | INFO     | jarvis.audio.engine  | [AudioEngine] Bucle de captura iniciado.
+2026-08-10 00:14:25 | INFO     | jarvis.audio.engine  | AudioEngine iniciado. Dispositivo: 'HD-Audio Generic: ALC257 Analog (hw:1,0)' (idx=4)
+2026-08-10 00:14:25 | INFO     | jarvis.monitor_audio | MonitorAudio: modo AudioEngine (RingBuffer compartido).
+2026-08-10 00:14:25 | INFO     | jarvis.monitor_audio | MonitorAudio iniciado (modo=engine).
+2026-08-10 00:14:25 | INFO     | jarvis.audio.vad.silero | Modelo Silero VAD ONNX no encontrado en rutas locales. Usando fallback energético.
+2026-08-10 00:14:25 | INFO     | jarvis.listener_voz  | Listener de voz iniciado.
+2026-08-10 00:14:25 | INFO     | jarvis.listener_voz  | Listener de voz usando STT productivo desde AudioEngine/RingBuffer.
+2026-08-10 00:14:54 | INFO     | jarvis.cerebro       | Sesión activada.
+2026-08-10 00:14:54 | INFO     | jarvis.audio.vad.silero | Modelo Silero VAD ONNX no encontrado en rutas locales. Usando fallback energético.
+2026-08-10 00:14:57 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'jarvis'
+2026-08-10 00:14:57 | INFO     | jarvis.cerebro       | Sesión activada.
+2026-08-10 00:14:57 | INFO     | jarvis.voz           | TTS: Sí, señor. ¿En qué puedo ayudarle?
+2026-08-10 00:15:02 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'estás despierto'
+2026-08-10 00:15:03 | INFO     | jarvis.voz           | TTS: Para usted, señor, siempre.
+2026-08-10 00:15:11 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'cuánto es 325 * 18'
+2026-08-10 00:15:11 | INFO     | jarvis.voz           | TTS: El resultado es 5.850.
+2026-08-10 00:15:21 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: '17 17 de 850'
+2026-08-10 00:15:21 | WARNING  | jarvis.listener_voz  | Transcripción ignorada por protección anti-autoescucha: 17 17 de 850
+2026-08-10 00:15:23 | INFO     | jarvis.cerebro       | Sesión activada.
+2026-08-10 00:15:27 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: '17% de'
+2026-08-10 00:15:27 | INFO     | jarvis.nlp           | NLP: '17% de' → intent=COPIAR (75%) ent={'objeto': '17 de'}
+2026-08-10 00:15:27 | INFO     | jarvis.nlp           | NLP: '17% de' → intent=COPIAR (75%) ent={'objeto': '17 de'}
+2026-08-10 00:15:27 | INFO     | jarvis.voz           | TTS: Esa función no la tengo implementada todavía.
+2026-08-10 00:15:36 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: '17% de 850'
+2026-08-10 00:15:36 | INFO     | jarvis.voz           | TTS: El 17% de 850 es 144,5.
+2026-08-10 00:15:47 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: '649 de 144'
+2026-08-10 00:15:47 | INFO     | jarvis.nlp           | NLP: '649 de 144' → intent=None (0%) ent={}
+2026-08-10 00:15:47 | INFO     | jarvis.nlp           | NLP: '649 de 144' → intent=None (0%) ent={}
+2026-08-10 00:15:47 | INFO     | jarvis.voz           | TTS: No sé hacer eso aún. ¿Puedo ayudarte con algo más?
+2026-08-10 00:15:55 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'raíz cuadrada de 144'
+2026-08-10 00:15:55 | INFO     | jarvis.voz           | TTS: El resultado es 12.
+2026-08-10 00:16:03 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'cuál es la capital de japón'
+2026-08-10 00:16:03 | INFO     | jarvis.voz           | TTS: La capital de Japon es Tokio.
+2026-08-10 00:16:10 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'cuál es la capital de argentina'
+2026-08-10 00:16:10 | INFO     | jarvis.voz           | TTS: La capital de Argentina es Buenos Aires.
+2026-08-10 00:16:17 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'deportividad'
+2026-08-10 00:16:17 | INFO     | jarvis.nlp           | NLP: 'deportividad' → intent=ABRIR_APP (67%) ent={'app': 'deportividad'}
+2026-08-10 00:16:17 | INFO     | jarvis.nlp           | NLP: 'deportividad' → intent=ABRIR_APP (67%) ent={'app': 'deportividad'}
+2026-08-10 00:16:17 | INFO     | jarvis.apps          | Índice cargado: 45 apps (23.4h de antigüedad).
+2026-08-10 00:16:17 | INFO     | jarvis.apps          | App encontrada (fuzzy): 'deportividad' → 'Passwords and Keys' (score=72)
+2026-08-10 00:16:17 | INFO     | jarvis.gestor_aplicaciones | [APP] Solicitud: Passwords and Keys
+2026-08-10 00:16:17 | INFO     | jarvis.gestor_aplicaciones | [APP] Alias encontrado: Passwords and Keys
+2026-08-10 00:16:17 | INFO     | jarvis.gestor_aplicaciones | [APP] Método: exec_cmd
+2026-08-10 00:16:17 | INFO     | jarvis.gestor_aplicaciones | [APP] Exec: seahorse %u
+2026-08-10 00:16:17 | INFO     | jarvis.gestor_aplicaciones | [APP] PID: 1786967
+2026-08-10 00:16:18 | INFO     | jarvis.gestor_aplicaciones | [APP] Resultado: SUCCESS
+2026-08-10 00:16:18 | INFO     | jarvis.voz           | TTS: Ejecutando Passwords and Keys.
+2026-08-10 00:16:31 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'qué opinas de sus'
+2026-08-10 00:16:31 | INFO     | jarvis.llm.local     | llama-server no está disponible en http://127.0.0.1:8088
+2026-08-10 00:16:31 | INFO     | jarvis.voz           | TTS: El modelo de lenguaje local no se encuentra activo en este momento, señor.
+2026-08-10 00:16:42 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'cuánta memoria ram tienes disponible'
+2026-08-10 00:16:42 | INFO     | jarvis.voz           | TTS: El sistema se encuentra estable, señor. Dispone de 6.4 GB de RAM libre y 7.3 GB de VRAM libre en la tarjeta NVIDIA GeForce RTX 4060 Laptop GPU.
+2026-08-10 00:16:58 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'clima'
+2026-08-10 00:16:58 | INFO     | jarvis.nlp           | NLP: 'clima' → intent=LINUX_REINICIAR (75%) ent={}
+2026-08-10 00:16:58 | WARNING  | jarvis.intelligence.router | Compuerta semántica bloqueó intención 'LINUX_REINICIAR' para la consulta 'clima'
+2026-08-10 00:16:58 | INFO     | jarvis.nlp           | NLP: 'clima' → intent=LINUX_REINICIAR (75%) ent={}
+2026-08-10 00:16:58 | INFO     | jarvis.voz           | TTS: Eso está fuera de mis capacidades por el momento.
+2026-08-10 00:17:04 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'argentina'
+2026-08-10 00:17:04 | INFO     | jarvis.nlp           | NLP: 'argentina' → intent=ABRIR_INTEGRADOR (67%) ent={}
+2026-08-10 00:17:04 | WARNING  | jarvis.intelligence.router | Compuerta semántica bloqueó intención 'ABRIR_INTEGRADOR' para la consulta 'argentina'
+2026-08-10 00:17:04 | INFO     | jarvis.nlp           | NLP: 'argentina' → intent=ABRIR_INTEGRADOR (67%) ent={}
+2026-08-10 00:17:04 | INFO     | jarvis.voz           | TTS: No sé hacer eso aún. ¿Puedo ayudarte con algo más?
+2026-08-10 00:17:12 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: '2 + 2'
+2026-08-10 00:17:12 | INFO     | jarvis.voz           | TTS: El resultado es 4.
+2026-08-10 00:17:19 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'gracias jarvis'
+2026-08-10 00:17:19 | INFO     | jarvis.voz           | TTS: No hay de qué, señor.
+2026-08-10 00:17:25 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'harbi'
+2026-08-10 00:17:25 | INFO     | jarvis.voz           | TTS: No tengo una acción asignada para eso.
+2026-08-10 00:17:36 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'está despierto'
+2026-08-10 00:17:36 | INFO     | jarvis.nlp           | NLP: 'está despierto' → intent=CALCULAR (74%) ent={'expresion': 'esta despierto'}
+2026-08-10 00:17:36 | INFO     | jarvis.nlp           | NLP: 'está despierto' → intent=CALCULAR (74%) ent={'expresion': 'esta despierto'}
+2026-08-10 00:17:36 | INFO     | jarvis.conversacion  | Conversación multi-turno (ESPERANDO_DATO): intent=CALCULAR param=parametro ('No pude interpretar la expresión 'esta despierto'. ¿Puedes formularla de otra manera?')
+2026-08-10 00:17:36 | INFO     | jarvis.voz           | TTS: No pude interpretar la expresión 'esta despierto'. ¿Puedes formularla de otra manera?
+2026-08-10 00:17:45 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'estás despierto'
+2026-08-10 00:17:45 | INFO     | jarvis.conversacion  | Timeout conversacional multi-turno expirado.
+2026-08-10 00:17:45 | INFO     | jarvis.voz           | TTS: Para usted, señor, siempre.
+2026-08-10 00:17:53 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: '3 * 3'
+2026-08-10 00:17:53 | INFO     | jarvis.voz           | TTS: El resultado es 9.
+2026-08-10 00:17:58 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'integral de x'
+2026-08-10 00:17:58 | INFO     | jarvis.nlp           | NLP: 'integral de x' → intent=ABRIR_INTEGRADOR (70%) ent={}
+2026-08-10 00:17:58 | WARNING  | jarvis.intelligence.router | Compuerta semántica bloqueó intención 'ABRIR_INTEGRADOR' para la consulta 'integral de x'
+2026-08-10 00:17:58 | INFO     | jarvis.nlp           | NLP: 'integral de x' → intent=ABRIR_INTEGRADOR (70%) ent={}
+2026-08-10 00:17:58 | INFO     | jarvis.voz           | TTS: Eso está fuera de mis capacidades por el momento.
+2026-08-10 00:18:09 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'x al cuadrado menos'
+2026-08-10 00:18:09 | INFO     | jarvis.nlp           | NLP: 'x al cuadrado menos' → intent=CALCULAR (71%) ent={'expresion': 'x al cuadrado menos'}
+2026-08-10 00:18:09 | INFO     | jarvis.nlp           | NLP: 'x al cuadrado menos' → intent=CALCULAR (71%) ent={'expresion': 'x al cuadrado menos'}
+2026-08-10 00:18:09 | INFO     | jarvis.conversacion  | Conversación multi-turno (ESPERANDO_DATO): intent=CALCULAR param=parametro ('No pude interpretar la expresión 'x al cuadrado menos'. ¿Puedes formularla de otra manera?')
+2026-08-10 00:18:09 | INFO     | jarvis.voz           | TTS: No pude interpretar la expresión 'x al cuadrado menos'. ¿Puedes formularla de otra manera?
+2026-08-10 00:18:19 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: '√2'
+2026-08-10 00:18:19 | INFO     | jarvis.conversacion  | Timeout conversacional multi-turno expirado.
+2026-08-10 00:18:19 | INFO     | jarvis.nlp           | NLP: '√2' → intent=None (0%) ent={}
+2026-08-10 00:18:19 | INFO     | jarvis.nlp           | NLP: '√2' → intent=None (0%) ent={}
+2026-08-10 00:18:19 | INFO     | jarvis.voz           | TTS: No sé hacer eso aún. ¿Puedo ayudarte con algo más?
+2026-08-10 00:18:27 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: '√4'
+2026-08-10 00:18:27 | INFO     | jarvis.nlp           | NLP: '√4' → intent=None (0%) ent={}
+2026-08-10 00:18:27 | INFO     | jarvis.nlp           | NLP: '√4' → intent=None (0%) ent={}
+2026-08-10 00:18:27 | INFO     | jarvis.voz           | TTS: No tengo una acción asignada para eso.
+2026-08-10 00:18:34 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'raíz cuadrada de 4'
+2026-08-10 00:18:34 | INFO     | jarvis.voz           | TTS: El resultado es 2.
+2026-08-10 00:18:41 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: '√2'
+2026-08-10 00:18:41 | WARNING  | jarvis.listener_voz  | Transcripción ignorada por protección anti-autoescucha: √2
+2026-08-10 00:18:47 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'raíz'
+2026-08-10 00:18:47 | INFO     | jarvis.nlp           | NLP: 'raíz' → intent=LINUX_RAM (80%) ent={}
+2026-08-10 00:18:47 | INFO     | jarvis.nlp           | NLP: 'raíz' → intent=LINUX_RAM (80%) ent={}
+2026-08-10 00:18:47 | INFO     | jarvis.voz           | TTS: Memoria RAM: 8.0 GB usados de 14.0 GB totales. 57% de uso.
+2026-08-10 00:18:57 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'batería'
+2026-08-10 00:18:57 | INFO     | jarvis.nlp           | NLP: 'batería' → intent=CERRAR_APP (71%) ent={'app': 'bateria'}
+2026-08-10 00:18:57 | INFO     | jarvis.nlp           | NLP: 'batería' → intent=CERRAR_APP (71%) ent={'app': 'bateria'}
+2026-08-10 00:18:57 | INFO     | jarvis.voz           | TTS: No sé hacer eso aún. ¿Puedo ayudarte con algo más?
+2026-08-10 00:19:10 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'cuál es la capital de japón'
+2026-08-10 00:19:10 | INFO     | jarvis.voz           | TTS: La capital de Japon es Tokio.
+2026-08-10 00:19:16 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'y por qué es importante'
+2026-08-10 00:19:16 | INFO     | jarvis.llm.local     | llama-server no está disponible en http://127.0.0.1:8088
+2026-08-10 00:19:16 | INFO     | jarvis.voz           | TTS: El modelo de lenguaje local no se encuentra activo en este momento, señor.
+2026-08-10 00:19:47 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'detalles de china'
+2026-08-10 00:19:56 | INFO     | jarvis.cerebro       | Sesión activada.
+2026-08-10 00:20:02 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: '√9'
+2026-08-10 00:20:02 | INFO     | jarvis.nlp           | NLP: '√9' → intent=None (0%) ent={}
+2026-08-10 00:20:02 | INFO     | jarvis.nlp           | NLP: '√9' → intent=None (0%) ent={}
+2026-08-10 00:20:02 | INFO     | jarvis.voz           | TTS: Esa función no la tengo implementada todavía.
+2026-08-10 00:20:09 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'raíz cuadrada de 9'
+2026-08-10 00:20:09 | INFO     | jarvis.voz           | TTS: El resultado es 3.
+2026-08-10 00:20:17 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'cuál es la capital'
+2026-08-10 00:20:17 | INFO     | jarvis.nlp           | NLP: 'cuál es la capital' → intent=FECHA (83%) ent={}
+2026-08-10 00:20:17 | INFO     | jarvis.nlp           | NLP: 'cuál es la capital' → intent=FECHA (83%) ent={}
+2026-08-10 00:20:17 | INFO     | jarvis.voz           | TTS: Hoy es 10 de agosto de 2026.
+2026-08-10 00:20:25 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'cuál es la capital de japón'
+2026-08-10 00:20:25 | INFO     | jarvis.voz           | TTS: La capital de Japon es Tokio.
+2026-08-10 00:20:31 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'y por qué es importante esa ciudad'
+2026-08-10 00:20:31 | INFO     | jarvis.llm.local     | llama-server no está disponible en http://127.0.0.1:8088
+2026-08-10 00:20:31 | INFO     | jarvis.voz           | TTS: El modelo de lenguaje local no se encuentra activo en este momento, señor.
+2026-08-10 00:22:48 | INFO     | jarvis.listener_voz  | Listener de voz detenido.
+2026-08-10 00:22:48 | INFO     | jarvis.monitor_audio | MonitorAudio detenido.
+2026-08-10 00:22:48 | INFO     | jarvis.audio.engine  | Deteniendo AudioEngine...
+2026-08-10 00:22:48 | INFO     | jarvis.audio.engine  | [AudioEngine] Bucle de captura terminado.
+2026-08-10 00:22:48 | INFO     | jarvis.audio.engine  | AudioEngine detenido.
+2026-08-10 01:29:32 | INFO     | jarvis.plugins       | Plugin registrado: 'aplicaciones' (1 intenciones).
+2026-08-10 01:29:32 | INFO     | jarvis.plugins       | Plugin registrado: 'ventanas' (7 intenciones).
+2026-08-10 01:29:32 | INFO     | jarvis.plugins       | Plugin registrado: 'linux' (14 intenciones).
+2026-08-10 01:29:32 | INFO     | jarvis.plugins       | Plugin registrado: 'web' (2 intenciones).
+2026-08-10 01:29:32 | INFO     | jarvis.plugins       | Plugin registrado: 'archivos' (8 intenciones).
+2026-08-10 01:29:32 | INFO     | jarvis.plugins       | Plugin registrado: 'calculadora' (1 intenciones).
+2026-08-10 01:29:32 | INFO     | jarvis.plugins       | Plugin registrado: 'datetime' (5 intenciones).
+2026-08-10 01:29:33 | INFO     | jarvis.plugins       | Plugin registrado: 'definiciones' (1 intenciones).
+2026-08-10 01:29:33 | WARNING  | jarvis.plugins       | Intención 'CAMBIAR_VENTANA' ya registrada por 'ventanas'. Será reemplazada por 'desarrollo'.
+2026-08-10 01:29:33 | INFO     | jarvis.plugins       | Plugin registrado: 'desarrollo' (11 intenciones).
+2026-08-10 01:29:33 | INFO     | jarvis.plugins       | Plugin registrado: 'ayuda' (2 intenciones).
+2026-08-10 01:29:33 | INFO     | jarvis.audio.vad.silero | Modelo Silero VAD ONNX no encontrado en rutas locales. Usando fallback energético.
+2026-08-10 01:29:33 | INFO     | jarvis.audio.vad.silero | Modelo Silero VAD ONNX no encontrado en rutas locales. Usando fallback energético.
+2026-08-10 01:29:33 | INFO     | jarvis.cerebro       | Inicializando cerebro de Jarvis...
+2026-08-10 01:29:33 | INFO     | jarvis.plugins       | Plugins cargados: 0 nuevos (10 total).
+2026-08-10 01:29:33 | INFO     | jarvis.macros.gestor | Macro registrada correctamente: ABRIR_INTEGRADOR
+2026-08-10 01:29:33 | INFO     | jarvis.macros.gestor | Macro registrada correctamente: MACRO_FLUTTER
+2026-08-10 01:29:33 | INFO     | jarvis.macros.gestor | Macro registrada correctamente: MACRO_PYTHON
+2026-08-10 01:29:33 | INFO     | jarvis.macros.gestor | Macro registrada correctamente: MACRO_LARAVEL
+2026-08-10 01:29:33 | INFO     | jarvis.macros.gestor | Todas las macros han sido cargadas. Total registradas: 4
+2026-08-10 01:29:33 | INFO     | jarvis.cerebro       | Plugins cargados: 10 (52 intenciones).
+2026-08-10 01:29:33 | INFO     | jarvis.audio.engine  | Iniciando AudioEngine...
+2026-08-10 01:29:33 | INFO     | jarvis.runtime.portable | llama-server ya está activo y respondiendo en 127.0.0.1:8088
+2026-08-10 01:29:33 | INFO     | jarvis.runtime.registry | Modelo [qwen3-4b-q4km] cambió de estado a: RUNNING
+2026-08-10 01:29:33 | INFO     | jarvis.audio.device_manager | [DeviceManager] Mic auto-seleccionado: 'HD-Audio Generic: ALC257 Analog (hw:1,0)' (4)
+2026-08-10 01:29:33 | INFO     | jarvis.audio.device_manager | [DeviceManager] Dispositivos de audio (8 total):
+2026-08-10 01:29:33 | INFO     | jarvis.audio.device_manager |   [0] 'HDA NVidia: HDMI 0 (hw:0,3)' → ✗ OUTPUT_ONLY
+2026-08-10 01:29:33 | INFO     | jarvis.audio.device_manager |   [1] 'HDA NVidia: HDMI 1 (hw:0,7)' → ✗ OUTPUT_ONLY
+2026-08-10 01:29:33 | INFO     | jarvis.audio.device_manager |   [2] 'HDA NVidia: HDMI 2 (hw:0,8)' → ✗ OUTPUT_ONLY
+2026-08-10 01:29:33 | INFO     | jarvis.audio.device_manager |   [3] 'HDA NVidia: HDMI 3 (hw:0,9)' → ✗ OUTPUT_ONLY
+2026-08-10 01:29:33 | INFO     | jarvis.audio.device_manager |   [4] 'HD-Audio Generic: ALC257 Analog (hw:1,0)' → ✓ FÍSICO
+2026-08-10 01:29:33 | INFO     | jarvis.audio.device_manager |   [5] 'hdmi' → ✗ OUTPUT_ONLY
+2026-08-10 01:29:33 | INFO     | jarvis.audio.device_manager |   [6] 'pipewire' → ✓ FÍSICO
+2026-08-10 01:29:33 | INFO     | jarvis.audio.device_manager |   [7] 'default' → ✓ FÍSICO
+2026-08-10 01:29:33 | INFO     | jarvis.audio.engine  | [AudioEngine] Stream abierto: 44100Hz, 1ch, chunk=1024 (preferido=16000Hz, nativo=44100)
+2026-08-10 01:29:33 | INFO     | jarvis.audio.engine  | [AudioEngine] Bucle de captura iniciado.
+2026-08-10 01:29:33 | INFO     | jarvis.audio.engine  | AudioEngine iniciado. Dispositivo: 'HD-Audio Generic: ALC257 Analog (hw:1,0)' (idx=4)
+2026-08-10 01:29:33 | INFO     | jarvis.monitor_audio | MonitorAudio: modo AudioEngine (RingBuffer compartido).
+2026-08-10 01:29:33 | INFO     | jarvis.monitor_audio | MonitorAudio iniciado (modo=engine).
+2026-08-10 01:29:34 | INFO     | jarvis.audio.vad.silero | Modelo Silero VAD ONNX no encontrado en rutas locales. Usando fallback energético.
+2026-08-10 01:29:34 | INFO     | jarvis.listener_voz  | Listener de voz iniciado.
+2026-08-10 01:29:34 | INFO     | jarvis.listener_voz  | Listener de voz usando STT productivo desde AudioEngine/RingBuffer.
+2026-08-10 01:30:50 | INFO     | jarvis.cerebro       | Sesión activada.
+2026-08-10 01:30:50 | INFO     | jarvis.audio.vad.silero | Modelo Silero VAD ONNX no encontrado en rutas locales. Usando fallback energético.
+2026-08-10 01:30:52 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'jarvis'
+2026-08-10 01:30:52 | INFO     | jarvis.cerebro       | Sesión activada.
+2026-08-10 01:30:52 | INFO     | jarvis.voz           | TTS: Sí, señor. ¿En qué puedo ayudarle?
+2026-08-10 01:30:59 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'qué hora es'
+2026-08-10 01:30:59 | INFO     | jarvis.nlp           | NLP: 'qué hora es' → intent=HORA (100%) ent={}
+2026-08-10 01:30:59 | INFO     | jarvis.nlp           | NLP: 'qué hora es' → intent=HORA (100%) ent={}
+2026-08-10 01:30:59 | INFO     | jarvis.voz           | TTS: Son las 1:30 AM.
+2026-08-10 01:31:08 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'capital de argentina'
+2026-08-10 01:31:08 | INFO     | jarvis.voz           | TTS: geografia_capitales tiene por capital La capital de Argentina es Buenos Aires..
+2026-08-10 01:31:19 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'qué'
+2026-08-10 01:31:19 | INFO     | jarvis.nlp           | NLP: 'qué' → intent=None (0%) ent={}
+2026-08-10 01:31:19 | INFO     | jarvis.nlp           | NLP: 'qué' → intent=None (0%) ent={}
+2026-08-10 01:31:19 | INFO     | jarvis.voz           | TTS: No sé hacer eso aún. ¿Puedo ayudarte con algo más?
+2026-08-10 01:31:30 | INFO     | jarvis.cerebro       | Sesión activada.
+2026-08-10 01:31:33 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'estás despierto'
+2026-08-10 01:31:33 | INFO     | jarvis.voz           | TTS: Para usted, señor, siempre.
+2026-08-10 01:31:39 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'sigues ahí'
+2026-08-10 01:31:39 | INFO     | jarvis.voz           | TTS: Para usted, señor, siempre.
+2026-08-10 01:31:47 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: '325 * 18'
+2026-08-10 01:31:47 | INFO     | jarvis.voz           | TTS: 5850.0, señor.
+2026-08-10 01:31:55 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'de ahí de 144'
+2026-08-10 01:31:55 | INFO     | jarvis.nlp           | NLP: 'de ahí de 144' → intent=ABRIR_WEB (75%) ent={'sitio': 'de ahi de 144'}
+2026-08-10 01:31:55 | INFO     | jarvis.nlp           | NLP: 'de ahí de 144' → intent=ABRIR_WEB (75%) ent={'sitio': 'de ahi de 144'}
+2026-08-10 01:31:55 | INFO     | jarvis.voz           | TTS: Aún no sé hacer eso, pero puedo aprender.
+2026-08-10 01:32:03 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'raíz cuadrada de 144'
+2026-08-10 01:32:03 | INFO     | jarvis.voz           | TTS: El resultado es 12.0.
+2026-08-10 01:32:11 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: '17% de 850'
+2026-08-10 01:32:11 | INFO     | jarvis.voz           | TTS: Son 144.5.
+2026-08-10 01:32:21 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'resuelve x al cuadrado'
+2026-08-10 01:32:21 | INFO     | jarvis.voz           | TTS: Obtenemos x**2, señor.
+2026-08-10 01:32:33 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'japón'
+2026-08-10 01:32:33 | INFO     | jarvis.nlp           | NLP: 'japón' → intent=ABRIR_APP (100%) ent={'app': 'japon'}
+2026-08-10 01:32:33 | WARNING  | jarvis.intelligence.router | Compuerta semántica bloqueó intención 'ABRIR_APP' para la consulta 'japón'
+2026-08-10 01:32:33 | INFO     | jarvis.nlp           | NLP: 'japón' → intent=ABRIR_APP (100%) ent={'app': 'japon'}
+2026-08-10 01:32:33 | INFO     | jarvis.voz           | TTS: No sé hacer eso aún. ¿Puedo ayudarte con algo más?
+2026-08-10 01:32:41 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'capital de japón'
+2026-08-10 01:32:41 | INFO     | jarvis.voz           | TTS: La capital de Japon es Tokio., señor.
+2026-08-10 01:32:47 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'explíca'
+2026-08-10 01:32:48 | INFO     | jarvis.voz           | TTS: Claro, ¿te gustaría que explique cómo funciona una conversación, cómo puedo ayudarte o qué tipo de información necesitas? Por favor, detalla tu consulta para que pueda asistirte de la manera más efectiva posible.
+2026-08-10 01:33:02 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'de manera general'
+2026-08-10 01:33:02 | INFO     | jarvis.nlp           | NLP: 'de manera general' → intent=ABRIR_WEB (75%) ent={'sitio': 'de manera general'}
+2026-08-10 01:33:02 | INFO     | jarvis.nlp           | NLP: 'de manera general' → intent=ABRIR_WEB (75%) ent={'sitio': 'de manera general'}
+2026-08-10 01:33:02 | INFO     | jarvis.voz           | TTS: Aún no sé hacer eso, pero puedo aprender.
+2026-08-10 01:33:10 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'qué opinas de iphone'
+2026-08-10 01:33:11 | INFO     | jarvis.voz           | TTS: El iPhone es un dispositivo muy popular y tecnológicamente avanzado, conocido por su diseño, compatibilidad con aplicaciones y funciones avanzadas como Face ID y Siri. Sin embargo, hay alternativas que también ofrecen características únicas y a menudo precios más accesibles, como Android o modelos de gama media que no requieren un gasto elevado. ¿Hay algún aspecto específico del iPhone con el que te gustaría profundizar?
+2026-08-10 01:33:41 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'el iphone 17'
+2026-08-10 01:33:41 | WARNING  | jarvis.listener_voz  | Transcripción ignorada por protección anti-autoescucha: el iphone 17
+2026-08-10 01:33:45 | INFO     | jarvis.cerebro       | Sesión activada.
+2026-08-10 01:33:48 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'el iphone 17'
+2026-08-10 01:33:48 | WARNING  | jarvis.listener_voz  | Transcripción ignorada por protección anti-autoescucha: el iphone 17
+2026-08-10 01:33:55 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'jarvis'
+2026-08-10 01:33:55 | INFO     | jarvis.cerebro       | Sesión activada.
+2026-08-10 01:33:55 | INFO     | jarvis.voz           | TTS: Sí, señor. ¿En qué puedo ayudarle?
+2026-08-10 01:34:02 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'explícame de exclusividad'
+2026-08-10 01:34:03 | INFO     | jarvis.voz           | TTS: La exclusividad se refiere a la privacidad y la propiedad de algo, en este caso, una persona o un servicio. Cuando se habla de exclusividad, se está indicando que un individuo, grupo, empresa o servicio está disponible y accesible únicamente para una sola persona o grupo, con el fin de prevenir la competencia o la duplicidad de uso. Por ejemplo, una exclusividad puede ser aplicada a un contrato de trabajo, una relación romántica, un producto exclusivo en el mercado, etc.
+2026-08-10 01:34:53 | INFO     | jarvis.cerebro       | Sesión activada.
+2026-08-10 01:34:58 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'qué opinas de python'
+2026-08-10 01:34:59 | INFO     | jarvis.voz           | TTS: Python es un lenguaje de programación muy popular y versátil, especialmente bien suited para desarrollo web, desarrollo de software, ciencia de datos, análisis de big data y aprendizaje de máquina. Su sintaxis es clara y fácil de leer, lo que la convierte en una opción ideal para principiantes y para proyectos de desarrollo más grandes.
+2026-08-10 01:35:26 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'cuánta memoria tienes disponible'
+2026-08-10 01:35:26 | INFO     | jarvis.voz           | TTS: El sistema se encuentra estable, señor. Dispone de 5.3 GB de RAM libre y 5.1 GB de VRAM libre en la tarjeta NVIDIA GeForce RTX 4060 Laptop GPU.
+2026-08-10 01:35:43 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'clima'
+2026-08-10 01:35:43 | INFO     | jarvis.nlp           | NLP: 'clima' → intent=LINUX_REINICIAR (75%) ent={}
+2026-08-10 01:35:43 | WARNING  | jarvis.intelligence.router | Compuerta semántica bloqueó intención 'LINUX_REINICIAR' para la consulta 'clima'
+2026-08-10 01:35:43 | INFO     | jarvis.nlp           | NLP: 'clima' → intent=LINUX_REINICIAR (75%) ent={}
+2026-08-10 01:35:43 | INFO     | jarvis.voz           | TTS: Eso está fuera de mis capacidades por el momento.
+2026-08-10 01:35:51 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'qué material estás usando'
+2026-08-10 01:35:51 | INFO     | jarvis.nlp           | NLP: 'qué material estás usando' → intent=CONFIRMAR_ESCUCHA (79%) ent={}
+2026-08-10 01:35:51 | INFO     | jarvis.nlp           | NLP: 'qué material estás usando' → intent=CONFIRMAR_ESCUCHA (79%) ent={}
+2026-08-10 01:35:51 | INFO     | jarvis.voz           | TTS: Sí, señor. Te escucho correctamente.
+2026-08-10 01:35:58 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'qué modelo estás usando'
+2026-08-10 01:35:58 | INFO     | jarvis.nlp           | NLP: 'qué modelo estás usando' → intent=CONFIRMAR_ESCUCHA (79%) ent={}
+2026-08-10 01:35:58 | INFO     | jarvis.nlp           | NLP: 'qué modelo estás usando' → intent=CONFIRMAR_ESCUCHA (79%) ent={}
+2026-08-10 01:35:58 | INFO     | jarvis.voz           | TTS: Sí, señor. Te escucho correctamente.
+2026-08-10 01:36:06 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'deportividad'
+2026-08-10 01:36:06 | INFO     | jarvis.nlp           | NLP: 'deportividad' → intent=ABRIR_APP (67%) ent={'app': 'deportividad'}
+2026-08-10 01:36:06 | WARNING  | jarvis.intelligence.router | Compuerta semántica bloqueó intención 'ABRIR_APP' para la consulta 'deportividad'
+2026-08-10 01:36:06 | INFO     | jarvis.nlp           | NLP: 'deportividad' → intent=ABRIR_APP (67%) ent={'app': 'deportividad'}
+2026-08-10 01:36:06 | INFO     | jarvis.voz           | TTS: Aún no sé hacer eso, pero puedo aprender.
+2026-08-10 01:36:12 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'batería'
+2026-08-10 01:36:12 | INFO     | jarvis.nlp           | NLP: 'batería' → intent=CERRAR_APP (71%) ent={'app': 'bateria'}
+2026-08-10 01:36:12 | WARNING  | jarvis.intelligence.router | Compuerta semántica bloqueó intención 'CERRAR_APP' para la consulta 'batería'
+2026-08-10 01:36:12 | INFO     | jarvis.nlp           | NLP: 'batería' → intent=CERRAR_APP (71%) ent={'app': 'bateria'}
+2026-08-10 01:36:12 | INFO     | jarvis.voz           | TTS: No tengo una acción asignada para eso.
+2026-08-10 01:36:21 | INFO     | jarvis.cerebro       | Sesión activada.
+2026-08-10 01:36:28 | INFO     | jarvis.audio.stt.ringbuffer | Texto reconocido desde RingBuffer: 'ya'
+2026-08-10 01:36:28 | INFO     | jarvis.nlp           | NLP: 'ya' → intent=None (0%) ent={}
+2026-08-10 01:36:28 | INFO     | jarvis.nlp           | NLP: 'ya' → intent=None (0%) ent={}
+2026-08-10 01:36:28 | INFO     | jarvis.voz           | TTS: Esa función no la tengo implementada todavía.
+2026-08-10 01:36:37 | INFO     | jarvis.cerebro       | Sesión activada.
+2026-08-10 01:36:43 | INFO     | jarvis.cerebro       | Sesión activada.
+2026-08-10 01:36:46 | INFO     | jarvis.listener_voz  | Listener de voz detenido.
+2026-08-10 01:36:47 | INFO     | jarvis.monitor_audio | MonitorAudio detenido.
+2026-08-10 01:36:47 | INFO     | jarvis.audio.engine  | Deteniendo AudioEngine...
+2026-08-10 01:36:47 | INFO     | jarvis.audio.engine  | [AudioEngine] Bucle de captura terminado.
+2026-08-10 01:36:47 | INFO     | jarvis.audio.engine  | AudioEngine detenido.
+2026-08-10 01:36:47 | INFO     | jarvis.runtime.registry | Modelo [qwen3-4b-q4km] cambió de estado a: STOPPED

@@ -400,7 +400,57 @@ class Cerebro:
                 logger.info("Alias resuelto: '%s' → '%s'", texto_crudo, comando_real)
                 texto_crudo = comando_real
 
-            # ── 2. Análisis NLP ───────────────────────────────────────────────
+            # ── 1.5 Enrutador Cognitivo de Inteligencia (Intelligence Core V1.1) ─
+            from nucleo.intelligence import intelligence_router, response_composer, RouteType
+            from nucleo.llm import local_llm_provider
+
+            route_res = intelligence_router.route(texto_crudo)
+            if route_res.route_type in {
+                RouteType.MATH,
+                RouteType.LOCAL_KNOWLEDGE,
+                RouteType.SELF_QUERY,
+                RouteType.SOCIAL,
+            }:
+                if route_res.route_type == RouteType.MATH:
+                    math_raw = route_res.entities.get("math_result")
+                    expr = str(route_res.entities.get("expression", ""))
+                    comp = response_composer.compose_math(math_raw if math_raw is not None else route_res.direct_response, expression=expr)
+                    respuesta = comp.speech_text
+                elif route_res.route_type == RouteType.LOCAL_KNOWLEDGE:
+                    comp = response_composer.compose_fact(country=str(route_res.entities.get("topic", "")), capital=str(route_res.direct_response or ""))
+                    respuesta = comp.speech_text
+                elif route_res.route_type == RouteType.SELF_QUERY:
+                    comp = response_composer.compose_self_query(route_res.direct_response or "")
+                    respuesta = comp.speech_text
+                else:
+                    comp = response_composer.compose_social(route_res.direct_response or "Para usted, señor, siempre.")
+                    respuesta = comp.speech_text
+
+                hablar(respuesta)
+                guardar_interaccion(texto_crudo, route_res.route_type.value, respuesta)
+                bus.emitir(Eventos.EXITO, {"resultado": respuesta})
+                bus.emitir(Eventos.COMMAND_COMPLETED, {"texto": texto_crudo, "respuesta": respuesta})
+                self._estado = EstadoJarvis.ESCUCHANDO
+                bus.emitir(Eventos.ESCUCHANDO)
+                bus.emitir(Eventos.STATE_CHANGED, {"estado": "escuchando"})
+                gestor_conversacion.activar_ventana_followup(6.0)
+                return respuesta
+
+            elif route_res.route_type == RouteType.CONVERSATION:
+                llm_res = local_llm_provider.generate([{"role": "user", "content": texto_crudo}])
+                comp = response_composer.compose_llm(llm_res.content)
+                respuesta = comp.speech_text
+                hablar(respuesta)
+                guardar_interaccion(texto_crudo, "CONVERSATION", respuesta)
+                bus.emitir(Eventos.EXITO, {"resultado": respuesta})
+                bus.emitir(Eventos.COMMAND_COMPLETED, {"texto": texto_crudo, "respuesta": respuesta})
+                self._estado = EstadoJarvis.ESCUCHANDO
+                bus.emitir(Eventos.ESCUCHANDO)
+                bus.emitir(Eventos.STATE_CHANGED, {"estado": "escuchando"})
+                gestor_conversacion.activar_ventana_followup(6.0)
+                return respuesta
+
+            # ── 2. Análisis NLP de Herramientas y Acciones ─────────────────────
             resultado_nlp = analizar(texto_crudo)
 
             print(

@@ -51,6 +51,11 @@ class RuntimeHandle:
             bus.desuscribir("wake.detected", self.wake_callback)
         if self.audio_engine and self.audio_engine_started_here:
             self.audio_engine.stop()
+        try:
+            from nucleo.runtime import portable_runtime_manager
+            portable_runtime_manager.stop_llm()
+        except Exception:
+            pass
 
 
 def start_python_runtime() -> RuntimeHandle:
@@ -64,6 +69,20 @@ def start_python_runtime() -> RuntimeHandle:
     from nucleo.audio.engine import audio_engine
 
     inicializar()
+
+    # Iniciar runtime LLM en background sin bloquear Audio/Godot
+    def _iniciar_llm_background():
+        try:
+            from nucleo.runtime import portable_runtime_manager
+            portable_runtime_manager.start_llm(model_id="qwen3-4b-q4km", startup_timeout_sec=15.0)
+        except Exception as exc:
+            import logging
+            logging.getLogger("jarvis.runtime").warning("Arranque de LLM en segundo plano falló: %s", exc)
+
+    import threading
+    llm_startup_thread = threading.Thread(target=_iniciar_llm_background, name="LLMBackgroundStartup", daemon=True)
+    llm_startup_thread.start()
+
     engine_started_here = False
     if not audio_engine.is_running:
         if not audio_engine.start():

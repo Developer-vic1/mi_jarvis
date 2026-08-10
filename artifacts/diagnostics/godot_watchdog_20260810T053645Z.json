@@ -1,0 +1,335 @@
+{
+  "timestamp": "20260810T053645Z",
+  "reason": "renderer_memory_limit",
+  "renderer_pid": 1913304,
+  "renderer_stat": {
+    "rss_kib": 1288472.0,
+    "cpu_ticks": 4401.0
+  },
+  "ipc": {
+    "clients": 1,
+    "event_counts": {
+      "jarvis.audio_level": 14551,
+      "wake.score": 180,
+      "wake.rejected": 1642,
+      "ui.godot.command": 71,
+      "ui.godot.setting_requested": 5,
+      "tool.started": 1,
+      "tool.finished": 1,
+      "jarvis.despertando": 9,
+      "jarvis.state.changed": 61,
+      "jarvis.escuchando": 33,
+      "stt.capture.started": 61,
+      "stt.capture.finished": 57,
+      "stt.final": 28,
+      "jarvis.command.received": 26,
+      "audio.state_changed": 52,
+      "jarvis.hablando": 26,
+      "jarvis.voice.started": 26,
+      "jarvis.fin_habla": 26,
+      "jarvis.voice.finished": 26,
+      "jarvis.texto_usuario": 24,
+      "jarvis.procesando": 24,
+      "jarvis.intencion": 11,
+      "jarvis.ejecutando": 3,
+      "jarvis.exito": 16,
+      "jarvis.command.completed": 16,
+      "jarvis.self_listening.blocked": 2
+    },
+    "outbound_counts": {
+      "audio_level": 13269,
+      "activity_state": 4646,
+      "hello": 1,
+      "settings_snapshot": 7,
+      "status_snapshot": 1,
+      "command_catalog": 1,
+      "ui_collapse": 1,
+      "activity_event": 534,
+      "settings_changed": 5,
+      "tool_started": 4,
+      "tool_finished": 17,
+      "capability_result": 8,
+      "error": 57,
+      "state_changed": 148,
+      "tts_started": 52,
+      "tts_finished": 52
+    },
+    "inbound_counts": {
+      "request_status": 1,
+      "collapse_widget": 1,
+      "set_setting": 62,
+      "invoke_capability": 1,
+      "activar_escucha": 7
+    },
+    "recent_ipc": [
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340204.464
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786340204.464
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340204.487
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340204.534
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340204.604
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786340204.605
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340204.627
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340204.698
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786340204.698
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340204.769
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340204.792
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786340204.792
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340204.862
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340204.886
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786340204.886
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340204.909
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340204.932
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340204.955
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340204.978
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786340204.979
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340205.002
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340205.025
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340205.048
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340205.071
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786340205.072
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340205.095
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340205.118
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340205.141
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340205.212
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786340205.212
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340205.235
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340205.258
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340205.281
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340205.304
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786340205.305
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340205.328
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340205.351
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340205.374
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340205.397
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786340205.398
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340205.42
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340205.444
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340205.467
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340205.49
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786340205.49
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340205.513
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340205.537
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340205.607
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786340205.608
+      },
+      {
+        "direction": "out",
+        "type": "audio_level",
+        "timestamp": 1786340205.63
+      }
+    ],
+    "activity_state": {
+      "listening_intensity": 0.5392771353605078,
+      "speech_processing": 4.944452047154984e-102,
+      "reasoning_activity": 6.526367401842756e-64,
+      "memory_activity": 0.0,
+      "tool_activity": 4.236093236678091e-281,
+      "tts_activity": 0.0,
+      "error_activity": 0.0,
+      "last_event": "jarvis.audio_level"
+    },
+    "error_dedup": {}
+  },
+  "audio_engine": {
+    "is_running": true,
+    "stream_open": true,
+    "physical_input_stream_count": 1,
+    "active_sample_rate": 44100,
+    "last_capture_error": ""
+  }
+}

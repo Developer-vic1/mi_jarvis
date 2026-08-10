@@ -84,9 +84,10 @@ Godot never sends shell commands. Python receives commands as `ui.godot.command`
 
 - `scenes/Main.tscn`: app root, IPC, state sync, window behavior.
 - `scenes/JarvisWidget.tscn`: compact voice-first widget.
-- `scenes/ExpandedAssistant.tscn`: assistant control/configuration view.
+- `scenes/ExpandedAssistant.tscn`: assistant control/activity view.
+- `scenes/SettingsWindow.tscn`: independent secondary configuration window (620x520 min, 760x620 default).
 - `scenes/NeuralField.tscn`: abstract neural field renderer.
-- `scenes/SettingsPanel.tscn`: future focused settings panel.
+- `scenes/SettingsPanel.tscn`: focused settings panel container.
 
 ## Scripts
 
@@ -97,7 +98,8 @@ Godot never sends shell commands. Python receives commands as `ui.godot.command`
 - `neural_field.gd`: efficient array-driven neural field drawing.
 - `widget_controller.gd`: compact widget controls.
 - `expanded_assistant.gd`: voice/control expanded surface.
-- `main.gd`: startup, screenshots, window mode and IPC wiring.
+- `settings_window.gd`: secondary Window controller with independent persistence and responsive autowrap layout.
+- `main.gd`: startup, screenshots, window mode, settings window lifecycle and IPC wiring.
 
 ## Neural Field Implementation
 

@@ -198,8 +198,8 @@ CATALOGO_INTENCIONES: dict[str, list[str]] = {
         "borra la carpeta",
     ],
     "BUSCAR_ARCHIVO": [
-        "busca el archivo", "encuentra el archivo", "dónde está",
-        "busca la carpeta", "localiza",
+        "busca archivo", "buscar archivo", "busca el archivo", "encuentra el archivo", "dónde está",
+        "busca la carpeta", "localiza", "busca un archivo", "buscar un archivo",
     ],
 
     # ── Linux / sistema ───────────────────────────────────────────────────────
@@ -407,13 +407,47 @@ def _valor_entidad_suficiente(value: object) -> bool:
     return text not in OBJETOS_GENERICOS and len(text) >= 2
 
 
+VERBOS_ACCION = {
+    "abre", "abrir", "inicia", "iniciar", "lanza", "lanzar", "ejecuta", "ejecutar", "arranca", "arrancar", "pon", "poner", "activa", "activar", "mostrar", "muestra",
+    "cierra", "cerrar", "termina", "terminar", "finaliza", "finalizar", "apaga", "apagar", "deten", "detener", "para", "parar",
+    "reinicia", "reiniciar", "bloquea", "bloquear", "suspende", "suspender", "sube", "subir", "baja", "bajar", "silencia", "silenciar", "actualiza", "actualizar",
+    "crea", "crear", "nuevo", "nueva", "mueve", "mover", "traslada", "copia", "copiar", "duplica", "elimina", "eliminar", "borra", "borrar", "quita", "renombra", "renombrar",
+    "busca", "buscar", "encuentra", "encontrar",
+}
+
+COMANDOS_SISTEMA_DEV = {
+    "git pull", "git push", "git status", "git log", "docker up", "docker down", "docker compose", "php artisan", "flutter run", "python"
+}
+
+INTENCIONES_ACCION_SISTEMA = {
+    "ABRIR_APP", "CERRAR_APP", "ENFOCAR_APP", "MINIMIZAR_APP", "MAXIMIZAR_APP", "CAMBIAR_VENTANA",
+    "ABRIR_INTEGRADOR", "MACRO_FLUTTER", "MACRO_PYTHON", "MACRO_LARAVEL",
+    "ABRIR_WEB", "ABRIR_CARPETA", "CREAR_CARPETA", "CREAR_ARCHIVO",
+    "RENOMBRAR", "MOVER", "COPIAR", "ELIMINAR", "BUSCAR_ARCHIVO",
+    "LINUX_APAGAR", "LINUX_REINICIAR", "LINUX_BLOQUEAR", "LINUX_CERRAR_SESION",
+    "LINUX_VOL_UP", "LINUX_VOL_DOWN", "LINUX_VOL_MUTE",
+    "LINUX_BRILLO_UP", "LINUX_BRILLO_DOWN", "LINUX_ACTUALIZAR",
+}
+
+
 def entidad_requerida_valida(intencion: str | None, entidades: dict, texto: str) -> bool:
     if not intencion:
         return False
+    texto_low = texto.lower()
     if intencion == "ABRIR_INTEGRADOR":
-        return texto in FRASES_EXPLICITAS_INTEGRADOR or "integrador" in texto or "savp" in texto or "entorno" in texto
+        return texto in FRASES_EXPLICITAS_INTEGRADOR or "integrador" in texto_low or "savp" in texto_low or "entorno" in texto_low
+    if intencion == "LINUX_RAM":
+        return "ram" in texto_low or "memoria" in texto_low
+    if intencion == "BUSCAR_ARCHIVO":
+        # No confundir búsquedas de información/conocimiento con búsqueda de archivos
+        if any(w in texto_low for w in ["informacion", "sobre ", "noticias", "clima", "capital", "que es", "quien es"]):
+            return False
+        return _valor_entidad_suficiente(entidades.get("objeto"))
     if intencion in INTENCIONES_REQUIEREN_APP:
-        return _valor_entidad_suficiente(entidades.get("app"))
+        app_val = str(entidades.get("app", "")).lower().strip()
+        if app_val in {"un ejemplo", "ejemplo", "informacion", "clima", "nada", "deportividad", "bateria", "raiz"}:
+            return False
+        return _valor_entidad_suficiente(app_val)
     if intencion in INTENCIONES_REQUIEREN_OBJETO:
         return _valor_entidad_suficiente(entidades.get("objeto"))
     if intencion in INTENCIONES_REQUIEREN_DESTINO:
@@ -424,6 +458,8 @@ def entidad_requerida_valida(intencion: str | None, entidades: dict, texto: str)
     if intencion == "ABRIR_CARPETA":
         return _valor_entidad_suficiente(entidades.get("carpeta"))
     if intencion in {"BUSCAR_WEB"}:
+        if "archivo" in texto_low:
+            return False
         return _valor_entidad_suficiente(entidades.get("query"))
     if intencion in {"DEFINIR"}:
         return _valor_entidad_suficiente(entidades.get("palabra"))
@@ -437,6 +473,17 @@ def semantica_valida(intencion: str | None, texto: str, entidades: dict) -> bool
         return False
     if entrada_demasiado_corta(texto):
         return False
+
+    texto_low = texto.lower()
+    tokens = set(texto_low.split())
+
+    # Fase 1: Exigir verbo de acción o comando explícito para herramientas de sistema
+    if intencion in INTENCIONES_ACCION_SISTEMA:
+        tiene_verbo = bool(tokens & VERBOS_ACCION) or any(cmd in texto_low for cmd in COMANDOS_SISTEMA_DEV)
+        if not tiene_verbo:
+            return False
+
+    # Fase 2: Validar compatibilidad semántica de la entidad
     return entidad_requerida_valida(intencion, entidades, texto)
 
 

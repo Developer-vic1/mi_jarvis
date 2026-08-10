@@ -1,0 +1,13 @@
+[gd_scene load_steps=2 format=3]
+
+[ext_resource type="Script" path="res://scripts/settings_window.gd" id="1"]
+
+[node name="SettingsWindow" type="Window"]
+title = "JARVIS · Configuración"
+position = Vector2i(100, 100)
+size = Vector2i(760, 620)
+visible = false
+wrap_controls = true
+transient = true
+min_size = Vector2i(620, 520)
+script = ExtResource("1")

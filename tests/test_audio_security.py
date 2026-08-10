@@ -91,7 +91,11 @@ def test_tts_self_listening_guard_blocks_own_phrase(monkeypatch):
         old_active = voz._tts_active
         old_text = voz._last_tts_text
         old_finished = voz._last_tts_finished_at
+        old_piper = voz._proc_piper
+        old_aplay = voz._proc_aplay
         voz._tts_active = False
+        voz._proc_piper = None
+        voz._proc_aplay = None
         voz._last_tts_text = "Sí, señor. ¿En qué puedo ayudarle?"
         voz._last_tts_finished_at = time.time() - 10.0
     try:
@@ -105,6 +109,8 @@ def test_tts_self_listening_guard_blocks_own_phrase(monkeypatch):
             voz._tts_active = old_active
             voz._last_tts_text = old_text
             voz._last_tts_finished_at = old_finished
+            voz._proc_piper = old_piper
+            voz._proc_aplay = old_aplay
 
 
 def test_listener_blocks_tts_transcription_before_intent(monkeypatch):
@@ -130,7 +136,11 @@ def test_listener_blocks_tts_transcription_before_intent(monkeypatch):
         old_active = voz._tts_active
         old_text = voz._last_tts_text
         old_finished = voz._last_tts_finished_at
+        old_piper = voz._proc_piper
+        old_aplay = voz._proc_aplay
         voz._tts_active = False
+        voz._proc_piper = None
+        voz._proc_aplay = None
         voz._last_tts_text = "Sí, señor. ¿En qué puedo ayudarle?"
         voz._last_tts_finished_at = time.time() - 10.0
     monkeypatch.setenv("JARVIS_LEGACY_STT", "1")
@@ -146,6 +156,8 @@ def test_listener_blocks_tts_transcription_before_intent(monkeypatch):
             voz._tts_active = old_active
             voz._last_tts_text = old_text
             voz._last_tts_finished_at = old_finished
+            voz._proc_piper = old_piper
+            voz._proc_aplay = old_aplay
         bus.desuscribir("jarvis.self_listening.blocked", _blocked_cb)
 
     assert processed == []

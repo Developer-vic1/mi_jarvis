@@ -9,6 +9,7 @@ var state_controller
 var audio
 var widget
 var expanded
+var _settings_window
 var screenshot_path := ""
 var demo_mode := false
 var demo_state := ""
@@ -204,7 +205,15 @@ func _build_surfaces() -> void:
 	expanded = expanded_scene.instantiate()
 	add_child(expanded)
 
-	widget.settings_requested.connect(func(): _set_mode(MODE_EXPANDED))
+	var settings_scene := load("res://scenes/SettingsWindow.tscn")
+	_settings_window = settings_scene.instantiate()
+	add_child(_settings_window)
+
+	_settings_window.setting_requested.connect(func(key: String, value): backend.send_command("set_setting", {"key": key, "value": value}))
+	_settings_window.command_requested.connect(func(command: String, payload: Dictionary): backend.send_command(command, payload))
+	_settings_window.bring_main_to_front_requested.connect(func(): _show_window(); get_tree().root.grab_focus())
+
+	widget.settings_requested.connect(func(): _open_settings_window())
 	widget.expand_requested.connect(func(): _set_mode(MODE_EXPANDED))
 	widget.close_requested.connect(func(): _close_or_hide())
 	widget.talk_requested.connect(func(): backend.send_command("activar_escucha", {"source": "boton_hablar"}))
@@ -285,6 +294,8 @@ func _on_settings_changed(settings: Dictionary) -> void:
 	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_ALWAYS_ON_TOP, bool(settings.get("always_on_top", false)))
 	if widget:
 		widget.apply_settings(settings)
+	if _settings_window:
+		_settings_window.apply_settings(settings)
 	if expanded and _mode_id == MODE_EXPANDED:
 		expanded.apply_settings(settings)
 		_expanded_settings_dirty = false
@@ -292,6 +303,8 @@ func _on_settings_changed(settings: Dictionary) -> void:
 		_expanded_settings_dirty = true
 
 func _on_command_catalog_changed(catalog: Array) -> void:
+	if _settings_window:
+		_settings_window.apply_command_catalog(catalog)
 	if expanded and _mode_id == MODE_EXPANDED:
 		expanded.apply_command_catalog(catalog)
 		_expanded_catalog_dirty = false
@@ -302,9 +315,15 @@ func _on_capability_result(result: Dictionary) -> void:
 	if expanded:
 		expanded.add_activity("capability_result", result)
 
+func _open_settings_window() -> void:
+	if _settings_window:
+		_settings_window.open_settings()
+
 func _on_ui_command(command: String, _payload: Dictionary) -> void:
 	match command:
-		"open_settings", "expand_widget":
+		"open_settings":
+			_open_settings_window()
+		"expand_widget":
 			_set_mode(MODE_EXPANDED, false)
 		"collapse_widget":
 			_set_mode(MODE_COMPACT, false)
@@ -533,6 +552,14 @@ func _restore_window() -> void:
 		# Aplicar tamaño restaurado
 		DisplayServer.window_set_size(Vector2i(w, h))
 		_set_window_position_clamped(Vector2i(x, y))
+
+		if _settings_window and cfg.has_section("settings_window"):
+			var sx := int(cfg.get_value("settings_window", "x", 120))
+			var sy := int(cfg.get_value("settings_window", "y", 120))
+			var sw := int(cfg.get_value("settings_window", "width", 760))
+			var sh := int(cfg.get_value("settings_window", "height", 620))
+			_settings_window.size = Vector2i(max(620, sw), max(520, sh))
+			_settings_window.position = _clamp_position(Vector2i(sx, sy), _settings_window.size)
 	else:
 		# Primer inicio: centrar UNA vez
 		_first_run = true
@@ -555,6 +582,13 @@ func _save_window() -> void:
 	cfg.set_value("window", "height", wsize.y)
 	cfg.set_value("window", "mode",   _mode_id_to_str(_mode_id))
 	cfg.set_value("window", "screen", DisplayServer.window_get_current_screen())
+
+	if _settings_window:
+		cfg.set_value("settings_window", "x",      _settings_window.position.x)
+		cfg.set_value("settings_window", "y",      _settings_window.position.y)
+		cfg.set_value("settings_window", "width",  _settings_window.size.x)
+		cfg.set_value("settings_window", "height", _settings_window.size.y)
+
 	cfg.save(_config_path())
 
 # ── Utilidades de pantalla ────────────────────────────────────────────────────
