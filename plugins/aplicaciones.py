@@ -43,6 +43,8 @@ class AppEntry:
     aliases: list[str] = field(default_factory=list)  # Aliases de búsqueda
     icono: str = ""
     categorias: str = ""
+    launch_type: str = "desktop"
+    host_app: str = ""
 
     def to_dict(self) -> dict:
         return {
@@ -51,6 +53,8 @@ class AppEntry:
             "aliases": self.aliases,
             "icono": self.icono,
             "categorias": self.categorias,
+            "launch_type": self.launch_type,
+            "host_app": self.host_app,
         }
 
     @classmethod
@@ -61,6 +65,8 @@ class AppEntry:
             aliases=d.get("aliases", []),
             icono=d.get("icono", ""),
             categorias=d.get("categorias", ""),
+            launch_type=d.get("launch_type", "desktop"),
+            host_app=d.get("host_app", ""),
         )
 
 
@@ -246,6 +252,17 @@ def cargar_indice() -> list[AppEntry]:
     return apps
 
 
+def nombre_visible_app(entry: AppEntry, solicitado: str = "") -> str:
+    """Nombre semántico mostrado al usuario, separado del host técnico."""
+    base = entry.nombre.strip()
+    solicitado_norm = solicitado.lower().strip()
+    if "whatsapp" in solicitado_norm or "whatsapp" in base.lower():
+        return "WhatsApp"
+    if base.lower() in {"files"}:
+        return "Archivos"
+    return base
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # BÚSQUEDA FUZZY DE APPS
 # ─────────────────────────────────────────────────────────────────────────────
@@ -383,13 +400,20 @@ class PluginAplicaciones(plugins.BasePlugin):
         if not nombre_app:
             return "¿Qué aplicación deseas abrir?"
 
-        # Verificar primero si ya existe ventana abierta en el escritorio
-        v_existente = gestor_apps_sistema.buscar_ventana(nombre_app)
-        if v_existente:
-            gestor_apps_sistema.enfocar_ventana(v_existente.window_id)
-            nombre_amigable = gestor_apps_sistema.obtener_nombre_amigable_app(v_existente.to_dict())
-            registrar_app_usada(nombre_amigable)
-            return f"Cambiando a {nombre_amigable}."
+        entry = self._gestor.buscar(nombre_app)
+        objetivo_visible = nombre_visible_app(entry, nombre_app) if entry else nombre_app
+
+        # Verificar primero ventanas del objetivo semántico resuelto. Si WhatsApp
+        # vive dentro de Chrome/PWA, la respuesta sigue siendo WhatsApp, no Chrome.
+        nombres_busqueda = [nombre_app]
+        if entry:
+            nombres_busqueda = [entry.nombre] + entry.aliases
+        for nombre_busqueda in nombres_busqueda:
+            v_existente = gestor_apps_sistema.buscar_ventana(nombre_busqueda)
+            if v_existente:
+                gestor_apps_sistema.enfocar_ventana(v_existente.window_id)
+                registrar_app_usada(objetivo_visible)
+                return f"Cambiando a {objetivo_visible}."
 
         RESPUESTAS_SARCASTICAS_APPS = {
             "whatsapp": "Abriendo WhatsApp. Prepárate para responder ese chat que dejaste en visto hace dos días.",
@@ -412,21 +436,19 @@ class PluginAplicaciones(plugins.BasePlugin):
         app_key = nombre_app.lower().strip()
         resp_custom = RESPUESTAS_SARCASTICAS_APPS.get(app_key)
 
-        entry = self._gestor.buscar(nombre_app)
-
         if not entry:
             # Si no está en el índice .desktop, intentar gestor de aplicaciones directo
             ok, msg = gestor_apps_sistema.abrir_aplicacion(nombre_app)
             if ok:
-                registrar_app_usada(nombre_app)
-                return resp_custom or f"__abriendo__{nombre_app}"
+                registrar_app_usada(objetivo_visible)
+                return resp_custom or f"__abriendo__{objetivo_visible}"
             return f"No encontré ninguna aplicación llamada '{nombre_app}'. ¿Puedes intentarlo con otro nombre?"
 
         if abrir_app(entry):
-            registrar_app_usada(entry.nombre)
-            return resp_custom or f"__abriendo__{entry.nombre}"  # señal para que voz use contexto 'abriendo'
+            registrar_app_usada(objetivo_visible)
+            return resp_custom or f"__abriendo__{objetivo_visible}"  # señal para que voz use contexto 'abriendo'
         else:
-            return f"No pude abrir {entry.nombre}. Puede que el programa no esté disponible."
+            return f"No pude abrir {objetivo_visible}. Puede que el programa no esté disponible."
 
 
 

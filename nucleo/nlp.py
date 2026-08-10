@@ -32,6 +32,12 @@ CORRECCIONES_FONETICAS: dict[str, str] = {
     "yarbi": "jarvis",
     "harvis": "jarvis",
     "yarvis,": "jarvis",
+    # Frases de escucha que no deben deformarse hacia apps/comandos
+    "oyes": "oyes",
+    "oirme": "oirme",
+    "oírme": "oírme",
+    "escuchas": "escuchas",
+    "escucharme": "escucharme",
     # Aplicaciones
     "doker": "docker",
     "dóker": "docker",
@@ -94,6 +100,8 @@ CATALOGO_INTENCIONES: dict[str, list[str]] = {
     # ── Macro Integrador SAVP-TIS3 ─────────────────────────────────────────────
     "ABRIR_INTEGRADOR": [
         "abre mi integrador",
+        "abre el integrador",
+        "abre mi proyecto integrador",
         "abrir integrador",
         "inicia mi integrador",
         "abre proyecto integrador",
@@ -315,6 +323,13 @@ CATALOGO_INTENCIONES: dict[str, list[str]] = {
         "muéstrame", "trae",
     ],
 
+    # ── Estado / escucha del asistente ───────────────────────────────────────
+    "CONFIRMAR_ESCUCHA": [
+        "me escuchas", "me oyes", "puedes escucharme", "estas escuchando",
+        "estás escuchando", "estas ahi", "estás ahí", "hola jarvis",
+        "jarvis estas ahi", "jarvis estás ahí", "puedes oirme", "puedes oírme",
+    ],
+
     # ── Ayuda ─────────────────────────────────────────────────────────────────
     "AYUDA": [
         "qué puedes hacer", "ayuda", "comandos", "help", "qué sabes hacer",
@@ -346,6 +361,95 @@ _INDICE_EXACTO: dict[str, str] = {
 _TODAS_LAS_FRASES: list[str] = list(_INDICE_EXACTO.keys())
 
 
+# Umbral mínimo por familia de intención. Las acciones operativas no se ejecutan
+# por similitud débil: si el NLP duda, el cerebro solicita aclaración.
+ACCIONES_OPERATIVAS = {
+    "MOVER", "COPIAR", "ELIMINAR", "RENOMBRAR", "CERRAR_APP", "MINIMIZAR_APP",
+    "MAXIMIZAR_APP", "ENFOCAR_APP", "CAMBIAR_VENTANA", "LINUX_APAGAR",
+    "LINUX_REINICIAR", "LINUX_CERRAR_SESION", "LINUX_ACTUALIZAR",
+}
+ACCIONES_DESTRUCTIVAS = {"ELIMINAR", "LINUX_APAGAR", "LINUX_REINICIAR", "LINUX_CERRAR_SESION"}
+
+ENTRADAS_INCOMPLETAS = {
+    "que", "qué", "eh", "mmm", "mm", "hum", "hola", "abre", "abrir",
+    "mueve", "mover", "borra", "borrar", "ejecuta", "ejecutar", "lanza",
+    "lanzar", "cierra", "cerrar", "elimina", "eliminar", "copia", "copiar",
+    "renombra", "renombrar", "jarvis",
+}
+OBJETOS_GENERICOS = {"", "el", "la", "lo", "los", "las", "un", "una", "archivo", "carpeta", "ventana", "app", "aplicacion", "aplicación", "programa", "que", "qué", "what"}
+INTENCIONES_REQUIEREN_APP = {"ABRIR_APP", "CERRAR_APP", "ENFOCAR_APP", "CAMBIAR_VENTANA", "MINIMIZAR_APP", "MAXIMIZAR_APP"}
+INTENCIONES_REQUIEREN_OBJETO = {"RENOMBRAR", "COPIAR", "ELIMINAR", "BUSCAR_ARCHIVO"}
+INTENCIONES_REQUIEREN_DESTINO = {"MOVER"}
+FRASES_EXPLICITAS_INTEGRADOR = {
+    "abre mi integrador", "abre el integrador", "abre mi proyecto integrador",
+    "abrir integrador", "inicia mi integrador",
+    "abre proyecto integrador", "abre el proyecto", "carga el proyecto",
+    "abre entorno de trabajo", "carga entorno", "abre savp", "abre savp tis3",
+    "inicia savp", "proyecto savp", "trabajo integrador", "quiero trabajar",
+    "vamos a programar",
+}
+
+
+def entrada_demasiado_corta(texto: str) -> bool:
+    limpio = texto.lower().strip()
+    if not limpio:
+        return True
+    if limpio in ENTRADAS_INCOMPLETAS:
+        return True
+    tokens = limpio.split()
+    if len(tokens) == 1 and len(tokens[0]) <= 2:
+        return True
+    return False
+
+
+def _valor_entidad_suficiente(value: object) -> bool:
+    text = str(value or "").lower().strip()
+    return text not in OBJETOS_GENERICOS and len(text) >= 2
+
+
+def entidad_requerida_valida(intencion: str | None, entidades: dict, texto: str) -> bool:
+    if not intencion:
+        return False
+    if intencion == "ABRIR_INTEGRADOR":
+        return texto in FRASES_EXPLICITAS_INTEGRADOR or "integrador" in texto or "savp" in texto or "entorno" in texto
+    if intencion in INTENCIONES_REQUIEREN_APP:
+        return _valor_entidad_suficiente(entidades.get("app"))
+    if intencion in INTENCIONES_REQUIEREN_OBJETO:
+        return _valor_entidad_suficiente(entidades.get("objeto"))
+    if intencion in INTENCIONES_REQUIEREN_DESTINO:
+        obj = str(entidades.get("objeto", "")).lower().strip()
+        return _valor_entidad_suficiente(obj) and any(marker in obj for marker in [" a ", " hacia ", " en ", " carpeta "])
+    if intencion in {"CREAR_CARPETA", "CREAR_ARCHIVO"}:
+        return _valor_entidad_suficiente(entidades.get("nombre"))
+    if intencion == "ABRIR_CARPETA":
+        return _valor_entidad_suficiente(entidades.get("carpeta"))
+    if intencion in {"BUSCAR_WEB"}:
+        return _valor_entidad_suficiente(entidades.get("query"))
+    if intencion in {"DEFINIR"}:
+        return _valor_entidad_suficiente(entidades.get("palabra"))
+    if intencion in {"CALCULAR"}:
+        return _valor_entidad_suficiente(entidades.get("expresion"))
+    return True
+
+
+def semantica_valida(intencion: str | None, texto: str, entidades: dict) -> bool:
+    if not intencion:
+        return False
+    if entrada_demasiado_corta(texto):
+        return False
+    return entidad_requerida_valida(intencion, entidades, texto)
+
+
+def umbral_para_intencion(intencion: str | None) -> float:
+    if not intencion:
+        return 100.0
+    if intencion in ACCIONES_DESTRUCTIVAS:
+        return max(float(UMBRAL_INTENCION), 90.0)
+    if intencion in ACCIONES_OPERATIVAS:
+        return max(float(UMBRAL_INTENCION), 78.0)
+    return float(UMBRAL_INTENCION)
+
+
 # ─────────────────────────────────────────────────────────────────────────────
 # DATACLASS RESULTADO
 # ─────────────────────────────────────────────────────────────────────────────
@@ -361,7 +465,12 @@ class ResultadoNLP:
 
     @property
     def tiene_intencion(self) -> bool:
-        return self.intencion is not None and self.confianza >= UMBRAL_INTENCION
+        if self.intencion is None:
+            return False
+        return (
+            self.confianza >= umbral_para_intencion(self.intencion)
+            and semantica_valida(self.intencion, self.texto_normalizado, self.entidades)
+        )
 
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -453,7 +562,7 @@ NIVELES_PRIORIDAD: list[list[str]] = [
     # Nivel 2: Intenciones Especiales, Ventanas y Comandos Específicos
     [
         "VENTANA_ACTIVA", "LISTAR_APLICACIONES", "CERRAR_APP", "ENFOCAR_APP",
-        "MINIMIZAR_APP", "MAXIMIZAR_APP", "CAMBIAR_VENTANA", "AYUDA",
+        "MINIMIZAR_APP", "MAXIMIZAR_APP", "CAMBIAR_VENTANA", "CONFIRMAR_ESCUCHA", "AYUDA",
         "ABRIR_WEB", "ABRIR_CARPETA", "CREAR_CARPETA", "CREAR_ARCHIVO",
         "RENOMBRAR", "MOVER", "COPIAR", "ELIMINAR", "BUSCAR_ARCHIVO",
         "LINUX_APAGAR", "LINUX_REINICIAR", "LINUX_BLOQUEAR", "LINUX_CERRAR_SESION",
@@ -499,6 +608,8 @@ def extraer_intencion(texto: str) -> tuple[Optional[str], float]:
     from config import WAKE_WORDS
     texto_norm = texto.lower().strip()
     if texto_norm in WAKE_WORDS or texto_norm in ["jarvis", "yarvis", "jarbi", "xarvis", "harvis"]:
+        return None, 0.0
+    if entrada_demasiado_corta(texto_norm):
         return None, 0.0
 
     # 1. Búsqueda exacta nivel por nivel de prioridad
@@ -654,6 +765,11 @@ def extraer_entidades(texto: str, intencion: Optional[str]) -> dict:
         verbs = verbos_map.get(intencion, [])
         obj = limpiar_verbos(texto, verbs)
         entidades["objeto"] = obj
+        if intencion == "MOVER":
+            match = re.match(r"(.+?)\s+(?:a|hacia|en)\s+(.+)", obj)
+            if match:
+                entidades["origen"] = match.group(1).strip()
+                entidades["destino"] = match.group(2).strip()
 
     elif intencion in ("GIT_PULL", "GIT_STATUS", "GIT_LOG", "GIT_PUSH"):
         entidades["git_cmd"] = intencion.lower().replace("git_", "git ").replace("_", " ")

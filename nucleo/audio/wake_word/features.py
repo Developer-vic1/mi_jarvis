@@ -21,6 +21,45 @@ from nucleo.audio.wake_word.detector import OPENWAKEWORD_CHUNK_SAMPLES, WakeWord
 from nucleo.audio.wake_word.registry import ModelRegistry
 
 
+def feature_buffer_to_context_matrix(buffer, window_count: int = 16, feature_dim: int = 96) -> np.ndarray:
+    """Normaliza un feature_buffer OWW a una matriz fija de contexto.
+
+    Esta es la representación compartida entre extracción offline y runtime live:
+    toma las últimas ``window_count`` ventanas y rellena con ceros por delante
+    cuando el utterance aún no produjo suficientes frames.
+    """
+    if buffer is None:
+        return np.zeros((int(window_count), int(feature_dim)), dtype=np.float32)
+    matrix = np.asarray(buffer, dtype=np.float32)
+    if matrix.ndim == 0:
+        matrix = matrix.reshape(1, 1)
+    if matrix.ndim == 1:
+        matrix = matrix.reshape(1, -1)
+    if matrix.shape[1] == 0:
+        matrix = np.zeros((matrix.shape[0] or 1, int(feature_dim)), dtype=np.float32)
+    if matrix.shape[0] < window_count:
+        pad = np.zeros((int(window_count) - matrix.shape[0], matrix.shape[1]), dtype=np.float32)
+        matrix = np.vstack([pad, matrix])
+    return matrix[-int(window_count):, :].astype(np.float32, copy=False)
+
+
+def feature_matrix_to_personalized_vector(matrix, window_count: int = 16, feature_dim: int = 96) -> np.ndarray:
+    """Convierte una matriz de embeddings OWW al vector personalizado 288-dim.
+
+    Política v1: mean/std/max de las últimas ``window_count`` ventanas.
+    Mantener esta función como única fuente evita drift entre evaluación offline
+    y runtime streaming.
+    """
+    context = feature_buffer_to_context_matrix(matrix, window_count=window_count, feature_dim=feature_dim)
+    if context.size == 0:
+        return np.zeros(int(feature_dim) * 3, dtype=np.float32)
+    return np.concatenate([
+        context.mean(axis=0),
+        context.std(axis=0),
+        context.max(axis=0),
+    ]).astype(np.float32)
+
+
 @dataclass
 class WakeFeature:
     sample_id: int | None
@@ -79,7 +118,7 @@ class OpenWakeWordFeatureExtractor:
             chunk_samples=OPENWAKEWORD_CHUNK_SAMPLES,
         )
         matrix = self._current_feature_matrix()
-        vector = self._aggregate(matrix)
+        vector = feature_matrix_to_personalized_vector(matrix, window_count=self.context_frames)
         latency_ms = (time.perf_counter() - start) * 1000.0
         self._last_state_signature = float(matrix[-1].sum()) if matrix.size else 0.0
         self.reset()
@@ -110,20 +149,10 @@ class OpenWakeWordFeatureExtractor:
         model = getattr(backend, "model", None)
         preprocessor = getattr(model, "preprocessor", None)
         buffer = getattr(preprocessor, "feature_buffer", None)
-        if buffer is None:
-            return np.zeros((self.context_frames, 96), dtype=np.float32)
-        matrix = np.asarray(buffer, dtype=np.float32)
-        if matrix.ndim == 1:
-            matrix = matrix.reshape(1, -1)
-        if matrix.shape[0] < self.context_frames:
-            pad = np.zeros((self.context_frames - matrix.shape[0], matrix.shape[1]), dtype=np.float32)
-            matrix = np.vstack([pad, matrix])
-        return matrix[-self.context_frames:, :]
+        return feature_buffer_to_context_matrix(buffer, window_count=self.context_frames)
 
     def _aggregate(self, matrix: np.ndarray) -> np.ndarray:
-        if matrix.size == 0:
-            return np.zeros(288, dtype=np.float32)
-        return np.concatenate([matrix.mean(axis=0), matrix.std(axis=0), matrix.max(axis=0)])
+        return feature_matrix_to_personalized_vector(matrix, window_count=self.context_frames)
 
     @staticmethod
     def _read_wav(path: Path) -> tuple[bytes, int, int]:

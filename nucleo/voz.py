@@ -14,6 +14,9 @@ import random
 import subprocess
 import logging
 import threading
+import time
+import re
+import unicodedata
 from typing import Optional, Tuple
 
 from config import MODELO_VOZ, SAMPLE_RATE_VOZ
@@ -27,6 +30,10 @@ _tts_lock = threading.Lock()
 _proc_lock = threading.Lock()
 _proc_piper: Optional[subprocess.Popen] = None
 _proc_aplay: Optional[subprocess.Popen] = None
+_tts_active = False
+_last_tts_text = ""
+_last_tts_finished_at = 0.0
+_self_listening_grace_s = 0.45
 
 # ─────────────────────────────────────────────────────────────────────────────
 # POOL DE RESPUESTAS NATURALES
@@ -201,7 +208,7 @@ def interrumpir_tts() -> None:
     2. Cancela/mata los procesos activos `proc_piper` y `proc_aplay`.
     3. Emite eventos de interrupción en EventBus.
     """
-    global _proc_piper, _proc_aplay
+    global _proc_piper, _proc_aplay, _tts_active, _last_tts_text, _last_tts_finished_at
     logger.info("[Barge-In] Interrumpiendo reproducción TTS...")
 
     # Vaciar cola de frases pendientes
@@ -226,6 +233,10 @@ def interrumpir_tts() -> None:
                 logger.debug("Error terminando aplay: %s", e)
             _proc_aplay = None
 
+    with _proc_lock:
+        _tts_active = False
+        _last_tts_finished_at = time.time()
+
     bus.emitir(Eventos.VOICE_INTERRUPTED, {"motivo": "barge_in"})
     bus.emitir(Eventos.FIN_HABLA, {"texto": "interrumpido"})
     bus.emitir(Eventos.VOICE_FINISHED, {"texto": "interrumpido"})
@@ -235,6 +246,8 @@ def interrumpir_tts() -> None:
 def esta_hablando_tts() -> bool:
     """Devuelve True si el motor TTS está reproduciendo audio actualmente."""
     with _proc_lock:
+        if _tts_active:
+            return True
         if _proc_piper and _proc_piper.poll() is None:
             return True
         if _proc_aplay and _proc_aplay.poll() is None:
@@ -242,14 +255,54 @@ def esta_hablando_tts() -> bool:
     return not _tts_queue.empty()
 
 
+def debe_ignorar_transcripcion_por_tts(texto: str, *, now: float | None = None) -> bool:
+    """Evita que la salida propia de Piper se convierta en intención de usuario."""
+    now = time.time() if now is None else now
+    normalized = _normalizar_texto(texto)
+    if not normalized:
+        return False
+    with _proc_lock:
+        active = _tts_active or (_proc_piper is not None and _proc_piper.poll() is None) or (_proc_aplay is not None and _proc_aplay.poll() is None)
+        recently_finished = now - _last_tts_finished_at <= _self_listening_grace_s
+        tts_text = _last_tts_text
+    if active or recently_finished:
+        return True
+    return _parece_salida_tts(normalized, _normalizar_texto(tts_text))
+
+
+def _normalizar_texto(texto: str) -> str:
+    value = texto.lower()
+    value = unicodedata.normalize("NFKD", value)
+    value = "".join(ch for ch in value if not unicodedata.combining(ch))
+    value = re.sub(r"[^a-zñ0-9\s]", " ", value)
+    return re.sub(r"\s+", " ", value).strip()
+
+
+def _parece_salida_tts(texto: str, salida_tts: str) -> bool:
+    if not texto or not salida_tts:
+        return False
+    if texto in salida_tts or salida_tts in texto:
+        return True
+    tokens = {t for t in texto.split() if len(t) > 2}
+    tts_tokens = {t for t in salida_tts.split() if len(t) > 2}
+    if not tokens or not tts_tokens:
+        return False
+    overlap = len(tokens & tts_tokens) / max(1, len(tokens))
+    return overlap >= 0.72
+
+
 def _reproducir_tts(texto: str) -> None:
     """
     Sintetiza y reproduce una frase. Se ejecuta exclusivamente en el worker TTS.
     """
-    global _proc_piper, _proc_aplay
+    global _proc_piper, _proc_aplay, _tts_active, _last_tts_text, _last_tts_finished_at
 
     print(f"\n🤖 Jarvis: {texto}")
     logger.info("TTS: %s", texto)
+
+    with _proc_lock:
+        _tts_active = True
+        _last_tts_text = texto
 
     # Notificar a la UI que Jarvis está hablando
     bus.emitir(Eventos.HABLANDO, {"texto": texto})
@@ -257,6 +310,9 @@ def _reproducir_tts(texto: str) -> None:
 
     if not os.path.exists(MODELO_VOZ):
         logger.warning("Modelo de voz no encontrado: %s", MODELO_VOZ)
+        with _proc_lock:
+            _tts_active = False
+            _last_tts_finished_at = time.time()
         bus.emitir(Eventos.FIN_HABLA, {"texto": texto})
         bus.emitir(Eventos.VOICE_FINISHED, {"texto": texto})
         return
@@ -301,6 +357,8 @@ def _reproducir_tts(texto: str) -> None:
         with _proc_lock:
             _proc_piper = None
             _proc_aplay = None
+            _tts_active = False
+            _last_tts_finished_at = time.time()
         # Siempre notificar que terminó de hablar
         bus.emitir(Eventos.FIN_HABLA, {"texto": texto})
         bus.emitir(Eventos.VOICE_FINISHED, {"texto": texto})

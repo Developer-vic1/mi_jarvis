@@ -70,6 +70,8 @@ class AudioEngine:
     # Tiempo entre intentos de reconexión
     RECONNECT_DELAY = 2.0
     MAX_RECONNECT_ATTEMPTS = 5
+    RECONNECT_BACKOFF_S = (0.5, 1.0, 2.0, 5.0)
+    _SAMPLE_RATE_CACHE: dict[str, int] = {}
 
     def __init__(self) -> None:
         self._state_machine = AudioStateMachine()
@@ -150,6 +152,10 @@ class AudioEngine:
     @property
     def stream_open(self) -> bool:
         return self._stream is not None
+
+    @property
+    def physical_input_stream_count(self) -> int:
+        return 1 if self.stream_open else 0
 
     @property
     def last_capture_error(self) -> str:
@@ -314,6 +320,8 @@ class AudioEngine:
                         raise RuntimeError("PyAudio devolvió stream None")
                     self._stream = opened_stream
                     self._active_sample_rate = rate
+                    if self._device_uid:
+                        self._SAMPLE_RATE_CACHE[self._device_uid] = rate
                     negotiation["attempts"].append({"rate": rate, "status": "opened"})
                     negotiation["active_sample_rate"] = rate
                     negotiation["fallback_used"] = rate != self._preferred_sample_rate
@@ -370,8 +378,10 @@ class AudioEngine:
                 "error": str(exc),
             }
         self._native_sample_rate = negotiation.get("native_sample_rate")
+        cache_key = self._device_uid or (str(self._device_index) if self._device_index is not None else None)
+        cached = self._SAMPLE_RATE_CACHE.get(cache_key) if cache_key else None
         ordered: list[int] = []
-        for rate in [preferred, selected, self._native_sample_rate, *self.PREFERRED_SAMPLE_RATES]:
+        for rate in [cached, selected, self._native_sample_rate, preferred, *self.PREFERRED_SAMPLE_RATES]:
             if rate and int(rate) not in ordered:
                 ordered.append(int(rate))
         for rate in negotiation.get("supported_sample_rates", []):
@@ -439,7 +449,7 @@ class AudioEngine:
                     bus.emitir(Eventos.ERROR, {"mensaje": "Micrófono desconectado repetidamente."})
                     break
 
-                time.sleep(self.RECONNECT_DELAY)
+                time.sleep(self._reconnect_delay(reconnect_attempts))
                 if self.reconnect():
                     reconnect_attempts = 0
                 else:
@@ -509,6 +519,11 @@ class AudioEngine:
     _last_activity: float = 0.0
     _IDLE_TIMEOUT: float = 0.4
     _ACTIVITY_THRESHOLD: float = 0.02
+
+    def _reconnect_delay(self, attempt: int) -> float:
+        if attempt < len(self.RECONNECT_BACKOFF_S):
+            return self.RECONNECT_BACKOFF_S[attempt]
+        return self.RECONNECT_BACKOFF_S[-1]
 
     def _emit_mic_activity(self, nivel: float) -> None:
         """Emite eventos MICROPHONE_ACTIVE / MICROPHONE_IDLE."""

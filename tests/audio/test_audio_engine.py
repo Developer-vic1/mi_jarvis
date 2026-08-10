@@ -626,7 +626,7 @@ def test_audio_engine_retries_native_sample_rate_on_invalid_rate(monkeypatch):
     engine._state_machine.try_transition(AudioState.INITIALIZING)
 
     assert engine._open_stream() is True
-    assert opened_rates[:2] == [16000, 44100]
+    assert opened_rates[:1] == [44100]
     assert engine.active_sample_rate == 44100
     assert engine.native_sample_rate == 44100
     assert engine.sample_rate_negotiation["fallback_used"] is True
@@ -688,6 +688,7 @@ def _install_fake_pyaudio(monkeypatch, fail_rates=(), fail_all=False):
 def _patch_engine_device(monkeypatch, native=44100, supported=None):
     from nucleo.audio.device_manager import AudioDevice
     import nucleo.audio.engine as engine_module
+    engine_module.AudioEngine._SAMPLE_RATE_CACHE.clear()
 
     supported = supported or [16000]
     device = AudioDevice(
@@ -739,7 +740,7 @@ def test_audio_engine_start_accepts_16000_and_produces_frames(monkeypatch):
         engine.stop()
 
 
-def test_audio_engine_start_fallback_44100_after_16000_rejected(monkeypatch):
+def test_audio_engine_start_uses_negotiated_44100_without_retrying_16000(monkeypatch):
     from nucleo.audio.engine import AudioEngine
 
     opened_rates = _install_fake_pyaudio(monkeypatch, fail_rates={16000})
@@ -750,9 +751,8 @@ def test_audio_engine_start_fallback_44100_after_16000_rejected(monkeypatch):
         assert engine.start() is True
         assert engine.stream_open is True
         assert engine.active_sample_rate == 44100
-        assert opened_rates[:2] == [16000, 44100]
-        assert engine.sample_rate_negotiation["attempts"][0]["status"] == "failed"
-        assert engine.sample_rate_negotiation["attempts"][1]["status"] == "opened"
+        assert opened_rates[0] == 44100
+        assert engine.sample_rate_negotiation["attempts"][0]["status"] == "opened"
     finally:
         engine.stop()
 
@@ -768,6 +768,32 @@ def test_audio_engine_start_returns_false_when_all_sample_rates_fail(monkeypatch
     assert engine.start() is False
     assert engine.stream_open is False
     assert engine.state == AudioState.ERROR
-    assert 16000 in opened_rates
     assert 44100 in opened_rates
     assert engine.sample_rate_negotiation["active_sample_rate"] is None
+
+
+def test_audio_engine_reconnect_uses_cached_sample_rate_first(monkeypatch):
+    from nucleo.audio.engine import AudioEngine
+
+    opened_rates = _install_fake_pyaudio(monkeypatch)
+    _patch_engine_device(monkeypatch, native=44100, supported=[44100])
+    engine = AudioEngine()
+    try:
+        assert engine.start() is True
+        assert engine.active_sample_rate == 44100
+        engine._close_stream()
+        assert engine.reconnect() is True
+        assert opened_rates[-1] == 44100
+        assert engine.physical_input_stream_count == 1
+    finally:
+        engine.stop()
+
+
+def test_audio_engine_reconnect_backoff_sequence():
+    from nucleo.audio.engine import AudioEngine
+
+    engine = AudioEngine()
+    assert engine._reconnect_delay(0) == 0.5
+    assert engine._reconnect_delay(1) == 1.0
+    assert engine._reconnect_delay(2) == 2.0
+    assert engine._reconnect_delay(99) == 5.0

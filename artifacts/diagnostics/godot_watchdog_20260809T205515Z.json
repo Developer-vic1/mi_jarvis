@@ -1,0 +1,290 @@
+{
+  "timestamp": "20260809T205515Z",
+  "reason": "renderer_memory_limit",
+  "renderer_pid": 1019961,
+  "renderer_stat": {
+    "rss_kib": 2184072.0,
+    "cpu_ticks": 439.0
+  },
+  "ipc": {
+    "clients": 2,
+    "event_counts": {
+      "ui.godot.command": 16
+    },
+    "outbound_counts": {
+      "hello": 2,
+      "settings_snapshot": 18,
+      "activity_state": 34,
+      "activity_event": 16,
+      "status_snapshot": 16,
+      "command_catalog": 16
+    },
+    "inbound_counts": {
+      "request_status": 16
+    },
+    "recent_ipc": [
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308913.169
+      },
+      {
+        "direction": "in",
+        "type": "request_status",
+        "timestamp": 1786308913.426
+      },
+      {
+        "direction": "out",
+        "type": "activity_event",
+        "timestamp": 1786308913.426
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308913.426
+      },
+      {
+        "direction": "out",
+        "type": "status_snapshot",
+        "timestamp": 1786308913.426
+      },
+      {
+        "direction": "out",
+        "type": "settings_snapshot",
+        "timestamp": 1786308913.426
+      },
+      {
+        "direction": "out",
+        "type": "command_catalog",
+        "timestamp": 1786308913.439
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308913.44
+      },
+      {
+        "direction": "in",
+        "type": "request_status",
+        "timestamp": 1786308913.677
+      },
+      {
+        "direction": "out",
+        "type": "activity_event",
+        "timestamp": 1786308913.677
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308913.677
+      },
+      {
+        "direction": "out",
+        "type": "status_snapshot",
+        "timestamp": 1786308913.677
+      },
+      {
+        "direction": "out",
+        "type": "settings_snapshot",
+        "timestamp": 1786308913.677
+      },
+      {
+        "direction": "out",
+        "type": "command_catalog",
+        "timestamp": 1786308913.691
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308913.691
+      },
+      {
+        "direction": "in",
+        "type": "request_status",
+        "timestamp": 1786308913.928
+      },
+      {
+        "direction": "out",
+        "type": "activity_event",
+        "timestamp": 1786308913.928
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308913.928
+      },
+      {
+        "direction": "out",
+        "type": "status_snapshot",
+        "timestamp": 1786308913.928
+      },
+      {
+        "direction": "out",
+        "type": "settings_snapshot",
+        "timestamp": 1786308913.928
+      },
+      {
+        "direction": "out",
+        "type": "command_catalog",
+        "timestamp": 1786308913.942
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308913.943
+      },
+      {
+        "direction": "in",
+        "type": "request_status",
+        "timestamp": 1786308914.179
+      },
+      {
+        "direction": "out",
+        "type": "activity_event",
+        "timestamp": 1786308914.179
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308914.179
+      },
+      {
+        "direction": "out",
+        "type": "status_snapshot",
+        "timestamp": 1786308914.179
+      },
+      {
+        "direction": "out",
+        "type": "settings_snapshot",
+        "timestamp": 1786308914.18
+      },
+      {
+        "direction": "out",
+        "type": "command_catalog",
+        "timestamp": 1786308914.199
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308914.199
+      },
+      {
+        "direction": "in",
+        "type": "request_status",
+        "timestamp": 1786308914.431
+      },
+      {
+        "direction": "out",
+        "type": "activity_event",
+        "timestamp": 1786308914.431
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308914.431
+      },
+      {
+        "direction": "out",
+        "type": "status_snapshot",
+        "timestamp": 1786308914.431
+      },
+      {
+        "direction": "out",
+        "type": "settings_snapshot",
+        "timestamp": 1786308914.431
+      },
+      {
+        "direction": "out",
+        "type": "command_catalog",
+        "timestamp": 1786308914.446
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308914.446
+      },
+      {
+        "direction": "in",
+        "type": "request_status",
+        "timestamp": 1786308914.682
+      },
+      {
+        "direction": "out",
+        "type": "activity_event",
+        "timestamp": 1786308914.682
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308914.682
+      },
+      {
+        "direction": "out",
+        "type": "status_snapshot",
+        "timestamp": 1786308914.682
+      },
+      {
+        "direction": "out",
+        "type": "settings_snapshot",
+        "timestamp": 1786308914.682
+      },
+      {
+        "direction": "out",
+        "type": "command_catalog",
+        "timestamp": 1786308914.696
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308914.696
+      },
+      {
+        "direction": "in",
+        "type": "request_status",
+        "timestamp": 1786308914.933
+      },
+      {
+        "direction": "out",
+        "type": "activity_event",
+        "timestamp": 1786308914.933
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308914.933
+      },
+      {
+        "direction": "out",
+        "type": "status_snapshot",
+        "timestamp": 1786308914.934
+      },
+      {
+        "direction": "out",
+        "type": "settings_snapshot",
+        "timestamp": 1786308914.934
+      },
+      {
+        "direction": "out",
+        "type": "command_catalog",
+        "timestamp": 1786308914.948
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308914.948
+      }
+    ],
+    "activity_state": {
+      "listening_intensity": 0.0,
+      "speech_processing": 0.0,
+      "reasoning_activity": 0.0,
+      "memory_activity": 0.0,
+      "tool_activity": 0.0,
+      "tts_activity": 0.0,
+      "error_activity": 0.0,
+      "last_event": "ui.godot.command"
+    },
+    "error_dedup": {}
+  },
+  "audio_engine": {}
+}

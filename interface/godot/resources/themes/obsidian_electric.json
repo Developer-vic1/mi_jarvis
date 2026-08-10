@@ -1,0 +1,17 @@
+{
+  "name": "OBSIDIAN ELECTRIC",
+  "background": "#030507",
+  "surface": "#070B11",
+  "surface_secondary": "#0A111A",
+  "electric_blue": "#008CFF",
+  "cyan": "#00E5FF",
+  "deep_blue": "#0044FF",
+  "violet": "#8257FF",
+  "neural_gold": "#FFB000",
+  "amber": "#FF8500",
+  "success": "#00E88F",
+  "warning": "#FFB000",
+  "error": "#FF355D",
+  "text": "#EAF6FF",
+  "muted": "#7290AD"
+}

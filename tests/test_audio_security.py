@@ -81,3 +81,72 @@ def test_failsafe_sin_microfono_fisico():
         assert nombre is None
         # Prohibido usar fuentes monitor como fallback
         assert gestor.fijar_microfono_seleccionado(0) is False
+
+
+
+def test_tts_self_listening_guard_blocks_own_phrase(monkeypatch):
+    import nucleo.voz as voz
+
+    with voz._proc_lock:
+        old_active = voz._tts_active
+        old_text = voz._last_tts_text
+        old_finished = voz._last_tts_finished_at
+        voz._tts_active = False
+        voz._last_tts_text = "Sí, señor. ¿En qué puedo ayudarle?"
+        voz._last_tts_finished_at = time.time() - 10.0
+    try:
+        assert voz.debe_ignorar_transcripcion_por_tts("en que puedo ayudarle") is True
+        assert voz.debe_ignorar_transcripcion_por_tts("abre firefox") is False
+        with voz._proc_lock:
+            voz._tts_active = True
+        assert voz.debe_ignorar_transcripcion_por_tts("cualquier texto durante tts") is True
+    finally:
+        with voz._proc_lock:
+            voz._tts_active = old_active
+            voz._last_tts_text = old_text
+            voz._last_tts_finished_at = old_finished
+
+
+def test_listener_blocks_tts_transcription_before_intent(monkeypatch):
+    import nucleo.escucha as escucha
+    import nucleo.voz as voz
+    from nucleo.listener_voz import ListenerVoz
+
+    listener = ListenerVoz()
+    processed = []
+    blocked = []
+    def _blocked_cb(e, d):
+        blocked.append(d)
+    bus.suscribir("jarvis.self_listening.blocked", _blocked_cb)
+    values = iter(["en que puedo ayudarle", None])
+
+    def fake_listen():
+        value = next(values)
+        if value is None:
+            listener._stop_event.set()
+        return value
+
+    with voz._proc_lock:
+        old_active = voz._tts_active
+        old_text = voz._last_tts_text
+        old_finished = voz._last_tts_finished_at
+        voz._tts_active = False
+        voz._last_tts_text = "Sí, señor. ¿En qué puedo ayudarle?"
+        voz._last_tts_finished_at = time.time() - 10.0
+    monkeypatch.setenv("JARVIS_LEGACY_STT", "1")
+    monkeypatch.setattr(escucha, "escuchar_microfono", fake_listen)
+    try:
+        listener.iniciar(lambda texto: processed.append(texto))
+        deadline = time.monotonic() + 1.0
+        while listener._thread and listener._thread.is_alive() and time.monotonic() < deadline:
+            time.sleep(0.01)
+        listener.detener()
+    finally:
+        with voz._proc_lock:
+            voz._tts_active = old_active
+            voz._last_tts_text = old_text
+            voz._last_tts_finished_at = old_finished
+        bus.desuscribir("jarvis.self_listening.blocked", _blocked_cb)
+
+    assert processed == []
+    assert blocked and blocked[0]["texto"] == "en que puedo ayudarle"

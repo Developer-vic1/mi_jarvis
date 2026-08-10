@@ -108,7 +108,7 @@ class WakeWordWorker:
 
     def _frame_has_speech(self, frame: AudioFrame) -> bool:
         try:
-            metrics = self.vad_processor.process_pcm(frame.data)
+            metrics = self.vad_processor.process_pcm(frame.data, sample_rate=frame.sample_rate)
             return any(m.state == VADState.SPEECH or m.probability >= self.vad_processor.speech_threshold for m in metrics)
         except Exception:
             return True

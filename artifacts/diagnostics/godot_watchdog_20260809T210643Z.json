@@ -1,0 +1,292 @@
+{
+  "timestamp": "20260809T210643Z",
+  "reason": "renderer_memory_limit",
+  "renderer_pid": 1042498,
+  "renderer_stat": {
+    "rss_kib": 2103804.0,
+    "cpu_ticks": 430.0
+  },
+  "ipc": {
+    "clients": 2,
+    "event_counts": {
+      "ui.godot.command": 45
+    },
+    "outbound_counts": {
+      "hello": 2,
+      "settings_snapshot": 3,
+      "activity_state": 3,
+      "status_snapshot": 1,
+      "command_catalog": 1,
+      "ui_command": 45
+    },
+    "inbound_counts": {
+      "request_status": 1,
+      "expand_widget": 23,
+      "collapse_widget": 22
+    },
+    "recent_ipc": [
+      {
+        "direction": "in",
+        "type": "expand_widget",
+        "timestamp": 1786309600.833
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309600.833
+      },
+      {
+        "direction": "in",
+        "type": "collapse_widget",
+        "timestamp": 1786309600.953
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309600.953
+      },
+      {
+        "direction": "in",
+        "type": "expand_widget",
+        "timestamp": 1786309601.074
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309601.074
+      },
+      {
+        "direction": "in",
+        "type": "collapse_widget",
+        "timestamp": 1786309601.194
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309601.194
+      },
+      {
+        "direction": "in",
+        "type": "expand_widget",
+        "timestamp": 1786309601.314
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309601.314
+      },
+      {
+        "direction": "in",
+        "type": "collapse_widget",
+        "timestamp": 1786309601.434
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309601.434
+      },
+      {
+        "direction": "in",
+        "type": "expand_widget",
+        "timestamp": 1786309601.555
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309601.555
+      },
+      {
+        "direction": "in",
+        "type": "collapse_widget",
+        "timestamp": 1786309601.675
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309601.675
+      },
+      {
+        "direction": "in",
+        "type": "expand_widget",
+        "timestamp": 1786309601.795
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309601.795
+      },
+      {
+        "direction": "in",
+        "type": "collapse_widget",
+        "timestamp": 1786309601.915
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309601.915
+      },
+      {
+        "direction": "in",
+        "type": "expand_widget",
+        "timestamp": 1786309602.036
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309602.036
+      },
+      {
+        "direction": "in",
+        "type": "collapse_widget",
+        "timestamp": 1786309602.156
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309602.156
+      },
+      {
+        "direction": "in",
+        "type": "expand_widget",
+        "timestamp": 1786309602.276
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309602.276
+      },
+      {
+        "direction": "in",
+        "type": "collapse_widget",
+        "timestamp": 1786309602.396
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309602.396
+      },
+      {
+        "direction": "in",
+        "type": "expand_widget",
+        "timestamp": 1786309602.517
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309602.517
+      },
+      {
+        "direction": "in",
+        "type": "collapse_widget",
+        "timestamp": 1786309602.637
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309602.637
+      },
+      {
+        "direction": "in",
+        "type": "expand_widget",
+        "timestamp": 1786309602.757
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309602.757
+      },
+      {
+        "direction": "in",
+        "type": "collapse_widget",
+        "timestamp": 1786309602.877
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309602.877
+      },
+      {
+        "direction": "in",
+        "type": "expand_widget",
+        "timestamp": 1786309602.998
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309602.998
+      },
+      {
+        "direction": "in",
+        "type": "collapse_widget",
+        "timestamp": 1786309603.118
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309603.118
+      },
+      {
+        "direction": "in",
+        "type": "expand_widget",
+        "timestamp": 1786309603.239
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309603.239
+      },
+      {
+        "direction": "in",
+        "type": "collapse_widget",
+        "timestamp": 1786309603.359
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309603.359
+      },
+      {
+        "direction": "in",
+        "type": "expand_widget",
+        "timestamp": 1786309603.479
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309603.479
+      },
+      {
+        "direction": "in",
+        "type": "collapse_widget",
+        "timestamp": 1786309603.599
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309603.599
+      },
+      {
+        "direction": "in",
+        "type": "expand_widget",
+        "timestamp": 1786309603.72
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786309603.72
+      }
+    ],
+    "activity_state": {
+      "listening_intensity": 0.0,
+      "speech_processing": 0.0,
+      "reasoning_activity": 0.0,
+      "memory_activity": 0.0,
+      "tool_activity": 0.0,
+      "tts_activity": 0.0,
+      "error_activity": 0.0,
+      "last_event": ""
+    },
+    "error_dedup": {}
+  },
+  "audio_engine": {}
+}

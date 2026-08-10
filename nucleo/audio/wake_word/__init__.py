@@ -1,5 +1,12 @@
-"""Wake Word Engine de JARVIS (Bloque 5)."""
+"""Wake Word Engine de JARVIS (Bloque 5 + 5.10)."""
 
+from nucleo.audio.wake_word.personalized_runtime import (
+    ArtifactError,
+    PersonalizedWakeRuntime,
+    PersonalizedWakeRuntimeMetrics,
+    ProfileMismatchError,
+    select_onnx_providers,
+)
 from nucleo.audio.wake_word.detector import (
     OpenWakeWordBackend,
     UnavailableWakeBackend,
@@ -33,6 +40,12 @@ from nucleo.audio.wake_word.worker import WakeWordWorker
 from nucleo.audio.wake_word.runtime import WakeWordRuntime, WakeWordRuntimeState
 
 __all__ = [
+    # Bloque 5.10 — Personalized Wake Runtime
+    "ArtifactError",
+    "PersonalizedWakeRuntime",
+    "PersonalizedWakeRuntimeMetrics",
+    "ProfileMismatchError",
+    "select_onnx_providers",
     "BASE_OPENWAKEWORD_MODEL_ID",
     "BASE_OPENWAKEWORD_MODEL_NAME",
     "DEFAULT_WAKE_THRESHOLD",

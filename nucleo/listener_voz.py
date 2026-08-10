@@ -6,6 +6,7 @@ El hilo principal GTK solo recibe eventos a través del EventBus.
 """
 
 import logging
+import os
 import threading
 from typing import Callable, Optional
 
@@ -43,14 +44,30 @@ class ListenerVoz:
         logger.info("Listener de voz detenido.")
 
     def _run(self, procesar: Callable[[str], object]) -> None:
-        from nucleo.escucha import escuchar_microfono
+        legacy_stt = os.getenv("JARVIS_LEGACY_STT", "").strip().lower() in {"1", "true", "yes", "si", "sí"}
+        if legacy_stt:
+            from nucleo.escucha import escuchar_microfono
+            logger.warning("Listener de voz usando STT legacy explícito con sr.Microphone.")
+        else:
+            from nucleo.audio.stt import escuchar_desde_audio_engine as escuchar_microfono
+            logger.info("Listener de voz usando STT productivo desde AudioEngine/RingBuffer.")
 
         while not self._stop_event.is_set():
             try:
+                if not legacy_stt:
+                    from nucleo.cerebro import sesion_activa
+                    if not sesion_activa():
+                        self._stop_event.wait(0.05)
+                        continue
                 texto = escuchar_microfono()
                 if self._stop_event.is_set():
                     break
                 if not texto:
+                    continue
+                from nucleo.voz import debe_ignorar_transcripcion_por_tts
+                if debe_ignorar_transcripcion_por_tts(texto):
+                    logger.warning("Transcripción ignorada por protección anti-autoescucha: %s", texto)
+                    bus.emitir("jarvis.self_listening.blocked", {"texto": texto})
                     continue
                 bus.emitir(Eventos.COMMAND_RECEIVED, {"texto": texto})
                 procesar(texto)

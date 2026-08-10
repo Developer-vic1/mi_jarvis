@@ -608,3 +608,31 @@ def test_feature_extraction_shape_stable_and_resets_between_samples(wake_env):
     assert feature_a.frame_count == 16
     assert detector.reset_calls >= 2
     assert feature_b.embedding_dim == feature_a.embedding_dim
+
+
+
+def test_wake_worker_passes_frame_sample_rate_to_vad():
+    from nucleo.audio.ring_buffer import AudioFrame
+    from nucleo.audio.wake_word.worker import WakeWordWorker
+    from nucleo.audio.processing.vad_state import VADMetrics, VADState
+
+    class FakeVad:
+        speech_threshold = 0.5
+        def __init__(self):
+            self.sample_rates = []
+        def process_pcm(self, data, sample_rate=None):
+            self.sample_rates.append(sample_rate)
+            return [VADMetrics(state=VADState.SPEECH, probability=0.9)]
+        def reset(self):
+            pass
+
+    class FakeDetector:
+        backend_name = "fake"
+        def process_pcm(self, data, sample_rate=None):
+            from nucleo.audio.wake_word.detector import WakeDetection
+            return WakeDetection(False, "jarvis", 0.1, 0.5, "fake", 0.0, 1.0, backend="fake")
+
+    vad = FakeVad()
+    worker = WakeWordWorker(ring_buffer=None, detector=FakeDetector(), vad_processor=vad, require_vad_speech=True)
+    worker.process_frame(AudioFrame(b"\0" * 2048, 1.0, 1, 44100, 1))
+    assert vad.sample_rates == [44100]

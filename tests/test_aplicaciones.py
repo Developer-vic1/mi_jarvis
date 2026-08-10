@@ -78,3 +78,48 @@ class TestLimpiarExec:
     def test_exec_vacio(self):
         args = _limpiar_exec("")
         assert args == []
+
+
+class TestRoutingSemanticoApps:
+    def test_whatsapp_conserva_objetivo_aunque_host_sea_chrome(self, monkeypatch):
+        import nucleo.memoria as memoria
+        import modulos.gestor_aplicaciones as gestor_mod
+        from plugins.aplicaciones import PluginAplicaciones, AppEntry
+        from modulos.gestor_aplicaciones import VentanaInfo
+
+        usados = []
+        monkeypatch.setattr(memoria, "registrar_app_usada", lambda nombre: usados.append(nombre))
+
+        class FakeIndice:
+            def buscar(self, nombre):
+                return AppEntry(
+                    nombre="WhatsApp Web",
+                    exec_cmd="google-chrome --app=https://web.whatsapp.com",
+                    aliases=["whatsapp", "whatsapp web", "wsp"],
+                    host_app="Google Chrome",
+                )
+
+        class FakeSistema:
+            def __init__(self):
+                self.enfocadas = []
+            def buscar_ventana(self, nombre):
+                if nombre == "whatsapp":
+                    return VentanaInfo("0x777", 0, 7, "google-chrome", "host", "WhatsApp - Google Chrome")
+                return None
+            def enfocar_ventana(self, window_id):
+                self.enfocadas.append(window_id)
+                return True
+            def abrir_aplicacion(self, *args, **kwargs):
+                raise AssertionError("no debe abrir si ya existe ventana objetivo")
+
+        fake_sistema = FakeSistema()
+        monkeypatch.setattr(gestor_mod, "gestor_apps_sistema", fake_sistema)
+        plugin = PluginAplicaciones()
+        plugin._gestor = FakeIndice()
+
+        respuesta = plugin.manejar("ABRIR_APP", {"app": "whatsapp"}, {})
+
+        assert respuesta == "Cambiando a WhatsApp."
+        assert "Chrome" not in respuesta
+        assert fake_sistema.enfocadas == ["0x777"]
+        assert usados == ["WhatsApp"]

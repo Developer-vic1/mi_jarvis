@@ -120,3 +120,49 @@ class TestAnalisis:
         resultado = analizar("busca documentación de Python")
         assert resultado.intencion == "BUSCAR_WEB"
         assert resultado.entidades.get("query")
+
+
+class TestPoliticaIntenciones:
+    @pytest.mark.parametrize("texto", [
+        "me escuchas",
+        "me oyes",
+        "puedes escucharme",
+        "estás ahí",
+        "hola jarvis",
+    ])
+    def test_frases_de_escucha_no_son_mover(self, texto):
+        resultado = analizar(texto)
+        assert resultado.intencion == "CONFIRMAR_ESCUCHA"
+        assert resultado.tiene_intencion
+        assert resultado.intencion != "MOVER"
+
+    def test_accion_operativa_con_confianza_baja_no_se_ejecuta(self):
+        from nucleo.nlp import ResultadoNLP
+        resultado = ResultadoNLP("x", "x", "MOVER", 67.0, {})
+        assert not resultado.tiene_intencion
+
+
+class TestSemanticValidityGate:
+    @pytest.mark.parametrize("texto", ["que", "qué", "abre", "mueve", "borra", "eh", "mmm", "jarvis", "hola"])
+    def test_entradas_incompletas_no_ejecutan_intents(self, texto):
+        resultado = analizar(texto)
+        assert resultado.tiene_intencion is False
+        assert resultado.intencion is None
+
+    @pytest.mark.parametrize("texto", ["abre what", "mueve el", "borra el"])
+    def test_transcripciones_truncadas_no_ejecutan_acciones_operativas(self, texto):
+        resultado = analizar(texto)
+        assert resultado.tiene_intencion is False
+
+    @pytest.mark.parametrize("texto,intencion", [
+        ("qué hora es", "HORA"),
+        ("qué día es hoy", "FECHA"),
+        ("abre WhatsApp", "ABRIR_APP"),
+        ("abre Firefox", "ABRIR_APP"),
+        ("abre mi proyecto integrador", "ABRIR_INTEGRADOR"),
+        ("mueve archivo x a carpeta documentos", "MOVER"),
+    ])
+    def test_comandos_completos_siguen_funcionando(self, texto, intencion):
+        resultado = analizar(texto)
+        assert resultado.intencion == intencion
+        assert resultado.tiene_intencion is True

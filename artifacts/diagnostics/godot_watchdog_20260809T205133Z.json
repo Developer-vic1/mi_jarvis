@@ -1,0 +1,293 @@
+{
+  "timestamp": "20260809T205133Z",
+  "reason": "renderer_memory_limit",
+  "renderer_pid": 1012814,
+  "renderer_stat": {
+    "rss_kib": 2061208.0,
+    "cpu_ticks": 417.0
+  },
+  "ipc": {
+    "clients": 1,
+    "event_counts": {
+      "ui.godot.command": 11
+    },
+    "outbound_counts": {
+      "hello": 11,
+      "settings_snapshot": 12,
+      "activity_state": 23,
+      "activity_event": 11,
+      "status_snapshot": 1,
+      "command_catalog": 1,
+      "ui_command": 10
+    },
+    "inbound_counts": {
+      "request_status": 1,
+      "expand_widget": 5,
+      "collapse_widget": 5
+    },
+    "recent_ipc": [
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786308689.561
+      },
+      {
+        "direction": "out",
+        "type": "hello",
+        "timestamp": 1786308690.062
+      },
+      {
+        "direction": "out",
+        "type": "settings_snapshot",
+        "timestamp": 1786308690.062
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308690.062
+      },
+      {
+        "direction": "in",
+        "type": "collapse_widget",
+        "timestamp": 1786308690.062
+      },
+      {
+        "direction": "out",
+        "type": "activity_event",
+        "timestamp": 1786308690.062
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308690.062
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786308690.062
+      },
+      {
+        "direction": "out",
+        "type": "hello",
+        "timestamp": 1786308690.563
+      },
+      {
+        "direction": "out",
+        "type": "settings_snapshot",
+        "timestamp": 1786308690.563
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308690.563
+      },
+      {
+        "direction": "in",
+        "type": "expand_widget",
+        "timestamp": 1786308690.563
+      },
+      {
+        "direction": "out",
+        "type": "activity_event",
+        "timestamp": 1786308690.563
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308690.563
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786308690.563
+      },
+      {
+        "direction": "out",
+        "type": "hello",
+        "timestamp": 1786308691.064
+      },
+      {
+        "direction": "out",
+        "type": "settings_snapshot",
+        "timestamp": 1786308691.064
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308691.064
+      },
+      {
+        "direction": "in",
+        "type": "collapse_widget",
+        "timestamp": 1786308691.065
+      },
+      {
+        "direction": "out",
+        "type": "activity_event",
+        "timestamp": 1786308691.065
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308691.065
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786308691.065
+      },
+      {
+        "direction": "out",
+        "type": "hello",
+        "timestamp": 1786308691.565
+      },
+      {
+        "direction": "out",
+        "type": "settings_snapshot",
+        "timestamp": 1786308691.566
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308691.566
+      },
+      {
+        "direction": "in",
+        "type": "expand_widget",
+        "timestamp": 1786308691.566
+      },
+      {
+        "direction": "out",
+        "type": "activity_event",
+        "timestamp": 1786308691.566
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308691.566
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786308691.566
+      },
+      {
+        "direction": "out",
+        "type": "hello",
+        "timestamp": 1786308692.067
+      },
+      {
+        "direction": "out",
+        "type": "settings_snapshot",
+        "timestamp": 1786308692.067
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308692.067
+      },
+      {
+        "direction": "in",
+        "type": "collapse_widget",
+        "timestamp": 1786308692.067
+      },
+      {
+        "direction": "out",
+        "type": "activity_event",
+        "timestamp": 1786308692.067
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308692.067
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786308692.067
+      },
+      {
+        "direction": "out",
+        "type": "hello",
+        "timestamp": 1786308692.568
+      },
+      {
+        "direction": "out",
+        "type": "settings_snapshot",
+        "timestamp": 1786308692.569
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308692.569
+      },
+      {
+        "direction": "in",
+        "type": "expand_widget",
+        "timestamp": 1786308692.569
+      },
+      {
+        "direction": "out",
+        "type": "activity_event",
+        "timestamp": 1786308692.569
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308692.569
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786308692.569
+      },
+      {
+        "direction": "out",
+        "type": "hello",
+        "timestamp": 1786308693.07
+      },
+      {
+        "direction": "out",
+        "type": "settings_snapshot",
+        "timestamp": 1786308693.07
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308693.07
+      },
+      {
+        "direction": "in",
+        "type": "collapse_widget",
+        "timestamp": 1786308693.07
+      },
+      {
+        "direction": "out",
+        "type": "activity_event",
+        "timestamp": 1786308693.07
+      },
+      {
+        "direction": "out",
+        "type": "activity_state",
+        "timestamp": 1786308693.07
+      },
+      {
+        "direction": "out",
+        "type": "ui_command",
+        "timestamp": 1786308693.07
+      }
+    ],
+    "activity_state": {
+      "listening_intensity": 0.0,
+      "speech_processing": 0.0,
+      "reasoning_activity": 0.0,
+      "memory_activity": 0.0,
+      "tool_activity": 0.0,
+      "tts_activity": 0.0,
+      "error_activity": 0.0,
+      "last_event": "ui.godot.command"
+    },
+    "error_dedup": {}
+  },
+  "audio_engine": {}
+}

@@ -110,6 +110,13 @@ class JarvisPaths:
         return p
 
     @property
+    def config_dir(self) -> Path:
+        """Directorio de configuración portable de JARVIS."""
+        p = self.data_dir / "config"
+        p.mkdir(parents=True, exist_ok=True)
+        return p
+
+    @property
     def logs_dir(self) -> Path:
         """Directorio de logs."""
         p = self.data_dir / "logs"
@@ -234,6 +241,7 @@ class JarvisPaths:
         return {
             "data_dir": str(self.data_dir),
             "db_path": str(self.db_path),
+            "config_dir": str(self.config_dir),
             "logs_dir": str(self.logs_dir),
             "models_dir": str(self.models_dir),
             "voice_profiles_dir": str(self.voice_profiles_dir),

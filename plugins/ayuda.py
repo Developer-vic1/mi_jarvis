@@ -22,12 +22,15 @@ class PluginAyuda(plugins.BasePlugin):
     def __init__(self) -> None:
         super().__init__(
             nombre="ayuda",
-            intenciones=["AYUDA"],
+            intenciones=["AYUDA", "CONFIRMAR_ESCUCHA"],
             descripcion="Muestra qué puede hacer Jarvis y sus comandos disponibles.",
             categoria="Sistema",
         )
 
     def manejar(self, intencion: str, entidades: dict, contexto: dict) -> str:
+        if intencion == "CONFIRMAR_ESCUCHA":
+            return "Sí, señor. Te escucho correctamente."
+
         categorias = plugins.listar_por_categoria()
 
         if not categorias:
