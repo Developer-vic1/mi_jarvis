@@ -1,7 +1,7 @@
 {
   "schema_version": 1,
-  "approved_downloads": 0,
-  "additional_corpus_bytes": 0,
+  "approved_downloads": 1,
+  "additional_corpus_bytes": 116640,
   "imported_rows": 0,
   "rows_accepted": 0,
   "rows_rejected": 0,
@@ -21,7 +21,7 @@
       "instruction"
     ],
     "original_split": "train",
-    "approval": "pending",
+    "approval": "approved_for_local_review_only",
     "training_allowed": false
   },
   "row_manifest_required_fields": {
@@ -61,5 +61,31 @@
     "dedup_before_assignment": "exact,near_and_semantic_group_review",
     "cutoffs": "10 independent validation groups and 15 independent test groups per supported intent; 50 OOS test groups",
     "freeze_before_final_training": true
+  },
+  "rows_screened": 100,
+  "rows_excluded_before_human_review": 45,
+  "rows_outside_or_incompatible": 55,
+  "next_proposal": {
+    "source_id": "es2bash",
+    "dataset": "dev2bit/es2bash",
+    "source_revision": "7c0103fb59488299a8c3c500e9573fc8820502ec",
+    "revision": "63ef5b38497660263fae3f7bac09fbfde9764d54",
+    "path": "all/train/0000.parquet",
+    "url": "https://huggingface.co/datasets/dev2bit/es2bash/resolve/63ef5b38497660263fae3f7bac09fbfde9764d54/all/train/0000.parquet",
+    "metadata_url": "https://huggingface.co/api/datasets/dev2bit/es2bash/tree/63ef5b38497660263fae3f7bac09fbfde9764d54/all/train",
+    "source_card_url": "https://huggingface.co/datasets/dev2bit/es2bash/raw/7c0103fb59488299a8c3c500e9573fc8820502ec/README.md",
+    "bytes_max": 249583,
+    "sha256": "03c018052b1c5116568076c7cbf56bbbb4c8e36ee8c2b5c746d84d53739a018a",
+    "git_blob": "c67b8dd0dc5f340a6e27b4c0d630876439123734",
+    "license_reported": "Apache-2.0",
+    "original_split": "train",
+    "projection": [
+      "request"
+    ],
+    "inspect_up_to_rows": 100,
+    "scope": "human_review_only",
+    "download_approved": false,
+    "training_approved": false,
+    "source_limit": "declared mixture of manually authored and model-generated requests; exclude rows from real-sample metrics unless human provenance is verified"
   }
 }

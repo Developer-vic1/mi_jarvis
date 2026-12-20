@@ -23,6 +23,9 @@ def main() -> int:
     review.add_argument("--receipt", required=True)
     prepare_oos = work.add_parser("prepare-a1-oos", help="Prepara una hoja local de revisión humana de A1")
     record_oos = work.add_parser("record-a1-oos", help="Valida y registra las decisiones humanas sobre A1")
+    mango = work.add_parser("review-mango", help="Revisa hasta 100 instrucciones del Parquet Mango fijado")
+    mango.add_argument("--root", type=Path, required=True)
+    mango.add_argument("--receipt", required=True)
     for command in (prepare_oos, record_oos):
         command.add_argument("--root", type=Path, required=True)
         command.add_argument("--receipt", required=True)
@@ -57,6 +60,11 @@ def main() -> int:
             from .oos_review import prepare_sheet
 
             output = prepare_sheet(args.root, args.receipt)
+        elif args.command == "review-mango":
+            from .mango_review import prepare_review
+
+            output, sheet = prepare_review(args.root, args.receipt)
+            output["local_review_sheet"] = sheet.name
         else:
             from .oos_review import record_review
 

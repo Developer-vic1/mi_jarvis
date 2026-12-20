@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "state": "metadata_review_only",
+  "state": "mango_authorized_local_review_completed",
   "base_f2_reference": "6e95bd9797b0c21bc399e006a8c6126c8e0250db",
   "branch_base": "4d76ce05c615a414634708274c70c3b33300ec66",
   "target_real_in_domain": 1250,
-  "new_corpus_bytes_downloaded": 0,
-  "new_records_examined": 0,
+  "new_corpus_bytes_downloaded": 116640,
+  "new_records_examined": 100,
   "in_domain_records_approved": 0,
   "sources": [
     {
@@ -17,11 +17,41 @@
       "bytes": 642334,
       "git_blob": "7a365de4cec65d5b81ab370a96b7d4b3a260e166",
       "sha256": null,
-      "published_counts": {"train": 5370, "validation": 597, "test": 664},
+      "published_counts": {
+        "train": 5370,
+        "validation": 597,
+        "test": 664
+      },
       "count_precision": "train approximate, published via dataset card",
-      "fields": ["request", "command"],
-      "evaluation_disposition": "hold",
-      "reason": "Mezcla declarada de texto generado por modelos y solicitudes manuales. Sin procedencia por fila verificada, conteo certificado de origen humano ni SHA-256 publicado del artefacto original."
+      "fields": [
+        "request",
+        "command"
+      ],
+      "evaluation_disposition": "candidate_review_only_provenance_pending",
+      "reason": "El CSV fuente conserva su blob Git. La conversión Parquet tiene SHA-256 publicado. La mezcla de autoría asistida y humana sigue sin procedencia verificable por fila.",
+      "proposed_artifact": {
+        "source_id": "es2bash",
+        "dataset": "dev2bit/es2bash",
+        "source_revision": "7c0103fb59488299a8c3c500e9573fc8820502ec",
+        "revision": "63ef5b38497660263fae3f7bac09fbfde9764d54",
+        "path": "all/train/0000.parquet",
+        "url": "https://huggingface.co/datasets/dev2bit/es2bash/resolve/63ef5b38497660263fae3f7bac09fbfde9764d54/all/train/0000.parquet",
+        "metadata_url": "https://huggingface.co/api/datasets/dev2bit/es2bash/tree/63ef5b38497660263fae3f7bac09fbfde9764d54/all/train",
+        "source_card_url": "https://huggingface.co/datasets/dev2bit/es2bash/raw/7c0103fb59488299a8c3c500e9573fc8820502ec/README.md",
+        "bytes_max": 249583,
+        "sha256": "03c018052b1c5116568076c7cbf56bbbb4c8e36ee8c2b5c746d84d53739a018a",
+        "git_blob": "c67b8dd0dc5f340a6e27b4c0d630876439123734",
+        "license_reported": "Apache-2.0",
+        "original_split": "train",
+        "projection": [
+          "request"
+        ],
+        "inspect_up_to_rows": 100,
+        "scope": "human_review_only",
+        "download_approved": false,
+        "training_approved": false,
+        "source_limit": "declared mixture of manually authored and model-generated requests; exclude rows from real-sample metrics unless human provenance is verified"
+      }
     },
     {
       "source_id": "mango_nlt_bash",
@@ -32,9 +62,14 @@
       "bytes": 257965,
       "git_blob": "ce212ac1537e60f2d1cadf824740a9aec3a903eb",
       "sha256": null,
-      "published_counts": {"train": 2450},
-      "fields": ["instruction", "cmd"],
-      "evaluation_disposition": "candidate_review_only",
+      "published_counts": {
+        "train": 2450
+      },
+      "fields": [
+        "instruction",
+        "cmd"
+      ],
+      "evaluation_disposition": "reviewed_prefix_no_exact_f1_matches",
       "reason": "Procedencia de cada frase sin acreditar en la ficha. La conversión Parquet tiene revisión y huella públicas para un lote pequeño de inspección.",
       "proposed_artifact": {
         "file": "default/train/0000.parquet",
@@ -43,10 +78,23 @@
         "bytes_max": 116640,
         "sha256": "b4d6949a35f309ced9d2772618c489d20273bf82561720b2e60baaa3db42bf55",
         "inspect_up_to_rows": 100,
-        "columns_allowed": ["instruction"],
+        "columns_allowed": [
+          "instruction"
+        ],
         "original_split": "train",
-        "approval": "pending",
+        "approval": "approved_for_local_review_only",
         "training_allowed": false
+      },
+      "local_review": {
+        "total_parquet_metadata_rows": 2450,
+        "rows_inspected": 100,
+        "worksheet_candidates": 55,
+        "exact_contract_matches": 0,
+        "exclusions_before_review": 45,
+        "outside_current_contracts": 52,
+        "incompatible_nearest_contract": 3,
+        "accepted_for_training": 0,
+        "manifest": "revision-mango/manifiesto-mango.json"
       }
     },
     {
@@ -57,8 +105,19 @@
       "file": "es-ES/train-00000-of-00001.parquet",
       "bytes": 786173,
       "sha256": "d36c8a8e94abcf1c796609ccd0dba8d14c19988167ad829412baeca1b97ecb64",
-      "published_counts": {"train": 11514, "validation": 2033, "test": 2974},
-      "fields_reviewed": ["id", "locale", "partition", "intent", "utt", "annot_utt"],
+      "published_counts": {
+        "train": 11514,
+        "validation": 2033,
+        "test": 2974
+      },
+      "fields_reviewed": [
+        "id",
+        "locale",
+        "partition",
+        "intent",
+        "utt",
+        "annot_utt"
+      ],
       "evaluation_disposition": "existing_a1_review_only_for_positive_use",
       "previously_inspected_train_prefix": 300,
       "volume_counts_deduplicated_within_previous_review": {

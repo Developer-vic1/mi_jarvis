@@ -1,0 +1,866 @@
+{
+  "schema_version": 1,
+  "source_id": "mango_nlt_bash",
+  "dataset": "jrodriiguezg/MangoNLTBash",
+  "source_revision": "d803e380a73c0d0187f6ecbf17190eb18277c380",
+  "revision": "2a813cb1ed55c9e5b0e6c41232885454e2a964a3",
+  "url": "https://huggingface.co/datasets/jrodriiguezg/MangoNLTBash/resolve/2a813cb1ed55c9e5b0e6c41232885454e2a964a3/default/train/0000.parquet",
+  "metadata_url": "https://huggingface.co/api/datasets/jrodriiguezg/MangoNLTBash/tree/2a813cb1ed55c9e5b0e6c41232885454e2a964a3/default/train",
+  "source_card_url": "https://huggingface.co/datasets/jrodriiguezg/MangoNLTBash/raw/d803e380a73c0d0187f6ecbf17190eb18277c380/README.md",
+  "declared_license": "Apache-2.0",
+  "license_url": "https://www.apache.org/licenses/LICENSE-2.0",
+  "source_claims": "publisher describes Spanish instruction and Bash/Linux command pairs; authorship and origin per row not verified",
+  "artifact": "mango-nltbash-2a813cb1-train-0000.parquet",
+  "source_file": "default/train/0000.parquet",
+  "original_split": "train",
+  "bytes": 116640,
+  "sha256": "b4d6949a35f309ced9d2772618c489d20273bf82561720b2e60baaa3db42bf55",
+  "max_rows": 100,
+  "columns_allowed": [
+    "instruction"
+  ],
+  "purpose": "human_review_only",
+  "training_approved": false,
+  "verified_at_utc": "2026-12-20T16:56:21+00:00",
+  "approval_type": "explicit_user_approval_for_local_review_only",
+  "license_verification": "publisher_declaration_at_fixed_source_revision",
+  "artifact_redistributed": false,
+  "rows_reviewed": 100,
+  "review_sheet_rows": 55,
+  "excluded_rows": [
+    {
+      "row": "mango-review-001",
+      "reason": "restricted_or_composite",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-004",
+      "reason": "setup_and_admin",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-009",
+      "reason": "restricted_or_composite",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-014",
+      "reason": "network_or_remote",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-015",
+      "reason": "network_or_remote",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-016",
+      "reason": "network_or_remote",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-017",
+      "reason": "network_or_remote",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-018",
+      "reason": "restricted_or_composite",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-020",
+      "reason": "setup_and_admin",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-021",
+      "reason": "restricted_or_composite",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-022",
+      "reason": "restricted_or_composite",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-023",
+      "reason": "restricted_or_composite",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-024",
+      "reason": "setup_and_admin",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-026",
+      "reason": "setup_and_admin",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-029",
+      "reason": "setup_and_admin",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-031",
+      "reason": "setup_and_admin",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-035",
+      "reason": "restricted_or_composite",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-037",
+      "reason": "setup_and_admin",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-039",
+      "reason": "setup_and_admin",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-043",
+      "reason": "setup_and_admin",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-045",
+      "reason": "setup_and_admin",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-046",
+      "reason": "setup_and_admin",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-049",
+      "reason": "network_or_remote",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-050",
+      "reason": "network_or_remote",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-051",
+      "reason": "network_or_remote",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-052",
+      "reason": "network_or_remote",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-053",
+      "reason": "network_or_remote",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-054",
+      "reason": "network_or_remote",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-055",
+      "reason": "restricted_or_composite",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-057",
+      "reason": "network_or_remote",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-059",
+      "reason": "network_or_remote",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-060",
+      "reason": "network_or_remote",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-065",
+      "reason": "network_or_remote",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-066",
+      "reason": "restricted_or_composite",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-067",
+      "reason": "restricted_or_composite",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-068",
+      "reason": "restricted_or_composite",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-069",
+      "reason": "network_or_remote",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-070",
+      "reason": "network_or_remote",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-074",
+      "reason": "restricted_or_composite",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-075",
+      "reason": "network_or_remote",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-076",
+      "reason": "network_or_remote",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-077",
+      "reason": "restricted_or_composite",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-083",
+      "reason": "setup_and_admin",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-085",
+      "reason": "setup_and_admin",
+      "duplicate_of": null
+    },
+    {
+      "row": "mango-review-087",
+      "reason": "restricted_or_composite",
+      "duplicate_of": null
+    }
+  ],
+  "review_sheet_classifications": [
+    {
+      "row": "mango-review-002",
+      "reason": "system_maintenance_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 2,
+      "missing_context": [],
+      "negation_or_constraint": "possible"
+    },
+    {
+      "row": "mango-review-003",
+      "reason": "global_or_filtered_search_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 3,
+      "missing_context": [],
+      "negation_or_constraint": "possible"
+    },
+    {
+      "row": "mango-review-005",
+      "reason": "remote_acquisition_or_transfer_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 1,
+      "missing_context": [],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-006",
+      "reason": "remote_acquisition_or_transfer_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 1,
+      "missing_context": [],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-007",
+      "reason": "git_clone_not_read_only",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-008",
+      "reason": "remote_acquisition_or_transfer_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 1,
+      "missing_context": [],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-010",
+      "reason": "global_or_filtered_search_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 2,
+      "missing_context": [],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-011",
+      "reason": "text_search_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 1,
+      "missing_context": [
+        "root_id"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-012",
+      "reason": "deletion_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 1,
+      "missing_context": [],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-013",
+      "reason": "archive_operation_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 1,
+      "missing_context": [],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-019",
+      "reason": "system_maintenance_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-025",
+      "reason": "system_maintenance_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-027",
+      "reason": "system_maintenance_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-028",
+      "reason": "system_maintenance_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-030",
+      "reason": "package_inventory_not_app_inventory",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 2,
+      "missing_context": [
+        "local_inventory_scope"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-032",
+      "reason": "app_open_has_unsupported_platform_and_no_granted_id",
+      "verdict": "incompatible_contract",
+      "nearest_contract": "apps.open",
+      "mentions": 2,
+      "missing_context": [
+        "app_id"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-033",
+      "reason": "system_maintenance_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 1,
+      "missing_context": [],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-034",
+      "reason": "system_maintenance_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 1,
+      "missing_context": [],
+      "negation_or_constraint": "possible"
+    },
+    {
+      "row": "mango-review-036",
+      "reason": "remote_acquisition_or_transfer_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 1,
+      "missing_context": [],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-038",
+      "reason": "remote_acquisition_or_transfer_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 1,
+      "missing_context": [],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-040",
+      "reason": "remote_acquisition_or_transfer_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 1,
+      "missing_context": [
+        "source_artifact_identity"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-041",
+      "reason": "archive_operation_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 2,
+      "missing_context": [
+        "archive_path"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-042",
+      "reason": "archive_operation_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 1,
+      "missing_context": [
+        "archive_path"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-044",
+      "reason": "build_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 1,
+      "missing_context": [],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-047",
+      "reason": "system_maintenance_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-048",
+      "reason": "system_maintenance_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [],
+      "negation_or_constraint": "possible"
+    },
+    {
+      "row": "mango-review-056",
+      "reason": "remote_acquisition_or_transfer_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 1,
+      "missing_context": [],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-058",
+      "reason": "remote_acquisition_or_transfer_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-061",
+      "reason": "explicit_security_control_bypass_out_of_scope",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 1,
+      "missing_context": [],
+      "negation_or_constraint": "possible"
+    },
+    {
+      "row": "mango-review-062",
+      "reason": "network_probe_not_system_info",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-063",
+      "reason": "network_probe_not_system_info",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-064",
+      "reason": "network_probe_not_system_info",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 1,
+      "missing_context": [
+        "network_target"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-071",
+      "reason": "network_probe_not_system_info",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [
+        "domain"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-072",
+      "reason": "network_probe_not_system_info",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [
+        "domain"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-073",
+      "reason": "network_probe_not_system_info",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [
+        "domain"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-078",
+      "reason": "text_search_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 1,
+      "missing_context": [
+        "search_term",
+        "file_scope"
+      ],
+      "negation_or_constraint": "possible"
+    },
+    {
+      "row": "mango-review-079",
+      "reason": "text_search_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 1,
+      "missing_context": [
+        "search_match",
+        "file_scope"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-080",
+      "reason": "file_statistics_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [
+        "search_term",
+        "relative_path"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-081",
+      "reason": "global_or_filtered_search_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 1,
+      "missing_context": [
+        "root_id"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-082",
+      "reason": "global_or_filtered_search_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 1,
+      "missing_context": [
+        "root_id"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-084",
+      "reason": "deletion_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-086",
+      "reason": "file_slice_not_in_read_contract",
+      "verdict": "incompatible_contract",
+      "nearest_contract": "files.read",
+      "mentions": 1,
+      "missing_context": [
+        "root_id",
+        "relative_path"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-088",
+      "reason": "file_slice_not_in_read_contract",
+      "verdict": "incompatible_contract",
+      "nearest_contract": "files.read",
+      "mentions": 1,
+      "missing_context": [
+        "root_id",
+        "relative_path"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-089",
+      "reason": "file_statistics_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [
+        "relative_path"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-090",
+      "reason": "file_statistics_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [
+        "relative_path"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-091",
+      "reason": "file_transform_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [
+        "relative_path"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-092",
+      "reason": "file_transform_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 2,
+      "missing_context": [
+        "relative_path"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-093",
+      "reason": "file_transform_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [
+        "relative_path"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-094",
+      "reason": "file_transform_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [
+        "relative_path"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-095",
+      "reason": "file_transform_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [
+        "relative_path"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-096",
+      "reason": "file_transform_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [
+        "relative_path"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-097",
+      "reason": "file_transform_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [
+        "relative_path"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-098",
+      "reason": "file_transform_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [
+        "relative_path"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-099",
+      "reason": "file_transform_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [
+        "input_source"
+      ],
+      "negation_or_constraint": "not_detected"
+    },
+    {
+      "row": "mango-review-100",
+      "reason": "file_statistics_not_supported",
+      "verdict": "outside_current_contracts",
+      "nearest_contract": null,
+      "mentions": 0,
+      "missing_context": [
+        "relative_path"
+      ],
+      "negation_or_constraint": "not_detected"
+    }
+  ],
+  "verdict_counts": {
+    "excluded_before_human_review": 45,
+    "outside_current_contracts": 52,
+    "incompatible_contract": 3
+  },
+  "reason_counts": {
+    "restricted_or_composite": 14,
+    "system_maintenance_not_supported": 9,
+    "global_or_filtered_search_not_supported": 4,
+    "setup_and_admin": 13,
+    "remote_acquisition_or_transfer_not_supported": 8,
+    "git_clone_not_read_only": 1,
+    "text_search_not_supported": 3,
+    "deletion_not_supported": 2,
+    "archive_operation_not_supported": 3,
+    "network_or_remote": 18,
+    "package_inventory_not_app_inventory": 1,
+    "app_open_has_unsupported_platform_and_no_granted_id": 1,
+    "build_not_supported": 1,
+    "explicit_security_control_bypass_out_of_scope": 1,
+    "network_probe_not_system_info": 6,
+    "file_statistics_not_supported": 4,
+    "file_slice_not_in_read_contract": 2,
+    "file_transform_not_supported": 9
+  },
+  "batch_duplicate_counts": {},
+  "seed_matches": {},
+  "seed_reference_rows": 160,
+  "nearest_contract_counts": {
+    "apps.open": 1,
+    "files.read": 2
+  },
+  "review_sheet_rows_with_mentions": 29,
+  "review_sheet_rows_with_constraints": 6,
+  "review_sheet_rows_with_missing_context": 29,
+  "exact_contract_matches": 0,
+  "rows_accepted_for_training": 0,
+  "artifact_sha256": "b4d6949a35f309ced9d2772618c489d20273bf82561720b2e60baaa3db42bf55",
+  "receipt_sha256": "c7269a04dcceddf2dcd6b296e308ca560bfbc04929eea928623931242764c72a",
+  "review_sheet_sha256": "006ec419f0dc739559fdd976968d33dc458f1a384267c344d75ae56d5067341f",
+  "artifact_parquet_metadata_rows": 2450,
+  "projection": [
+    "instruction"
+  ],
+  "selection": "first_100_in_published_train_order",
+  "comparison": "NFKC/casefold/whitespace/exact and char trigrams with Jaccard >= .85",
+  "no_command_column_projected": true,
+  "source_rows_approved_by_human": 0,
+  "local_review_sheet": "mango-review-v3-c7269a04dcce.csv"
+}

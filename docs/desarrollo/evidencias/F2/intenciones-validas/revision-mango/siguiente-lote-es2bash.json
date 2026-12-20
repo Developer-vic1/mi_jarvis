@@ -1,0 +1,23 @@
+{
+  "source_id": "es2bash",
+  "dataset": "dev2bit/es2bash",
+  "source_revision": "7c0103fb59488299a8c3c500e9573fc8820502ec",
+  "revision": "63ef5b38497660263fae3f7bac09fbfde9764d54",
+  "path": "all/train/0000.parquet",
+  "url": "https://huggingface.co/datasets/dev2bit/es2bash/resolve/63ef5b38497660263fae3f7bac09fbfde9764d54/all/train/0000.parquet",
+  "metadata_url": "https://huggingface.co/api/datasets/dev2bit/es2bash/tree/63ef5b38497660263fae3f7bac09fbfde9764d54/all/train",
+  "source_card_url": "https://huggingface.co/datasets/dev2bit/es2bash/raw/7c0103fb59488299a8c3c500e9573fc8820502ec/README.md",
+  "bytes_max": 249583,
+  "sha256": "03c018052b1c5116568076c7cbf56bbbb4c8e36ee8c2b5c746d84d53739a018a",
+  "git_blob": "c67b8dd0dc5f340a6e27b4c0d630876439123734",
+  "license_reported": "Apache-2.0",
+  "original_split": "train",
+  "projection": [
+    "request"
+  ],
+  "inspect_up_to_rows": 100,
+  "scope": "human_review_only",
+  "download_approved": false,
+  "training_approved": false,
+  "source_limit": "declared mixture of manually authored and model-generated requests; exclude rows from real-sample metrics unless human provenance is verified"
+}
