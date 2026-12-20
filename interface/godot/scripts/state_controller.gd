@@ -113,10 +113,7 @@ func apply_message(message: Dictionary) -> void:
             current_activity = action_text
             _touch_interaction()
         "tool_finished":
-            set_state("SUCCESS")
-            action_text = String(payload.get("label", payload.get("resultado", "Acción completada")))
-            current_activity = "Acción completada"
-            _touch_interaction()
+            _apply_capability_result(payload)
         "memory_activity":
             current_activity = "Memoria activa"
         "backend_disconnected":
@@ -186,7 +183,7 @@ func _apply_activity_event(payload: Dictionary) -> bool:
             action_text = String(payload.get("descripcion", payload.get("accion", payload.get("label", "Ejecutando acción"))))
             _touch_interaction()
         "jarvis.exito", "tool.finished":
-            action_text = String(payload.get("resultado", payload.get("label", "Acción completada")))
+            action_text = String(payload.get("label", "Resultado recibido"))
             _touch_interaction()
         "jarvis.error":
             action_text = String(payload.get("mensaje", "No pude completar la acción"))
@@ -196,8 +193,25 @@ func _apply_activity_event(payload: Dictionary) -> bool:
     return handled
 
 func _apply_capability_result(payload: Dictionary) -> void:
-    var ok := String(payload.get("status", "")) == "ok"
-    action_text = "Acción completada" if ok else "No pude completar la acción"
+    match String(payload.get("status", "")):
+        "succeeded":
+            set_state("SUCCESS")
+            action_text = "Acción verificada"
+        "accepted":
+            set_state("IDLE")
+            action_text = "Solicitud enviada"
+        "denied":
+            set_state("IDLE")
+            action_text = "Acción no autorizada"
+        "timeout":
+            set_state("ERROR")
+            action_text = "Tiempo de espera agotado"
+        "failed":
+            set_state("ERROR")
+            action_text = "No pude completar la acción"
+        _:
+            set_state("IDLE")
+            action_text = "Resultado recibido"
     current_activity = action_text
     _touch_interaction()
 

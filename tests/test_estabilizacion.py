@@ -9,7 +9,6 @@ from unittest.mock import Mock
 import pytest
 
 from nucleo.cerebro import Cerebro
-from nucleo.conversacion import gestor_conversacion
 from nucleo.ui.autostart import AutostartManager
 from nucleo.ui.godot_settings import GodotSettingsStore
 
@@ -19,11 +18,9 @@ ROOT = Path(__file__).resolve().parents[1]
 
 @pytest.fixture
 def cerebro(monkeypatch):
-    gestor_conversacion.limpiar()
     monkeypatch.setattr("nucleo.cerebro.guardar_interaccion", Mock())
     monkeypatch.setattr("nucleo.cerebro.resolver_alias", lambda _: None)
     yield Cerebro(salida=Mock())
-    gestor_conversacion.limpiar()
 
 
 def test_manual_console_launch_and_exit(tmp_path, monkeypatch):
@@ -114,7 +111,7 @@ def test_negation_does_not_dispatch(cerebro, monkeypatch, command):
     monkeypatch.setattr("plugins.obtener_plugin", plugin_lookup)
     assert "No ejecutaré" in cerebro.procesar(f"jarvis, {command}")
     plugin_lookup.assert_not_called()
-    assert not gestor_conversacion.hay_conversacion_pendiente
+    assert not cerebro.conversacion.hay_conversacion_pendiente
 
 
 def test_conversation_uses_local_fallback_without_network(cerebro, monkeypatch):

@@ -23,7 +23,12 @@ from nucleo.memoria import (
     resolver_alias,
     registrar_app_usada,
 )
-from nucleo.conversacion import gestor_conversacion, FRASES_CONFIRMACION_AFIRMATIVA
+from pathlib import Path
+from threading import RLock
+
+from nucleo.conversacion import GestorConversacion, gestor_conversacion, FRASES_CONFIRMACION_AFIRMATIVA
+from nucleo.privacy import redact
+from nucleo.tool_policy import DISALLOWED, ToolResult, execute, valid_arguments
 from config import TIMEOUT_SESION, WAKE_WORDS, SLEEP_WORDS
 from eventos.bus import bus, Eventos
 
@@ -65,7 +70,10 @@ class Cerebro:
     Motor central de Jarvis con gestión de estado conversacional multi-turno.
     """
 
-    def __init__(self, salida=None) -> None:
+    def __init__(self, salida=None, *, conversacion: GestorConversacion | None = None, botones=False) -> None:
+        self.conversacion = GestorConversacion() if conversacion is None else conversacion
+        self._botones = botones
+        self._entrada = RLock()
         self._salida = salida if salida is not None else lambda texto: hablar(texto)
         self._estado = EstadoJarvis.REPOSO
         self._ultima_actividad = 0.0
@@ -92,14 +100,14 @@ class Cerebro:
         """True si la sesión conversacional está activa o hay turno pendiente."""
         if self._estado == EstadoJarvis.REPOSO:
             return False
-        if gestor_conversacion.hay_conversacion_pendiente:
+        if self.conversacion.hay_conversacion_pendiente:
             return True
         if self._estado in {EstadoJarvis.ESPERANDO_RESPUESTA, EstadoJarvis.ESPERANDO_CONFIRMACION}:
             return True
         if self._ultima_actividad == 0.0:
             return False
         elapsed = time.time() - self._ultima_actividad
-        return elapsed < TIMEOUT_SESION or gestor_conversacion.ventana_followup_activa
+        return elapsed < TIMEOUT_SESION or self.conversacion.ventana_followup_activa
 
     def _activar_sesion(self) -> None:
         """Activa la sesión conversacional."""
@@ -130,22 +138,22 @@ class Cerebro:
         """Pone a Jarvis en modo reposo."""
         self._estado = EstadoJarvis.REPOSO
         self._contexto = {}
-        gestor_conversacion.limpiar()
+        self.conversacion.limpiar()
         bus.emitir(Eventos.REPOSO)
         bus.emitir(Eventos.STATE_CHANGED, {"estado": "reposo"})
         logger.info("Sesión desactivada. Modo reposo.")
 
     def _timeout_expirado(self) -> bool:
         """Verifica si la sesión ha expirado por inactividad."""
-        if gestor_conversacion.hay_conversacion_pendiente:
+        if self.conversacion.hay_conversacion_pendiente:
             return False
         if self._estado == EstadoJarvis.REPOSO:
             return False
-        return (time.time() - self._ultima_actividad) >= TIMEOUT_SESION and not gestor_conversacion.ventana_followup_activa
+        return (time.time() - self._ultima_actividad) >= TIMEOUT_SESION and not self.conversacion.ventana_followup_activa
 
     def verificar_timeout(self) -> bool:
         """Verifica y maneja el timeout de sesión o de conversación."""
-        if gestor_conversacion.verificar_timeout():
+        if self.conversacion.verificar_timeout():
             logger.info("Pregunta pendiente expiró por timeout.")
             if self._estado in {EstadoJarvis.ESPERANDO_RESPUESTA, EstadoJarvis.ESPERANDO_CONFIRMACION}:
                 self._estado = EstadoJarvis.ESCUCHANDO
@@ -187,7 +195,37 @@ class Cerebro:
         texto_norm = texto.lower().strip()
         return any(w in texto_norm for w in SLEEP_WORDS)
 
+    def decidir(self, token: str, confirmar: bool) -> str:
+        with self._entrada:
+            resolved = self.conversacion.resolver_respuesta(
+                "sí" if confirmar else "cancela", token=token, explicit_token=True,
+            )
+            return self._resolver_decision(resolved)
+
+    def _resolver_decision(self, res) -> str:
+        if res.estado == "CONFIRMED" and res.context:
+            ctx = res.context
+            args = {key: value for key, value in res.entidades.items() if key != "_confirmado"}
+            return self._ejecutar_intencion_directa(
+                res.intencion, args, "", routed=True, confirmation=ctx.confirmation, target=ctx.target,
+            )
+        if res.estado == "EXPIRED":
+            message = "La confirmación venció. No tengo ninguna confirmación pendiente."
+        elif res.estado == "CANCELLED":
+            message = res.mensaje or "Operación cancelada."
+        else:
+            message = "La decisión no corresponde a la solicitud vigente."
+        self._estado = EstadoJarvis.ESCUCHANDO
+        self._salida(message)
+        return message
+
     def procesar(self, texto_crudo: str) -> Optional[str]:
+        with self._entrada:
+            if not self.conversacion.session.active:
+                return None
+            return self._procesar_entrada(texto_crudo)
+
+    def _procesar_entrada(self, texto_crudo: str) -> Optional[str]:
         """
         Procesa una entrada de texto del usuario a través del pipeline completo:
         Barge-in → Cancelación → Multi-turno → Wake Word → NLP → Plugin → Respuesta.
@@ -201,6 +239,8 @@ class Cerebro:
             interrumpir_tts()
 
         tiene_wake, comando_restante = self.analizar_wake_word(texto_crudo)
+        if tiene_wake and not comando_restante:
+            self.conversacion.cancelar()
         if tiene_wake and comando_restante:
             if not self.sesion_activa:
                 self._activar_sesion_silenciosa()
@@ -211,19 +251,19 @@ class Cerebro:
 
         negado = intelligence_router.is_negated(texto_crudo)
         if negado and (self.sesion_activa or tiene_wake):
-            if gestor_conversacion.hay_conversacion_pendiente:
-                gestor_conversacion.cancelar()
+            if self.conversacion.hay_conversacion_pendiente:
+                self.conversacion.cancelar()
                 respuesta = "Operación cancelada."
             else:
-                respuesta = "Entendido. No ejecutaré ninguna acción."
+                respuesta = intelligence_router.negation_response(texto_crudo)
             self._estado = EstadoJarvis.ESCUCHANDO
             self._salida(respuesta)
             return respuesta
 
         # ── 2. Cancelación explícita durante conversación activa ──────────────
         if any(c == texto_norm or texto_norm.startswith(c + " ") for c in ["cancelar", "cancela", "olvidate", "olvidalo", "olvídate", "olvídalo", "dejalo", "déjalo", "no importa"]):
-            if gestor_conversacion.hay_conversacion_pendiente or self._estado in {EstadoJarvis.ESPERANDO_RESPUESTA, EstadoJarvis.ESPERANDO_CONFIRMACION}:
-                gestor_conversacion.cancelar()
+            if self.conversacion.hay_conversacion_pendiente or self._estado in {EstadoJarvis.ESPERANDO_RESPUESTA, EstadoJarvis.ESPERANDO_CONFIRMACION}:
+                self.conversacion.cancelar()
                 self._estado = EstadoJarvis.ESCUCHANDO
                 bus.emitir(Eventos.ESCUCHANDO)
                 bus.emitir(Eventos.STATE_CHANGED, {"estado": "escuchando"})
@@ -232,50 +272,62 @@ class Cerebro:
                 return respuesta
 
         # ── 3. Verificar timeout conversacional ───────────────────────────────
-        if gestor_conversacion.verificar_timeout():
+        if self.conversacion.verificar_timeout():
             if self._estado in {EstadoJarvis.ESPERANDO_RESPUESTA, EstadoJarvis.ESPERANDO_CONFIRMACION}:
                 self._estado = EstadoJarvis.ESCUCHANDO
                 bus.emitir(Eventos.ESCUCHANDO)
 
         # ── 4. Manejo de Turno Conversacional Pendiente (AWAITING_REPLY) ───────
-        if gestor_conversacion.hay_conversacion_pendiente:
+        if self.conversacion.hay_conversacion_pendiente:
             self._actualizar_actividad()
 
             # Comprobar si el usuario cambió de tema con un comando completo nuevo
             resultado_nuevo = analizar(texto_crudo)
-            es_confirmacion = gestor_conversacion.es_confirmacion_afirmativa(texto_crudo) or gestor_conversacion.es_confirmacion_negativa(texto_crudo)
-            
+            es_confirmacion = self.conversacion.es_confirmacion_afirmativa(texto_crudo) or self.conversacion.es_confirmacion_negativa(texto_crudo)
+
             if resultado_nuevo.tiene_intencion and not es_confirmacion and resultado_nuevo.intencion not in {"CONFIRMAR_ESCUCHA"}:
                 logger.info(
                     "Cambio de tema detectado durante pregunta pendiente: cancelando '%s' y ejecutando '%s'",
-                    gestor_conversacion.intencion_pendiente, resultado_nuevo.intencion
+                    self.conversacion.intencion_pendiente, resultado_nuevo.intencion
                 )
-                gestor_conversacion.cancelar()
+                self.conversacion.cancelar()
                 return self._procesar_comando(texto_crudo)
 
             # Resolver con el gestor de conversación
-            res = gestor_conversacion.resolver_respuesta(texto_crudo)
-
+            res = self.conversacion.resolver_respuesta(
+                texto_crudo, explicit_token=self._botones and es_confirmacion,
+            )
             if res.estado == "CONFIRMED" and res.intencion:
-                self._estado = EstadoJarvis.EJECUTANDO
-                return self._ejecutar_intencion_directa(res.intencion, res.entidades, texto_crudo)
+                return self._resolver_decision(res)
+            if res.estado == "DENIED":
+                respuesta = "Usa los botones de la solicitud vigente para decidir."
+                self._salida(respuesta)
+                return respuesta
+            if res.estado == "PARAM_RESOLVED" and res.intencion:
+                ctx = res.context
+                extra = " a " if ctx.missing_param == "destino" else " "
+                full_command = ctx.route_text + extra + res.entidades[ctx.missing_param]
+                route = intelligence_router.route(full_command)
+                if route.intent == res.intencion:
+                    return self._ejecutar_intencion_directa(
+                        res.intencion, route.entities, full_command, routed=True,
+                    )
+                respuesta = "Repite la instrucción completa con el dato solicitado."
+                self._salida(respuesta)
+                return respuesta
 
-            elif res.estado == "PARAM_RESOLVED" and res.intencion:
-                self._estado = EstadoJarvis.EJECUTANDO
-                return self._ejecutar_intencion_directa(res.intencion, res.entidades, texto_crudo)
-
-            elif res.estado == "CANCELLED":
+            if res.estado == "CANCELLED":
                 self._estado = EstadoJarvis.ESCUCHANDO
                 bus.emitir(Eventos.ESCUCHANDO)
                 bus.emitir(Eventos.STATE_CHANGED, {"estado": "escuchando"})
                 resp = res.mensaje or "Operación cancelada."
                 self._salida(resp)
-                guardar_interaccion(texto_crudo, "CANCELADO", resp)
+                self._guardar_interaccion(texto_crudo, "CANCELADO", resp)
                 return resp
 
             elif res.estado == "AMBIGUOUS":
                 self._estado = EstadoJarvis.ESPERANDO_RESPUESTA
-                bus.emitir(Eventos.ESPERANDO, {"pregunta": res.mensaje, "tipo": "AMBIGUO"})
+                bus.emitir(Eventos.ESPERANDO, {"tipo": "AMBIGUO"})
                 bus.emitir(Eventos.STATE_CHANGED, {"estado": "esperando"})
                 resp = res.mensaje or "No entendí claramente. ¿Desea confirmar? Diga sí o no."
                 self._salida(resp)
@@ -284,7 +336,7 @@ class Cerebro:
         # ── 5. Análisis de Wake Word ──────────────────────────────────────────
         if tiene_wake and not comando_restante:
             # Wake word pura: activar sesión
-            gestor_conversacion.cancelar()
+            self.conversacion.cancelar()
             self._activar_sesion()
             respuesta = "Sí, señor. ¿En qué puedo ayudarle?"
             self._salida(respuesta)
@@ -296,13 +348,13 @@ class Cerebro:
             return self._procesar_comando(comando_restante)
 
         # ── 6. Protección: "sí" / "no" sueltos sin contexto no ejecutan nada ─
-        if gestor_conversacion._normalizar_texto(texto_crudo) in FRASES_CONFIRMACION_AFIRMATIVA:
-            if not gestor_conversacion.hay_conversacion_pendiente:
-                if self.sesion_activa:
-                    resp = "No tengo ninguna confirmación pendiente, señor."
-                    self._salida(resp)
-                    return resp
-                return None
+        if self.conversacion._normalizar_texto(texto_crudo) in FRASES_CONFIRMACION_AFIRMATIVA:
+            res = self.conversacion.resolver_respuesta(texto_crudo, explicit_token=True)
+            if res.estado == "EXPIRED":
+                return self._resolver_decision(res)
+            respuesta = "No tengo ninguna confirmación pendiente, señor."
+            self._salida(respuesta)
+            return respuesta
 
         # ── 7. Estado REPOSO sin wake word: ignorar ───────────────────────────
         if not self.sesion_activa:
@@ -318,53 +370,98 @@ class Cerebro:
         if self.es_sleep_word(texto_crudo):
             self._desactivar_sesion()
             self._salida(frase_aleatoria("reposo"))
-            guardar_interaccion(texto_crudo, "DESCANSAR", "Modo reposo")
+            self._guardar_interaccion(texto_crudo, "DESCANSAR", "Modo reposo")
             return None
 
         return self._procesar_comando(texto_crudo)
 
     def _ejecutar_intencion_directa(
-        self, intencion: str, entidades: Dict[str, Any], texto_crudo: str
-    ) -> Optional[str]:
-        """Ejecuta un plugin directamente con parámetros resueltos."""
-        self._estado = EstadoJarvis.EJECUTANDO
-        bus.emitir(Eventos.EJECUTANDO, {
-            "accion": intencion,
-            "descripcion": f"Ejecutando {intencion} con parámetros completados",
-        })
-        bus.emitir(Eventos.STATE_CHANGED, {"estado": "ejecutando"})
+        self, intencion: str, entidades: Dict[str, Any], texto_crudo: str,
+        *, routed=False, confirmation=None, target=None,
+    ) -> str:
+        """Single dispatch for initial, completed and confirmed tool requests."""
+        from macros.gestor_macros import es_macro
 
-        plugin = plugins.obtener_plugin(intencion)
-        if not plugin:
-            respuesta = f"No encontré la función para {intencion}."
-            self._salida(respuesta)
-            self._estado = EstadoJarvis.ESCUCHANDO
-            bus.emitir(Eventos.ESCUCHANDO)
-            return respuesta
-
-        respuesta_raw = plugin.manejar(intencion, entidades, self._contexto)
-        respuesta = self._procesar_respuesta_plugin(
-            respuesta_raw, ResultadoNLP(texto_crudo, texto_crudo, intencion=intencion, entidades=entidades),
-        )
-
-        if respuesta:
-            self._salida(respuesta)
-            guardar_interaccion(texto_crudo, intencion, respuesta)
-            bus.emitir(Eventos.EXITO, {"resultado": respuesta})
-            bus.emitir(Eventos.COMMAND_COMPLETED, {"texto": texto_crudo, "respuesta": respuesta})
-
-        # Si tras la respuesta quedó una pregunta pendiente, quedar en ESPERANDO_RESPUESTA
-        if gestor_conversacion.hay_conversacion_pendiente:
-            self._estado = EstadoJarvis.ESPERANDO_RESPUESTA
-            bus.emitir(Eventos.ESPERANDO, {"intencion": intencion, "pregunta": respuesta})
-            bus.emitir(Eventos.STATE_CHANGED, {"estado": "esperando"})
+        session = self.conversacion.session
+        plugin = plugins.obtener_plugin(intencion) if routed else None
+        if not (routed and session.active and valid_arguments(intencion, entidades)):
+            outcome = ToolResult("denied", "invalid_tool_request")
+        elif intencion in DISALLOWED or es_macro(intencion):
+            outcome = ToolResult("denied", "tool_not_authorized")
+        elif not plugin:
+            outcome = ToolResult("denied", "tool_not_registered")
         else:
-            self._estado = EstadoJarvis.ESCUCHANDO
+            context = dict(self._contexto)
+            if intencion in {"ELIMINAR", "MOVER", "COPIAR", "RENOMBRAR", "CREAR_ARCHIVO", "CREAR_CARPETA"}:
+                root = str(Path(context.get("ubicacion_actual") or Path.home()).resolve())
+                context["ubicacion_actual"] = root
+                if intencion != "ELIMINAR":
+                    target = root
+            outcome = execute(
+                session, intencion, entidades,
+                lambda: self._invocar_plugin(plugin, intencion, entidades, context, target, confirmation),
+                routed=routed, confirmation=confirmation, target=target,
+            )
+            if outcome.status == "needs_confirmation":
+                return self._pedir_confirmacion(plugin, intencion, entidades, context, target)
+
+        respuesta = self._procesar_respuesta_plugin(outcome, intencion, entidades, texto_crudo)
+        self._salida(respuesta)
+        if outcome.status in {"reported", "succeeded", "accepted"} and texto_crudo:
+            self._guardar_interaccion(texto_crudo, intencion, respuesta)
+        bus.emitir("tool.finished", {"status": outcome.status, "reason": outcome.reason})
+        if outcome.status == "succeeded":
+            bus.emitir(Eventos.EXITO, {"status": "succeeded"})
+        bus.emitir(Eventos.COMMAND_COMPLETED)
+        pending = self.conversacion.hay_conversacion_pendiente
+        self._estado = EstadoJarvis.ESPERANDO_RESPUESTA if pending else EstadoJarvis.ESCUCHANDO
+        if not pending:
             bus.emitir(Eventos.ESCUCHANDO)
             bus.emitir(Eventos.STATE_CHANGED, {"estado": "escuchando"})
-            gestor_conversacion.activar_ventana_followup(6.0)
-
+            self.conversacion.activar_ventana_followup(6.0)
         return respuesta
+
+    def _invocar_plugin(self, plugin, intencion, entidades, context, target, confirmation):
+        self._estado = EstadoJarvis.EJECUTANDO
+        bus.emitir(Eventos.EJECUTANDO, {"accion": intencion})
+        bus.emitir(Eventos.STATE_CHANGED, {"estado": "ejecutando"})
+        args = dict(entidades)
+        if confirmation and intencion == "ELIMINAR":
+            return plugin.eliminar_confirmado(target, context)
+        return plugin.manejar(intencion, args, context)
+
+    def _pedir_confirmacion(self, plugin, intencion, entidades, context, target) -> str:
+        if intencion == "ELIMINAR":
+            target, pregunta = plugin.preparar_eliminacion(entidades, context)
+            if target is None:
+                respuesta = self._procesar_respuesta_plugin(
+                    ToolResult("reported", "legacy_response", pregunta), intencion, entidades, "elimina",
+                )
+                self._salida(respuesta)
+                return respuesta
+        else:
+            actions = {
+                "LINUX_APAGAR": "apagar el sistema", "LINUX_REINICIAR": "reiniciar el sistema",
+                "LINUX_CERRAR_SESION": "cerrar la sesión", "LINUX_BLOQUEAR": "bloquear la pantalla",
+                "MOVER": "mover el elemento", "COPIAR": "copiar el elemento", "RENOMBRAR": "renombrar el elemento",
+                "CERRAR_APP": "cerrar la aplicación", "CREAR_ARCHIVO": "crear el archivo",
+                "CREAR_CARPETA": "crear la carpeta",
+            }
+            action = actions[intencion]
+            if any(entidades.values()):
+                action += " (" + ", ".join(redact(value) for value in entidades.values() if value) + ")"
+            pregunta = f"¿Deseas {action}? Di sí para confirmar o no para cancelar."
+        self.conversacion.registrar_solicitud_confirmacion(
+            intencion=intencion, accion=intencion, pregunta=pregunta, entidades=entidades, target=target,
+        )
+        self._estado = EstadoJarvis.ESPERANDO_CONFIRMACION
+        self._salida(pregunta)
+        return pregunta
+
+    @staticmethod
+    def _guardar_interaccion(texto: str, intencion: str, respuesta: str) -> None:
+        if redact(texto) == texto and redact(respuesta) == respuesta:
+            guardar_interaccion(texto, intencion, respuesta)
 
     def _procesar_comando(self, texto_crudo: str) -> Optional[str]:
         """Procesa un comando NLP general."""
@@ -379,15 +476,13 @@ class Cerebro:
             texto_crudo = resto
 
         self._estado = EstadoJarvis.PROCESANDO
-        bus.emitir(Eventos.TEXTO_USUARIO, {"texto": texto_crudo})
-        bus.emitir(Eventos.PROCESANDO, {"texto": texto_crudo})
+        bus.emitir(Eventos.PROCESANDO)
         bus.emitir(Eventos.STATE_CHANGED, {"estado": "procesando"})
 
         try:
             # ── 1. Resolver alias ─────────────────────────────────────────────
             comando_real = resolver_alias(texto_crudo)
             if comando_real:
-                logger.info("Alias resuelto: '%s' → '%s'", texto_crudo, comando_real)
                 texto_crudo = comando_real
 
             # ── 1.5 Enrutador Cognitivo de Inteligencia (Intelligence Core V1.1) ─
@@ -418,13 +513,20 @@ class Cerebro:
                     respuesta = comp.speech_text
 
                 self._salida(respuesta)
-                guardar_interaccion(texto_crudo, route_res.route_type.value, respuesta)
-                bus.emitir(Eventos.EXITO, {"resultado": respuesta})
-                bus.emitir(Eventos.COMMAND_COMPLETED, {"texto": texto_crudo, "respuesta": respuesta})
+                self._guardar_interaccion(texto_crudo, route_res.route_type.value, respuesta)
+                bus.emitir(Eventos.EXITO)
+                bus.emitir(Eventos.COMMAND_COMPLETED)
                 self._estado = EstadoJarvis.ESCUCHANDO
                 bus.emitir(Eventos.ESCUCHANDO)
                 bus.emitir(Eventos.STATE_CHANGED, {"estado": "escuchando"})
-                gestor_conversacion.activar_ventana_followup(6.0)
+                self.conversacion.activar_ventana_followup(6.0)
+                return respuesta
+
+            if comando_real and route_res.route_type == RouteType.TOOL:
+                respuesta = "Indica la acción directamente para poder validarla."
+                self._salida(respuesta)
+                self._estado = EstadoJarvis.ESCUCHANDO
+                bus.emitir(Eventos.ESCUCHANDO)
                 return respuesta
 
             if route_res.route_type in {RouteType.BLOCKED, RouteType.CONVERSATION}:
@@ -434,24 +536,16 @@ class Cerebro:
                     else "No puedo ejecutar esa instrucción."
                 )
                 self._salida(respuesta)
-                guardar_interaccion(texto_crudo, route_res.route_type.value, respuesta)
+                self._guardar_interaccion(texto_crudo, route_res.route_type.value, respuesta)
                 self._estado = EstadoJarvis.ESCUCHANDO
                 bus.emitir(Eventos.ESCUCHANDO)
                 bus.emitir(Eventos.STATE_CHANGED, {"estado": "escuchando"})
                 return respuesta
 
-            print(
-                f"\n  🧠 NLP: '{resultado_nlp.texto_normalizado}' "
-                f"→ intención={resultado_nlp.intencion} "
-                f"({resultado_nlp.confianza:.0f}%) "
-                f"entidades={resultado_nlp.entidades}"
-            )
-
             bus.emitir(Eventos.INTENCION, {
                 "intencion": resultado_nlp.intencion or "DESCONOCIDO",
-                "confianza": resultado_nlp.confianza,
-                "texto_normalizado": resultado_nlp.texto_normalizado,
-                "entidades": resultado_nlp.entidades,
+                "confianza": route_res.confidence,
+                "confidence_source": route_res.confidence_source,
             })
 
             # ── 3. Si no hay intención clara ──────────────────────────────────
@@ -459,196 +553,85 @@ class Cerebro:
                 # Comprobar si es una petición incompleta que amerita pregunta
                 intencion_tentativa = resultado_nlp.intencion
                 if intencion_tentativa == "MOVER" and "objeto" in resultado_nlp.entidades:
-                    ctx = gestor_conversacion.registrar_pregunta(
+                    ctx = self.conversacion.registrar_pregunta(
                         intencion="MOVER",
                         parametro_faltante="destino",
                         pregunta="¿A dónde desea moverlo?",
                         entidades_existentes=resultado_nlp.entidades,
-                        question_type="PATH",
+                        question_type="PATH", route_text=texto_crudo,
                     )
                     self._estado = EstadoJarvis.ESPERANDO_RESPUESTA
-                    bus.emitir(Eventos.ESPERANDO, {"pregunta": ctx.pending_question, "intencion": "MOVER"})
+                    bus.emitir(Eventos.ESPERANDO, {"intencion": "MOVER"})
                     bus.emitir(Eventos.STATE_CHANGED, {"estado": "esperando"})
                     self._salida(ctx.pending_question)
                     return ctx.pending_question
 
                 if intencion_tentativa == "ABRIR_APP" and resultado_nlp.texto_normalizado in {"abre", "abrir", "abre la aplicacion", "abre una aplicacion"}:
-                    ctx = gestor_conversacion.registrar_pregunta(
+                    ctx = self.conversacion.registrar_pregunta(
                         intencion="ABRIR_APP",
                         parametro_faltante="app",
                         pregunta="¿Qué aplicación desea abrir?",
                         entidades_existentes=resultado_nlp.entidades,
-                        question_type="APP",
+                        question_type="APP", route_text=texto_crudo,
                     )
                     self._estado = EstadoJarvis.ESPERANDO_RESPUESTA
-                    bus.emitir(Eventos.ESPERANDO, {"pregunta": ctx.pending_question, "intencion": "ABRIR_APP"})
+                    bus.emitir(Eventos.ESPERANDO, {"intencion": "ABRIR_APP"})
                     bus.emitir(Eventos.STATE_CHANGED, {"estado": "esperando"})
                     self._salida(ctx.pending_question)
                     return ctx.pending_question
 
                 respuesta = frase_aleatoria("sin_funcion")
                 self._salida(respuesta)
-                guardar_interaccion(texto_crudo, "DESCONOCIDO", respuesta)
+                self._guardar_interaccion(texto_crudo, "DESCONOCIDO", respuesta)
                 self._estado = EstadoJarvis.ESCUCHANDO
                 bus.emitir(Eventos.ESCUCHANDO)
                 return respuesta
 
-            # ── 3.5 Enrutamiento mediante Motor de Macros ─────────────────────
-            from macros.gestor_macros import es_macro, ejecutar_macro
-            if resultado_nlp.intencion and es_macro(resultado_nlp.intencion):
-                self._estado = EstadoJarvis.EJECUTANDO
-                bus.emitir(Eventos.MACRO_INICIADA, {"intencion": resultado_nlp.intencion})
-                bus.emitir(Eventos.EJECUTANDO, {
-                    "accion": resultado_nlp.intencion,
-                    "descripcion": f"Ejecutando macro {resultado_nlp.intencion}",
-                })
-                bus.emitir(Eventos.STATE_CHANGED, {"estado": "ejecutando"})
-                try:
-                    exito, respuesta = ejecutar_macro(resultado_nlp.intencion)
-                except Exception as e:
-                    logger.error("Error al ejecutar macro %s: %s", resultado_nlp.intencion, e, exc_info=True)
-                    exito = False
-                    respuesta = f"Ocurrió un error inesperado al ejecutar la macro {resultado_nlp.intencion}."
-                    self._salida(respuesta)
-                    bus.emitir(Eventos.ERROR, {"mensaje": str(e)})
-
-                if exito:
-                    bus.emitir(Eventos.MACRO_COMPLETADA, {
-                        "intencion": resultado_nlp.intencion,
-                        "resultado": respuesta,
-                        "exito": True,
-                    })
-                    bus.emitir(Eventos.EXITO, {"resultado": respuesta})
-                else:
-                    bus.emitir(Eventos.MACRO_COMPLETADA, {
-                        "intencion": resultado_nlp.intencion,
-                        "resultado": respuesta,
-                        "exito": False,
-                    })
-
-                guardar_interaccion(texto_crudo, resultado_nlp.intencion, respuesta)
-                self._estado = EstadoJarvis.ESCUCHANDO
-                bus.emitir(Eventos.ESCUCHANDO)
-                bus.emitir(Eventos.COMMAND_COMPLETED, {"texto": texto_crudo, "respuesta": respuesta})
-                bus.emitir(Eventos.STATE_CHANGED, {"estado": "escuchando"})
-                gestor_conversacion.activar_ventana_followup(6.0)
-                return respuesta
-
-            # ── 4. Buscar plugin ──────────────────────────────────────────────
-            plugin = plugins.obtener_plugin(resultado_nlp.intencion)
-
-            if not plugin:
-                respuesta = f"Entendí que quieres {resultado_nlp.intencion}, pero aún no tengo esa función implementada."
-                self._salida(respuesta)
-                guardar_interaccion(texto_crudo, resultado_nlp.intencion, respuesta)
-                self._estado = EstadoJarvis.ESCUCHANDO
-                bus.emitir(Eventos.ESCUCHANDO)
-                return respuesta
-
-            # ── 5. Ejecutar plugin ────────────────────────────────────────────
-            self._estado = EstadoJarvis.EJECUTANDO
-            bus.emitir(Eventos.EJECUTANDO, {
-                "accion": resultado_nlp.intencion,
-                "descripcion": f"Plugin: {type(plugin).__name__}",
-            })
-            bus.emitir(Eventos.STATE_CHANGED, {"estado": "ejecutando"})
-            respuesta_raw = plugin.manejar(
-                resultado_nlp.intencion,
-                resultado_nlp.entidades,
-                self._contexto,
+            return self._ejecutar_intencion_directa(
+                route_res.intent, route_res.entities, texto_crudo, routed=True,
             )
 
-            # ── 6. Procesar señales especiales de los plugins ─────────────────
-            respuesta = self._procesar_respuesta_plugin(
-                respuesta_raw, resultado_nlp
-            )
-
-            # ── 7. Registrar y vocalizar ──────────────────────────────────────
-            if respuesta:
-                self._salida(respuesta)
-                guardar_interaccion(
-                    texto_crudo,
-                    resultado_nlp.intencion or "",
-                    respuesta,
-                )
-                bus.emitir(Eventos.EXITO, {"resultado": respuesta})
-                bus.emitir(Eventos.COMMAND_COMPLETED, {"texto": texto_crudo, "respuesta": respuesta})
-
-            # Si quedó una pregunta pendiente tras el plugin
-            if gestor_conversacion.hay_conversacion_pendiente:
-                self._estado = EstadoJarvis.ESPERANDO_RESPUESTA
-                bus.emitir(Eventos.ESPERANDO, {"intencion": resultado_nlp.intencion, "pregunta": respuesta})
-                bus.emitir(Eventos.STATE_CHANGED, {"estado": "esperando"})
-            else:
-                self._estado = EstadoJarvis.ESCUCHANDO
-                bus.emitir(Eventos.ESCUCHANDO)
-                bus.emitir(Eventos.STATE_CHANGED, {"estado": "escuchando"})
-                gestor_conversacion.activar_ventana_followup(6.0)
-
-            return respuesta
-
-        except Exception as e:
-            logger.error("Error inesperado en _procesar_comando: %s", e, exc_info=True)
+        except Exception:
+            logger.error("Falló el procesamiento de una solicitud.")
             respuesta = "Hubo un problema al procesar tu solicitud."
             self._salida(respuesta)
             self._estado = EstadoJarvis.ESCUCHANDO
-            bus.emitir(Eventos.ERROR, {"mensaje": str(e)})
+            bus.emitir(Eventos.ERROR, {"code": "request_failed"})
             bus.emitir(Eventos.ESCUCHANDO)
             bus.emitir(Eventos.STATE_CHANGED, {"estado": "escuchando"})
             return respuesta
 
-    def _procesar_respuesta_plugin(
-        self, respuesta_raw: str, resultado_nlp: ResultadoNLP
-    ) -> str:
-        """Procesa señales de plugins y registra preguntas si corresponde."""
-        if not respuesta_raw:
-            return frase_aleatoria("exito")
-
-        if respuesta_raw.startswith("__abriendo__"):
-            nombre_app = respuesta_raw[len("__abriendo__"):]
-            registrar_app_usada(nombre_app)
-            frase = frase_aleatoria("abriendo")
-            if frase.endswith("."):
-                frase = frase[:-1]
-            return f"{frase} {nombre_app}."
-
-        # Si el plugin formuló una pregunta que requiere confirmación o dato
-        if "?" in respuesta_raw or "¿" in respuesta_raw:
-            if "confirmas" in respuesta_raw.lower() or "deseas eliminar" in respuesta_raw.lower() or "sí" in respuesta_raw.lower():
-                gestor_conversacion.registrar_solicitud_confirmacion(
-                    intencion=resultado_nlp.intencion or "CONFIRMACION",
-                    accion=resultado_nlp.intencion or "ACCION",
-                    pregunta=respuesta_raw,
-                    entidades={k: v for k, v in resultado_nlp.entidades.items() if k != "_confirmado"},
-                )
-            else:
-                param_map = {
-                    "ELIMINAR": "objeto",
-                    "CREAR_CARPETA": "nombre",
-                    "CREAR_ARCHIVO": "nombre",
-                    "ABRIR_CARPETA": "carpeta",
-                    "BUSCAR_ARCHIVO": "objeto",
-                    "DEFINIR": "palabra",
-                    "MOVER": "destino",
-                    "ABRIR_APP": "app",
-                }
-                param_faltante = param_map.get(resultado_nlp.intencion or "", "parametro")
-                q_type = "PATH" if param_faltante in {"destino", "carpeta"} else "APP" if param_faltante == "app" else "TEXT"
-                gestor_conversacion.registrar_pregunta(
-                    intencion=resultado_nlp.intencion or "GENERAL",
-                    parametro_faltante=param_faltante,
-                    pregunta=respuesta_raw,
-                    entidades_existentes=resultado_nlp.entidades,
-                    question_type=q_type,
-                )
-
-        return respuesta_raw
+    def _procesar_respuesta_plugin(self, result, intencion, entidades, route_text) -> str:
+        if result.status == "denied":
+            return "No puedo ejecutar esa acción con los permisos actuales."
+        if result.status == "expired":
+            return "La confirmación de la operación venció."
+        if result.status == "timeout":
+            return "La operación agotó el tiempo de espera. Comprueba su estado antes de repetirla."
+        raw = result.value
+        if not isinstance(raw, str) or not raw:
+            return "La herramienta no devolvió un resultado verificable."
+        if raw.startswith("__abriendo__"):
+            nombre = raw.removeprefix("__abriendo__")
+            registrar_app_usada(nombre)
+            return f"{frase_aleatoria('abriendo').rstrip('.')} {nombre}."
+        params = {
+            "ELIMINAR": "objeto", "CREAR_CARPETA": "nombre", "CREAR_ARCHIVO": "nombre",
+            "ABRIR_CARPETA": "carpeta", "BUSCAR_ARCHIVO": "objeto", "DEFINIR": "palabra",
+            "MOVER": "destino", "ABRIR_APP": "app",
+        }
+        if raw.endswith("?") and intencion in params:
+            param = params[intencion]
+            self.conversacion.registrar_pregunta(
+                intencion, param, raw, entidades, route_text=route_text,
+            )
+        return raw
 
 # ─────────────────────────────────────────────────────────────────────────────
 # INSTANCIA SINGLETON Y API FUNCIONAL
 # ─────────────────────────────────────────────────────────────────────────────
 
-_cerebro = Cerebro()
+_cerebro = Cerebro(conversacion=gestor_conversacion, botones=True)
 
 
 def inicializar() -> None:

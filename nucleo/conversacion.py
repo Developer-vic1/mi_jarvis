@@ -17,13 +17,17 @@ import re
 import time
 import uuid
 from dataclasses import dataclass, field
+from threading import RLock
+
+from nucleo.tool_policy import Confirmation, ToolSession
 from typing import Any, Dict, List, Optional, Tuple, Iterator
 
 from eventos.bus import bus, Eventos
 
 logger = logging.getLogger("jarvis.conversacion")
 
-TIMEOUT_RESPUESTA_PREGUNTA = 8.0  # 8.0s por defecto para preguntas multi-turno
+TIMEOUT_RESPUESTA_PREGUNTA = 8.0
+TIMEOUT_DATO = 5.0
 
 # Respuestas afirmativas normalizadas
 FRASES_CONFIRMACION_AFIRMATIVA = {
@@ -69,10 +73,13 @@ class ConversationContext:
     choices: List[str] = field(default_factory=list)
     attempt_count: int = 0
     max_attempts: int = 2
+    confirmation: Confirmation | None = field(default=None, repr=False)
+    target: str | None = field(default=None, repr=False)
+    route_text: str = field(default='', repr=False)
 
     @property
     def is_expired(self) -> bool:
-        return time.time() > self.expires_at
+        return time.time() >= self.expires_at
 
 
 class ConversacionResultado:
@@ -88,11 +95,13 @@ class ConversacionResultado:
         intencion: Optional[str] = None,
         entidades: Optional[Dict[str, Any]] = None,
         mensaje: Optional[str] = None,
+        *, context: ConversationContext | None = None,
     ) -> None:
         self.estado = estado
         self.intencion = intencion
         self.entidades = entidades or {}
         self.mensaje = mensaje
+        self.context = context
 
     def __iter__(self) -> Iterator[Any]:
         return iter((self.intencion, self.entidades))
@@ -104,7 +113,7 @@ class ConversacionResultado:
         return 2
 
     def __repr__(self) -> str:
-        return f"ConversacionResultado(estado='{self.estado}', intencion='{self.intencion}', entidades={self.entidades}, mensaje='{self.mensaje}')"
+        return f"ConversacionResultado(estado={self.estado!r}, intencion={self.intencion!r})"
 
 
 class GestorConversacion:
@@ -112,9 +121,12 @@ class GestorConversacion:
     Gestiona conversaciones multi-turno, confirmaciones explícitas y parámetros faltantes.
     """
 
-    def __init__(self) -> None:
+    def __init__(self, session: ToolSession | None = None) -> None:
+        self.session = session or ToolSession('local_desktop_user')
+        self._lock = RLock()
+        self._expired = False
+        self._released_confirmation: Confirmation | None = None
         self._contexto_actual: Optional[ConversationContext] = None
-        self._timestamp_pregunta: float = 0.0
         self._followup_hasta: float = 0.0
         self._duracion_followup: float = 6.0
 
@@ -133,13 +145,9 @@ class GestorConversacion:
     @property
     def hay_conversacion_pendiente(self) -> bool:
         """True si hay un turno conversacional esperando respuesta del usuario y no ha expirado."""
-        if not self._contexto_actual:
-            return False
-        if self._contexto_actual.is_expired or (self._timestamp_pregunta > 0 and time.time() - self._timestamp_pregunta > TIMEOUT_RESPUESTA_PREGUNTA):
-            logger.info("Contexto conversacional expirado por timeout.")
-            self.limpiar()
-            return False
-        return True
+        with self._lock:
+            self.verificar_timeout()
+            return self._contexto_actual is not None
 
     @property
     def intencion_pendiente(self) -> Optional[str]:
@@ -171,7 +179,8 @@ class GestorConversacion:
         pregunta: str,
         entidades_existentes: Optional[Dict[str, Any]] = None,
         question_type: str = "TEXT",
-        timeout: float = TIMEOUT_RESPUESTA_PREGUNTA,
+        timeout: float = TIMEOUT_DATO,
+        *, route_text: str = "",
     ) -> ConversationContext:
         """Registra una pregunta realizada al usuario para recopilar un parámetro faltante."""
         now = time.time()
@@ -185,21 +194,18 @@ class GestorConversacion:
             origin_intent=intencion,
             origin_entities=dict(entidades_existentes) if entidades_existentes else {},
             missing_param=parametro_faltante,
+            route_text=route_text,
         )
-        self._contexto_actual = ctx
-        self._timestamp_pregunta = now
+        with self._lock:
+            self.limpiar()
+            self._contexto_actual = ctx
 
         bus.emitir(Eventos.ESPERANDO, {
-            "pregunta": pregunta,
             "intencion": intencion,
             "parametro": parametro_faltante,
             "question_type": question_type,
-            "conversation_id": ctx.conversation_id,
         })
-        logger.info(
-            "Conversación multi-turno (ESPERANDO_DATO): intent=%s param=%s ('%s')",
-            intencion, parametro_faltante, pregunta
-        )
+        logger.info("Conversación a la espera de un parámetro.")
         return ctx
 
     def registrar_solicitud_confirmacion(
@@ -209,34 +215,30 @@ class GestorConversacion:
         pregunta: str,
         entidades: Optional[Dict[str, Any]] = None,
         timeout: float = TIMEOUT_RESPUESTA_PREGUNTA,
+        *, target: str | None = None,
     ) -> ConversationContext:
         """Registra una solicitud de confirmación afirmativa/negativa."""
         now = time.time()
+        args = dict(entidades or {})
+        bound_args = args if target is None else args | {"_target": target}
+        confirmation = Confirmation.issue(self.session, intencion, bound_args, now + timeout)
         ctx = ConversationContext(
-            turn_id=1,
+            conversation_id=confirmation.token,
             pending_question=pregunta,
             question_type="YES_NO",
             expected_response="YES_NO",
             created_at=now,
-            expires_at=now + timeout,
+            expires_at=confirmation.expires_at,
             origin_intent=intencion,
-            origin_entities=dict(entidades) if entidades else {},
+            origin_entities=args,
             pending_action=accion,
+            confirmation=confirmation,
+            target=target,
         )
-        self._contexto_actual = ctx
-        self._timestamp_pregunta = now
-
-        bus.emitir(Eventos.ESPERANDO, {
-            "pregunta": pregunta,
-            "intencion": intencion,
-            "accion": accion,
-            "question_type": "YES_NO",
-            "conversation_id": ctx.conversation_id,
-        })
-        logger.info(
-            "Conversación multi-turno (ESPERANDO_CONFIRMACION): intent=%s accion=%s ('%s')",
-            intencion, accion, pregunta
-        )
+        with self._lock:
+            self.limpiar()
+            self._contexto_actual = ctx
+        bus.emitir(Eventos.ESPERANDO, {"intencion": intencion, "question_type": "YES_NO"})
         return ctx
 
     def es_confirmacion_afirmativa(self, texto: str) -> bool:
@@ -260,49 +262,44 @@ class GestorConversacion:
         txt = self._normalizar_texto(texto)
         return txt in FRASES_AMBIGUAS or txt in {"talvez", "quizas", "no se"}
 
-    def resolver_respuesta(self, texto_usuario: str) -> ConversacionResultado:
-        """
-        Resuelve la respuesta del usuario según el contexto conversacional activo.
-        """
-        if not self.hay_conversacion_pendiente or not self._contexto_actual:
-            return ConversacionResultado("NO_CONTEXT", None, {}, None)
+    def resolver_respuesta(
+        self, texto_usuario: str, *, token: str | None = None,
+        session: ToolSession | None = None, explicit_token: bool = False,
+    ) -> ConversacionResultado:
+        with self._lock:
+            if session is not None and session is not self.session:
+                return ConversacionResultado("DENIED")
+            if not self.hay_conversacion_pendiente:
+                expired, self._expired = self._expired, False
+                return ConversacionResultado("EXPIRED" if expired else "NO_CONTEXT")
+            ctx = self._contexto_actual
+            if token is not None and (not ctx.confirmation or token != ctx.conversation_id):
+                return ConversacionResultado("DENIED")
+            if explicit_token and ctx.confirmation and token is None:
+                return ConversacionResultado("DENIED")
+            return self._resolver_turno(ctx, texto_usuario.strip(), token)
 
-        ctx = self._contexto_actual
-        texto_limpio = texto_usuario.strip()
-
-        # ── 1. Caso YES_NO / CONFIRMATION ─────────────────────────────────────
-        if ctx.question_type in {"YES_NO", "CONFIRMATION"}:
-            if self.es_confirmacion_afirmativa(texto_limpio):
-                intencion = ctx.origin_intent
-                entidades = dict(ctx.origin_entities)
-                entidades["_confirmado"] = True
-                self.limpiar()
-                return ConversacionResultado("CONFIRMED", intencion, entidades, None)
-
+    def _resolver_turno(self, ctx: ConversationContext, texto_limpio: str, token: str | None) -> ConversacionResultado:
+        if ctx.confirmation:
             if self.es_confirmacion_negativa(texto_limpio):
                 self.limpiar()
-                return ConversacionResultado("CANCELLED", "CANCELADO", {"mensaje": "Operación cancelada."}, "Entendido, cancelando la operación.")
-
-            if self.es_respuesta_ambigua(texto_limpio):
-                ctx.attempt_count += 1
-                if ctx.attempt_count >= ctx.max_attempts:
+                return ConversacionResultado("CANCELLED", mensaje="Operación cancelada.")
+            if self.es_confirmacion_afirmativa(texto_limpio):
+                bound = ctx.origin_entities if ctx.target is None else ctx.origin_entities | {"_target": ctx.target}
+                if not ctx.confirmation.approve(self.session, token or ctx.conversation_id, ctx.origin_intent, bound):
                     self.limpiar()
-                    return ConversacionResultado("CANCELLED", "CANCELADO", {"mensaje": "Operación cancelada por ambigüedad."}, "No pude entender su respuesta. Cancelando la operación.")
-                ctx.expires_at = time.time() + TIMEOUT_RESPUESTA_PREGUNTA
-                self._timestamp_pregunta = time.time()
-                return ConversacionResultado("AMBIGUOUS", None, {}, "No estoy seguro de haber entendido. ¿Desea que lo haga? Diga sí o no.")
-
-            if any(c in self._normalizar_texto(texto_limpio) for c in ["cancela", "cancelar", "olvidalo", "olvídalo", "dejalo"]):
+                    return ConversacionResultado("DENIED")
+                self._contexto_actual = None
                 self.limpiar()
-                return ConversacionResultado("CANCELLED", "CANCELADO", {"mensaje": "Operación cancelada por el usuario."}, "Operación cancelada.")
-
+                self._released_confirmation = ctx.confirmation
+                return ConversacionResultado(
+                    "CONFIRMED", ctx.origin_intent, ctx.origin_entities | {"_confirmado": True}, context=ctx,
+                )
             ctx.attempt_count += 1
             if ctx.attempt_count >= ctx.max_attempts:
                 self.limpiar()
-                return ConversacionResultado("CANCELLED", "CANCELADO", {"mensaje": "Operación cancelada."}, "No comprendí la confirmación. Quedo a su disposición.")
-            ctx.expires_at = time.time() + TIMEOUT_RESPUESTA_PREGUNTA
-            self._timestamp_pregunta = time.time()
-            return ConversacionResultado("AMBIGUOUS", None, {}, "Por favor, responda sí o no para confirmar.")
+                return ConversacionResultado("CANCELLED", mensaje="Operación cancelada por ambigüedad.")
+            return ConversacionResultado("AMBIGUOUS", mensaje="¿Deseas confirmar esa única operación?")
 
         # ── 2. Caso Extracción de Parámetro Faltante ───────────────────────────
         intencion = ctx.origin_intent
@@ -312,9 +309,8 @@ class GestorConversacion:
         valor = self._extraer_valor_parametro(param, texto_limpio)
         if valor:
             entidades[param] = valor
-            logger.info("Parámetro multi-turno '%s' resuelto: '%s' para intencion '%s'", param, valor, intencion)
             self.limpiar()
-            return ConversacionResultado("PARAM_RESOLVED", intencion, entidades, None)
+            return ConversacionResultado("PARAM_RESOLVED", intencion, entidades, context=ctx)
 
         ctx.attempt_count += 1
         if ctx.attempt_count >= ctx.max_attempts:
@@ -347,23 +343,27 @@ class GestorConversacion:
         """
         Comprueba si expiró el tiempo de respuesta del contexto actual.
         """
-        if self._contexto_actual and (self._contexto_actual.is_expired or (self._timestamp_pregunta > 0 and time.time() - self._timestamp_pregunta > 5.0)):
-            logger.info("Timeout conversacional multi-turno expirado.")
-            self.limpiar()
-            return True
-        return False
+        with self._lock:
+            if self._contexto_actual and self._contexto_actual.is_expired:
+                self.limpiar()
+                self._expired = True
+                return True
+            return False
 
     def cancelar(self) -> None:
-        """Aborta explícitamente cualquier conversación o pregunta pendiente."""
-        if self._contexto_actual:
-            logger.info("Conversación pendiente cancelada explícitamente.")
-            self.limpiar()
+        self.limpiar()
 
     def limpiar(self) -> None:
-        """Restablece el estado conversacional a reposo."""
-        self._contexto_actual = None
-        self._timestamp_pregunta = 0.0
-        self._followup_hasta = 0.0
+        """Revoke the live confirmation and reset dialogue state."""
+        with self._lock:
+            if self._released_confirmation:
+                self._released_confirmation.revoke()
+                self._released_confirmation = None
+            if self._contexto_actual and self._contexto_actual.confirmation:
+                self._contexto_actual.confirmation.revoke()
+            self._contexto_actual = None
+            self._followup_hasta = 0.0
+            self._expired = False
 
 
 # Singleton global de conversación

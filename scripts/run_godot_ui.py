@@ -364,7 +364,7 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--demo", action="store_true", help="Enable visual demo animation only for diagnostics")
     parser.add_argument("--godot-rendering-method", default="gl_compatibility", help="Godot renderer backend; default gl_compatibility for resident UI stability")
     parser.add_argument("--ui-only", action="store_true", help="Do not start the Python voice runtime")
-    parser.add_argument("--legacy-stt", action="store_true", help="Use legacy sr.Microphone STT explicitly instead of AudioEngine/RingBuffer STT")
+    parser.add_argument("--legacy-stt", action="store_true", help="Legacy compatibility flag. The desktop uses explicit capture.")
     parser.add_argument("--no-launch", action="store_true", help="Only start the IPC server")
     parser.add_argument("--screenshot", type=Path, help="Capture the renderer and close it after the first stable frames")
     parser.add_argument("--mode", choices=["AGENT", "COLLAPSED", "COMPACT", "EXPANDED"], default="AGENT")
@@ -396,7 +396,9 @@ def main(argv: list[str] | None = None) -> int:
             result = send_control_command(command, payload, host=args.host, port=args.port)
             if args.status:
                 print(json.dumps(result or {"running": True}, ensure_ascii=False, indent=2))
-            return 0
+                return 0
+            print("Usa los controles de la ventana de JARVIS para esa operación.")
+            return 2
         except OSError:
             if args.status:
                 print(json.dumps({"running": False}, ensure_ascii=False, indent=2))
@@ -417,8 +419,7 @@ def main(argv: list[str] | None = None) -> int:
             print("No se encontró Godot.", file=sys.stderr)
             return 1
 
-    runtime = RuntimeHandle()
-    agent_token = secrets.token_hex(32) if args.mode == "AGENT" else None
+    agent_token = secrets.token_hex(32)
     server = GodotIpcServer(
         host=args.host, port=args.port, agent_token=agent_token, agent_voice=not args.ui_only,
     )
@@ -441,25 +442,16 @@ def main(argv: list[str] | None = None) -> int:
             if agent_token and not args.demo:
                 renderer_env["JARVIS_AGENT_TOKEN"] = agent_token
             proc = subprocess.Popen(cmd, env=renderer_env)
-            print("JARVIS renderer iniciado:", " ".join(cmd))
-        if not (agent_token or args.ui_only or args.demo):
-            if args.legacy_stt:
-                os.environ["JARVIS_LEGACY_STT"] = "1"
-            else:
-                os.environ.pop("JARVIS_LEGACY_STT", None)
-            try:
-                runtime = start_python_runtime()
-            except (ImportError, RuntimeError) as exc:
-                print(f"Audio no disponible: {exc}", file=sys.stderr)
+            print("JARVIS renderer iniciado.")
         while proc is None or proc.poll() is None:
             server.tick_agent()
             if args.runtime_diagnostics and proc is not None and time.monotonic() - last_runtime_diag >= max(0.5, args.runtime_diagnostic_interval):
                 last_runtime_diag = time.monotonic()
-                _write_runtime_diag_row(runtime_diag_path, proc, server, runtime)
+                _write_runtime_diag_row(runtime_diag_path, proc, server, RuntimeHandle())
             if proc is not None and args.renderer_memory_limit_mb > 0:
                 stat = _proc_stat(proc.pid)
                 if stat["rss_kib"] > args.renderer_memory_limit_mb * 1024:
-                    dump = _write_watchdog_dump(proc, stat, server, runtime, "renderer_memory_limit")
+                    dump = _write_watchdog_dump(proc, stat, server, RuntimeHandle(), "renderer_memory_limit")
                     print(f"JARVIS renderer detenido por watchdog de memoria: {int(stat['rss_kib'] / 1024)} MB")
                     print(f"diagnostic_dump: {dump}")
                     return 137
@@ -471,8 +463,8 @@ def main(argv: list[str] | None = None) -> int:
             return 1
         if exc.errno in {98, 10048} or getattr(exc, "winerror", None) == 10048:
             try:
-                send_control_command("show_widget", {}, host=args.host, port=args.port)
-                print("JARVIS ya estaba ejecutandose. Mostrando instancia existente.")
+                send_control_command("request_status", host=args.host, port=args.port)
+                print("JARVIS ya está ejecutándose.")
                 return 0
             except OSError:
                 raise
@@ -482,7 +474,6 @@ def main(argv: list[str] | None = None) -> int:
         return 130
     finally:
         with ExitStack() as cleanup:
-            cleanup.callback(runtime.stop)
             cleanup.callback(server.stop)
             if proc:
                 cleanup.callback(_stop_renderer, proc)

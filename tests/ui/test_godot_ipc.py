@@ -12,6 +12,7 @@ import importlib.util
 import pytest
 
 from eventos.bus import EventBus
+from nucleo.tool_policy import ToolSession
 from nucleo.ui.godot_capabilities import CapabilityRecord, SafeCapabilityExecutor
 from nucleo.ui.godot_settings import GodotSettingsStore
 from nucleo.ui.godot_ipc import (
@@ -26,6 +27,18 @@ from nucleo.ui.godot_ipc import (
 )
 
 
+TEST_TOKEN = "a" * 64
+
+
+def _renderer_server(**kwargs):
+    return GodotIpcServer(agent_token=TEST_TOKEN, agent_mode=False, **kwargs)
+
+
+def _attach(sock):
+    message = {"version": 1, "type": "agent_attach", "payload": {"token": TEST_TOKEN}}
+    sock.sendall((json.dumps(message) + "\n").encode())
+
+
 def _recv_json(reader) -> dict:
     line = reader.readline()
     assert line
@@ -35,7 +48,7 @@ def _recv_json(reader) -> dict:
 
 
 def _recv_type(reader, message_type: str) -> dict:
-    for _ in range(8):
+    for _ in range(20):
         msg = _recv_json(reader)
         if msg["type"] == message_type:
             return msg
@@ -71,7 +84,7 @@ def test_eventbus_events_translate_to_godot_protocol():
 
 
 def test_server_binds_only_localhost_and_sends_hello():
-    server = GodotIpcServer(event_bus=EventBus(), port=0)
+    server = _renderer_server(event_bus=EventBus(), port=0)
     host, port = server.start()
     try:
         assert host == "127.0.0.1"
@@ -92,13 +105,15 @@ def test_server_rejects_non_localhost_bind():
 
 def test_server_broadcasts_audio_and_state_messages():
     bus = EventBus()
-    server = GodotIpcServer(event_bus=bus, port=0)
+    server = _renderer_server(event_bus=bus, port=0)
     host, port = server.start()
     try:
         with socket.create_connection((host, port), timeout=2) as sock:
             sock.settimeout(2)
             reader = sock.makefile("r", encoding="utf-8")
             _recv_json(reader)
+            _attach(sock)
+            _recv_type(reader, "command_catalog")
             bus.emitir("jarvis.audio_level", {"nivel": 0.61})
             msg = _recv_type(reader, "audio_level")
             assert msg["type"] == "audio_level"
@@ -112,7 +127,7 @@ def test_server_broadcasts_audio_and_state_messages():
 
 
 def test_server_accepts_reconnects():
-    server = GodotIpcServer(event_bus=EventBus(), port=0)
+    server = _renderer_server(event_bus=EventBus(), port=0)
     host, port = server.start()
     try:
         for _ in range(2):
@@ -128,14 +143,15 @@ def test_godot_command_emits_python_event():
     bus = EventBus()
     seen = []
     bus.suscribir("ui.godot.command", lambda event, data: seen.append(data))
-    server = GodotIpcServer(event_bus=bus, port=0)
+    server = _renderer_server(event_bus=bus, port=0)
     host, port = server.start()
     try:
         with socket.create_connection((host, port), timeout=2) as sock:
             sock.settimeout(2)
             reader = sock.makefile("r", encoding="utf-8")
             _recv_json(reader)
-            command = {"version": 1, "type": "toggle_mic", "payload": {"source": "test"}}
+            _attach(sock)
+            command = {"version": 1, "type": "toggle_mic", "payload": {}}
             sock.sendall((json.dumps(command) + "\n").encode("utf-8"))
             deadline = time.monotonic() + 1.0
             while not seen and time.monotonic() < deadline:
@@ -177,20 +193,22 @@ class _FakeCapabilityExecutor:
             CapabilityRecord("VOICE_QUICK_CHECK", "Prueba rapida", "jarvis", "not_configured", "VOICE_QUICK_CHECK"),
         ]
 
-    def execute(self, capability_id, payload=None):
+    def execute(self, capability_id, payload=None, *, session=None):
+        assert session is not None and session.active
         self.executed.append((capability_id, payload or {}))
-        return {"capability_id": capability_id, "label": capability_id, "status": "ok", "reason": "test"}
+        return {"capability_id": capability_id, "label": capability_id, "status": "accepted", "reason": "test"}
 
 
 def test_settings_snapshot_and_set_setting_persist(tmp_path):
     store = GodotSettingsStore(tmp_path / "settings.json")
-    server = GodotIpcServer(event_bus=EventBus(), port=0, settings_store=store, capability_executor=_FakeCapabilityExecutor())
+    server = _renderer_server(event_bus=EventBus(), port=0, settings_store=store, capability_executor=_FakeCapabilityExecutor())
     host, port = server.start()
     try:
         with socket.create_connection((host, port), timeout=2) as sock:
             sock.settimeout(2)
             reader = sock.makefile("r", encoding="utf-8")
             assert _recv_json(reader)["type"] == "hello"
+            _attach(sock)
             settings = _recv_type(reader, "settings_snapshot")
             assert settings["payload"]["theme"] == "OBSIDIAN ELECTRIC"
             command = {"version": 1, "type": "set_setting", "payload": {"key": "effect_intensity", "value": 2.0}}
@@ -204,13 +222,14 @@ def test_settings_snapshot_and_set_setting_persist(tmp_path):
 
 def test_command_catalog_and_capability_result_are_ipc_messages():
     executor = _FakeCapabilityExecutor()
-    server = GodotIpcServer(event_bus=EventBus(), port=0, capability_executor=executor)
+    server = _renderer_server(event_bus=EventBus(), port=0, capability_executor=executor)
     host, port = server.start()
     try:
         with socket.create_connection((host, port), timeout=2) as sock:
             sock.settimeout(2)
             reader = sock.makefile("r", encoding="utf-8")
             _recv_json(reader)
+            _attach(sock)
             request = {"version": 1, "type": "request_status", "payload": {}}
             sock.sendall((json.dumps(request) + "\n").encode("utf-8"))
             catalog = _recv_type(reader, "command_catalog")
@@ -218,7 +237,7 @@ def test_command_catalog_and_capability_result_are_ipc_messages():
             invoke = {"version": 1, "type": "invoke_capability", "payload": {"capability_id": "OPEN_APP:terminal"}}
             sock.sendall((json.dumps(invoke) + "\n").encode("utf-8"))
             result = _recv_type(reader, "capability_result")
-            assert result["payload"]["status"] == "ok"
+            assert result["payload"]["status"] == "accepted"
         assert executor.executed[0][0] == "OPEN_APP:terminal"
     finally:
         server.stop()
@@ -226,13 +245,14 @@ def test_command_catalog_and_capability_result_are_ipc_messages():
 
 def test_activity_state_tracks_simultaneous_public_activity():
     bus = EventBus()
-    server = GodotIpcServer(event_bus=bus, port=0, capability_executor=_FakeCapabilityExecutor())
+    server = _renderer_server(event_bus=bus, port=0, capability_executor=_FakeCapabilityExecutor())
     host, port = server.start()
     try:
         with socket.create_connection((host, port), timeout=2) as sock:
             sock.settimeout(2)
             reader = sock.makefile("r", encoding="utf-8")
             _recv_json(reader)
+            _attach(sock)
             _recv_type(reader, "settings_snapshot")
             _recv_type(reader, "activity_state")
             bus.emitir("voice.started", {})
@@ -247,13 +267,14 @@ def test_activity_state_tracks_simultaneous_public_activity():
 
 
 def test_ui_window_commands_are_broadcast():
-    server = GodotIpcServer(event_bus=EventBus(), port=0, capability_executor=_FakeCapabilityExecutor())
+    server = _renderer_server(event_bus=EventBus(), port=0, capability_executor=_FakeCapabilityExecutor())
     host, port = server.start()
     try:
         with socket.create_connection((host, port), timeout=2) as sock:
             sock.settimeout(2)
             reader = sock.makefile("r", encoding="utf-8")
             _recv_json(reader)
+            _attach(sock)
             command = {"version": 1, "type": "hide_widget", "payload": {}}
             sock.sendall((json.dumps(command) + "\n").encode("utf-8"))
             msg = _recv_type(reader, "ui_hide")
@@ -270,9 +291,9 @@ def test_safe_capability_executor_uses_argument_list_and_no_shell():
             return [CapabilityRecord("OPEN_APP:test", "Test", "apps", "available", "OPEN_APP", command=["/bin/echo", "ok"])]
 
     executor = SafeCapabilityExecutor(inventory=Inventory(), event_bus=EventBus(), launcher=lambda cmd: calls.append(cmd))
-    result = executor.execute("OPEN_APP:test")
+    result = executor.execute("OPEN_APP:test", session=ToolSession("fixture"))
 
-    assert result["status"] == "ok"
+    assert result["status"] == "accepted"
     assert calls == [["/bin/echo", "ok"]]
 
 
@@ -303,18 +324,19 @@ def test_activar_escucha_command_is_allowed_and_emits_result(monkeypatch):
     fake.activar_sesion = lambda: called.append(True)
     monkeypatch.setitem(sys.modules, "nucleo.cerebro", fake)
 
-    server = GodotIpcServer(event_bus=EventBus(), port=0, capability_executor=_FakeCapabilityExecutor())
+    server = _renderer_server(event_bus=EventBus(), port=0, capability_executor=_FakeCapabilityExecutor())
     host, port = server.start()
     try:
         with socket.create_connection((host, port), timeout=2) as sock:
             sock.settimeout(2)
             reader = sock.makefile("r", encoding="utf-8")
             _recv_json(reader)
-            command = {"version": 1, "type": "activar_escucha", "payload": {"source": "test"}}
+            _attach(sock)
+            command = {"version": 1, "type": "activar_escucha", "payload": {}}
             sock.sendall((json.dumps(command) + "\n").encode("utf-8"))
             result = _recv_type(reader, "capability_result")
             assert result["payload"]["capability_id"] == "ACTIVAR_ESCUCHA"
-            assert result["payload"]["status"] == "ok"
+            assert result["payload"]["status"] == "accepted"
         assert called == [True]
     finally:
         server.stop()
@@ -322,13 +344,14 @@ def test_activar_escucha_command_is_allowed_and_emits_result(monkeypatch):
 
 def test_toggle_wake_and_mic_persist_settings(tmp_path):
     store = GodotSettingsStore(tmp_path / "settings.json")
-    server = GodotIpcServer(event_bus=EventBus(), port=0, settings_store=store, capability_executor=_FakeCapabilityExecutor())
+    server = _renderer_server(event_bus=EventBus(), port=0, settings_store=store, capability_executor=_FakeCapabilityExecutor())
     host, port = server.start()
     try:
         with socket.create_connection((host, port), timeout=2) as sock:
             sock.settimeout(2)
             reader = sock.makefile("r", encoding="utf-8")
             _recv_json(reader)
+            _attach(sock)
             _recv_type(reader, "settings_snapshot")
             _recv_type(reader, "activity_state")
             sock.sendall((json.dumps({"version": 1, "type": "toggle_wake", "payload": {}}) + "\n").encode("utf-8"))
@@ -346,7 +369,7 @@ def test_toggle_wake_and_mic_persist_settings(tmp_path):
 
 
 def test_ipc_throttles_high_rate_visual_events():
-    server = GodotIpcServer(event_bus=EventBus(), port=0, capability_executor=_FakeCapabilityExecutor())
+    server = _renderer_server(event_bus=EventBus(), port=0, capability_executor=_FakeCapabilityExecutor())
     sent = []
     server.broadcast = lambda message: sent.append(message.type if hasattr(message, "type") else message["type"])
 
@@ -419,7 +442,7 @@ def test_start_python_runtime_starts_audio_engine_before_monitor(monkeypatch):
 def test_ipc_deduplicates_repeated_audio_errors():
     from eventos.bus import Eventos
 
-    server = GodotIpcServer(event_bus=EventBus(), port=0, capability_executor=_FakeCapabilityExecutor())
+    server = _renderer_server(event_bus=EventBus(), port=0, capability_executor=_FakeCapabilityExecutor())
     sent = []
     server.broadcast = lambda message: sent.append(message.type if hasattr(message, "type") else message["type"])
 
@@ -453,7 +476,7 @@ def test_desktop_capability_whatsapp_aliases_and_label(tmp_path):
 
 def test_ipc_diagnostics_snapshot_tracks_counts_and_recent_messages():
     bus = EventBus()
-    server = GodotIpcServer(event_bus=bus, port=0, capability_executor=_FakeCapabilityExecutor())
+    server = _renderer_server(event_bus=bus, port=0, capability_executor=_FakeCapabilityExecutor())
 
     server._on_bus_event("jarvis.intencion", {"intencion": "HORA"})
     server._on_bus_event("jarvis.audio_level", {"nivel": 0.2})

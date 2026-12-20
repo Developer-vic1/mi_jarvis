@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Optional
 
 import plugins
+from nucleo.tool_policy import is_confirmed
 from config import CARPETAS_CONOCIDAS, HOME_DIR
 from rapidfuzz import fuzz, process as rfprocess  # type: ignore[import]
 
@@ -284,33 +285,24 @@ class PluginArchivos(plugins.BasePlugin):
     # ── Eliminar ──────────────────────────────────────────────────────────────
 
     def _eliminar(self, entidades: dict, contexto: dict) -> str:
+        return self.preparar_eliminacion(entidades, contexto)[1]
+
+    def preparar_eliminacion(self, entidades: dict, contexto: dict) -> tuple[str | None, str]:
         objeto = entidades.get("objeto", "").strip()
-
         if not objeto:
-            return "¿Qué deseas eliminar?"
-
-        # Resolver la misma ruta mostrada en la confirmación.
+            return None, "¿Qué deseas eliminar?"
         ubicacion = contexto.get("ubicacion_actual", HOME_DIR)
-        if entidades.get("_confirmado"):
-            ruta = entidades.pop("_ruta_eliminar", None)
-            if ruta and self._ruta_eliminable(ruta, ubicacion):
-                return self.confirmar_eliminar(ruta)
-            return "La ruta de eliminación no es válida."
         ruta = _buscar_local(objeto, ubicacion)
-
-        if not ruta:
-            return f"No encontré '{objeto}' en {ubicacion}. ¿Puedes indicar la ruta?"
-
-        if not self._ruta_eliminable(ruta, ubicacion):
-            return "La ruta de eliminación no es válida."
-        # Pedir confirmación
+        if not ruta or not self._ruta_eliminable(ruta, ubicacion):
+            return None, "No encontré un elemento eliminable en la ubicación actual."
         nombre_base = os.path.basename(ruta)
-        tipo = "carpeta" if os.path.isdir(ruta) else "archivo"
-        entidades["_ruta_eliminar"] = os.path.abspath(ruta)
-        return (
-            f"¿Confirmas que deseas eliminar la {tipo} '{nombre_base}'? "
-            f"Di 'sí' para confirmar o 'no' para cancelar."
-        )
+        tipo = "la carpeta" if os.path.isdir(ruta) else "el archivo"
+        return os.path.abspath(ruta), f"¿Deseas eliminar {tipo} '{nombre_base}'? Di sí para confirmar o no para cancelar."
+
+    def eliminar_confirmado(self, ruta: str | None, contexto: dict) -> str:
+        if is_confirmed("ELIMINAR") and ruta and self._ruta_eliminable(ruta, contexto.get("ubicacion_actual", HOME_DIR)):
+            return self.confirmar_eliminar(ruta)
+        return "La ruta de eliminación no es válida."
 
     @staticmethod
     def _ruta_eliminable(ruta: str, ubicacion: str) -> bool:
@@ -327,12 +319,12 @@ class PluginArchivos(plugins.BasePlugin):
             else:
                 os.remove(ruta)
             nombre_base = os.path.basename(ruta)
-            logger.info("Eliminado: %s", ruta)
+            logger.info("Elemento eliminado tras confirmación.")
             return f"'{nombre_base}' eliminado correctamente."
         except PermissionError:
             return "No tengo permisos para eliminar ese elemento."
         except Exception as e:
-            logger.error("Error eliminando '%s': %s", ruta, e)
+            logger.error("Falló la eliminación del elemento.")
             return "No pude eliminar el elemento."
 
     # ── Buscar archivo ────────────────────────────────────────────────────────

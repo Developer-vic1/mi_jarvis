@@ -11,12 +11,14 @@ Capacidades:
 """
 
 import logging
+import platform
 import subprocess
 from typing import Optional
 
 import psutil  # type: ignore[import]
 
 import plugins
+from nucleo.tool_policy import ToolResult, is_confirmed
 
 logger = logging.getLogger("jarvis.linux")
 
@@ -36,6 +38,8 @@ def _ejecutar(cmd: list[str], timeout: int = 10) -> tuple[bool, str]:
     Returns:
         Tupla (éxito, salida/error).
     """
+    if platform.system() != "Linux":
+        return False, "platform_unsupported"
     try:
         result = subprocess.run(
             cmd,
@@ -47,11 +51,11 @@ def _ejecutar(cmd: list[str], timeout: int = 10) -> tuple[bool, str]:
             return True, result.stdout.strip()
         return False, result.stderr.strip()
     except subprocess.TimeoutExpired:
-        return False, "Tiempo de espera agotado."
+        return False, "timeout"
     except FileNotFoundError:
         return False, f"Comando no encontrado: {cmd[0]}"
-    except Exception as e:
-        return False, str(e)
+    except OSError:
+        return False, "backend_io_error"
 
 
 def _formatear_bytes(bytes_val: int) -> str:
@@ -101,19 +105,25 @@ class PluginLinux(plugins.BasePlugin):
 
     # ── Energía ───────────────────────────────────────────────────────────────
 
-    def _apagar(self, entidades: dict, contexto: dict) -> str:
-        if not entidades.get("_confirmado"):
-            return "¿Está seguro de que desea apagar el sistema, señor? Di 'sí' para confirmar o 'no' para cancelar."
-        ok, _ = _ejecutar(["shutdown", "now"])
-        return "Apagando el sistema. Hasta luego, señor." if ok else "No pude apagar el sistema."
+    def _resultado_energia(self, command: list[str], confirmation: bool, label: str) -> ToolResult:
+        if not confirmation:
+            return ToolResult("denied", "confirmation_required")
+        ok, detail = _ejecutar(command)
+        if ok:
+            return ToolResult("accepted", "dispatched", f"Solicitud de {label} enviada al sistema.")
+        if detail == "timeout":
+            return ToolResult("timeout", "backend_timeout")
+        return ToolResult("failed", "power_unavailable", f"No pude solicitar el {label} en este sistema.")
 
-    def _reiniciar(self, entidades: dict, contexto: dict) -> str:
-        if not entidades.get("_confirmado"):
-            return "¿Está seguro de que desea reiniciar el sistema, señor? Di 'sí' para confirmar o 'no' para cancelar."
-        ok, _ = _ejecutar(["reboot"])
-        return "Reiniciando el sistema, señor." if ok else "No pude reiniciar. Puede requerir permisos de administrador."
+    def _apagar(self, entidades: dict, contexto: dict) -> ToolResult:
+        return self._resultado_energia(["shutdown", "now"], is_confirmed("LINUX_APAGAR"), "apagado")
+
+    def _reiniciar(self, entidades: dict, contexto: dict) -> ToolResult:
+        return self._resultado_energia(["reboot"], is_confirmed("LINUX_REINICIAR"), "reinicio")
 
     def _bloquear(self, entidades: dict, contexto: dict) -> str:
+        if not is_confirmed("LINUX_BLOQUEAR"):
+            return "Se requiere una confirmación vigente para bloquear la pantalla."
         ok, _ = _ejecutar(["loginctl", "lock-session"])
         if not ok:
             # Fallback con gnome-screensaver
@@ -123,6 +133,8 @@ class PluginLinux(plugins.BasePlugin):
         return "Pantalla bloqueada." if ok else "No pude bloquear la pantalla."
 
     def _cerrar_sesion(self, entidades: dict, contexto: dict) -> str:
+        if not is_confirmed("LINUX_CERRAR_SESION"):
+            return "Se requiere una confirmación vigente para cerrar la sesión."
         ok, _ = _ejecutar(["gnome-session-quit", "--logout", "--no-prompt"])
         return "Cerrando sesión." if ok else "No pude cerrar la sesión."
 

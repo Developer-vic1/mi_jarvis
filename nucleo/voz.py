@@ -280,7 +280,7 @@ def _reproducir_tts(texto: str) -> None:
     if _tts_stopping.is_set():
         return
     print(f"\n🤖 Jarvis: {texto}")
-    logger.info("TTS: %s", texto)
+    logger.debug("Se solicitó síntesis de voz.")
 
     with _proc_lock:
         _tts_active = True

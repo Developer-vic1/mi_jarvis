@@ -66,13 +66,13 @@ class ListenerVoz:
                     continue
                 from nucleo.voz import debe_ignorar_transcripcion_por_tts
                 if debe_ignorar_transcripcion_por_tts(texto):
-                    logger.warning("Transcripción ignorada por protección anti-autoescucha: %s", texto)
+                    logger.warning("Transcripción ignorada por protección anti-autoescucha.")
                     bus.emitir("jarvis.self_listening.blocked", {"texto": texto})
                     continue
                 bus.emitir(Eventos.COMMAND_RECEIVED, {"texto": texto})
                 procesar(texto)
             except Exception as e:
-                logger.error("Error en listener de voz: %s", e, exc_info=True)
+                logger.error("Falló la escucha de voz.")
                 self._stop_event.wait(0.25)
 
 

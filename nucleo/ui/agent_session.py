@@ -10,6 +10,9 @@ import time
 from collections.abc import Callable
 
 from eventos.bus import Eventos, bus
+from nucleo.conversacion import GestorConversacion
+from nucleo.privacy import redact
+from nucleo.tool_policy import ToolSession
 
 logger = logging.getLogger(__name__)
 ROUTES = {
@@ -45,13 +48,17 @@ class AgentSession:
         self._deadline = 0.0
         self._brain = None
         self._operation_generation = 0
-        self._needs_reset = True
+        self._session = None
         bus.suscribir("*", self._on_event)
 
     @property
     def blocks_tools(self) -> bool:
         with self._lock:
             return self._busy or bool(self._request_id) or self._state == "SPEAKING"
+
+    @property
+    def tool_session(self) -> ToolSession | None:
+        return self._session
 
     def set_voice_allowed(self, allowed: bool) -> None:
         with self._lock:
@@ -64,6 +71,9 @@ class AgentSession:
         total = self._count_memories()
         with self._lock:
             self._memory_total = total
+            if not self._connected:
+                self._session = ToolSession("local_desktop_user")
+                self._brain = None
             self._connected = True
             self._publish()
 
@@ -77,7 +87,10 @@ class AgentSession:
             self._detail = ""
             self._response = ""
             self._route.clear()
-            self._needs_reset = True
+            if self._session:
+                self._session.close()
+            self._session = None
+            self._brain = None
 
     def close(self) -> None:
         self.disconnect()
@@ -121,7 +134,7 @@ class AgentSession:
                 if not self._request_id or payload["id"] != self._request_id:
                     self._publish()
                     return
-            elif self._request_id or (action == "agent_listen" and not self._voice_allowed):
+            elif action == "agent_listen" and (self._request_id or not self._voice_allowed):
                 return
             self._operation_generation = self._generation
             self._busy = True
@@ -142,63 +155,53 @@ class AgentSession:
     def _run(self, generation: int, action: str, payload: dict) -> None:
         try:
             from nucleo.cerebro import Cerebro
-            from nucleo.conversacion import gestor_conversacion
-
-            if self._brain is None:
-                self._brain = Cerebro(salida=self._speak)
-                self._brain.inicializar()
             with self._lock:
-                if generation != self._generation:
+                if generation != self._generation or self._session is None:
                     return
-                if self._needs_reset:
-                    gestor_conversacion.cancelar()
-                    self._needs_reset = False
-            if action == "agent_listen":
-                text = self._listen()
-            elif action == "agent_decide":
-                context = gestor_conversacion.contexto_actual
-                if (
-                    context is None or context.conversation_id != payload["id"]
-                    or not context.pending_action or not gestor_conversacion.hay_conversacion_pendiente
-                ):
-                    self._update("IDLE", "La solicitud de confirmación venció.")
-                    return
-                text = "sí" if payload["confirmed"] else "cancela"
-            else:
-                text = payload["text"]
+                if self._brain is None:
+                    self._brain = Cerebro(
+                        salida=self._speak, conversacion=GestorConversacion(self._session), botones=True,
+                    )
+                    self._brain.inicializar()
+                brain = self._brain
+
+            text = self._listen() if action == "agent_listen" else payload.get("text")
             with self._lock:
                 if generation != self._generation or self._stop.is_set():
                     return
                 self._capture_requested = False
-            if not text:
+            if action == "agent_decide":
+                response = brain.decidir(payload["id"], payload["confirmed"])
+            elif text:
+                if not brain.sesion_activa:
+                    brain._activar_sesion_silenciosa()
+                response = brain.procesar(text)
+            else:
                 self._update("IDLE", "No se reconoció ninguna frase. Pulsa Hablar para intentarlo de nuevo.")
                 return
-            if not self._brain.sesion_activa:
-                self._brain._activar_sesion_silenciosa()
-            response = self._brain.procesar(text)
             total = self._count_memories()
             with self._lock:
                 if generation != self._generation:
-                    gestor_conversacion.cancelar()
                     return
-                context = gestor_conversacion.contexto_actual if gestor_conversacion.hay_conversacion_pendiente else None
+                conversation = brain.conversacion
+                context = conversation.contexto_actual if conversation.hay_conversacion_pendiente else None
                 self._memory_total = total
-                self._response = (response or "")[:600]
+                self._response = redact(response or "")[:600]
                 if self._response and self._route[-1] != "Respuesta":
                     self._route.append("Respuesta")
-                if context and context.pending_action and gestor_conversacion.requiere_confirmacion:
+                if context and context.pending_action and conversation.requiere_confirmacion:
                     self._request_id = context.conversation_id
-                    self._deadline = min(context.expires_at, context.created_at + 5)
+                    self._deadline = context.expires_at
                     self._state = "CONFIRMATION"
-                    self._detail = context.pending_question[:600]
+                    self._detail = redact(context.pending_question)[:600]
                 elif context:
                     self._state = "AWAITING_REPLY"
-                    self._detail = (response or context.pending_question)[:600]
+                    self._detail = redact(response or context.pending_question)[:600]
                 elif self._state not in {"SPEAKING", "ERROR", "SUCCESS"}:
                     self._state = "IDLE"
                     self._detail = ""
         except Exception:
-            logger.exception("Falló la solicitud del agente")
+            logger.error("Falló la solicitud del agente.")
             self._update("ERROR", "No pude completar la solicitud. Revisa la conexión o el dispositivo de audio.")
         finally:
             with self._lock:
@@ -262,7 +265,7 @@ class AgentSession:
 
     def _on_event(self, event: str, data: dict) -> None:
         with self._lock:
-            if not self._connected or self._needs_reset:
+            if not self._connected or self._session is None:
                 return
             if event in {Eventos.VOICE_FINISHED, Eventos.VOICE_INTERRUPTED} and self._state == "SPEAKING":
                 self._update(self._last_state, "" if self._last_state == "IDLE" else self._detail)
@@ -283,16 +286,21 @@ class AgentSession:
             elif event == "tool.started" or (self._busy and event == Eventos.EJECUTANDO):
                 self._update("EXECUTING", "Acción en curso. Esta herramienta no admite interrupción.")
             elif event == "tool.finished":
-                if data.get("status") == "ok" or data.get("success") is True:
-                    self._update("SUCCESS", "Acción completada.")
-                elif data.get("status") == "failed":
-                    self._update("ERROR", "La acción no pudo completarse. Revisa los ajustes de la herramienta.")
+                status = data.get("status")
+                if status == "succeeded":
+                    self._update("SUCCESS", "Acción verificada.")
+                elif status == "failed":
+                    self._update("ERROR", "La acción no pudo completarse.")
+                elif status == "timeout":
+                    self._update("ERROR", "Tiempo de espera agotado.")
+                elif status == "accepted":
+                    self._update("IDLE", "Solicitud enviada.")
             elif event == Eventos.ERROR and self._state not in {"CONFIRMATION", "AWAITING_REPLY"}:
-                self._update("ERROR", str(data.get("mensaje", "La operación falló."))[:400])
+                self._update("ERROR", "La operación falló.")
 
     def _update(self, state: str, detail: str) -> None:
         with self._lock:
-            if self._needs_reset:
+            if self._session is None:
                 return
             self._state = state
             self._detail = detail

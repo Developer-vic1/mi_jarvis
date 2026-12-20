@@ -13,7 +13,7 @@ from nucleo.intelligence.types import (
     IntelligenceRouteResult,
     RouteType,
 )
-from nucleo.intelligence.confidence import UMBRAL_EJECUCION_TOOL
+from nucleo.intelligence.confidence import UMBRAL_EJECUCION_TOOL, normalize_nlp_confidence
 from nucleo.intelligence.self_model import self_model
 from nucleo.intelligence.social_engine import social_engine
 from nucleo.knowledge.math_engine import math_engine
@@ -56,7 +56,7 @@ class IntelligenceRouter:
             return IntelligenceRouteResult(
                 route_type=RouteType.BLOCKED,
                 confidence=1.0,
-                direct_response="Entendido. No ejecutaré ninguna acción.",
+                direct_response=self.negation_response(text),
                 reason="Negación explícita.",
                 raw_query=raw_text,
             )
@@ -128,17 +128,25 @@ class IntelligenceRouter:
 
         # ── 7. Herramientas, Acciones del Sistema y Plugins (NLP) ───────────────
         nlp_res = nlp_result if nlp_result is not None else analizar_nlp(text)
-        confidence = nlp_res.confianza / 100.0 if nlp_res else 0.0
+        confidence = normalize_nlp_confidence(getattr(nlp_res, "confianza", None))
+        if confidence is None:
+            return IntelligenceRouteResult(
+                RouteType.UNKNOWN, confidence=0.0, confidence_source="nlp.percent.v1.invalid",
+                reason="Puntuación NLP ausente o fuera de escala.",
+            )
         if nlp_res and nlp_res.tiene_intencion and confidence >= UMBRAL_EJECUCION_TOOL:
+            if self.has_ambiguous_action(text):
+                return IntelligenceRouteResult(
+                    RouteType.BLOCKED, confidence=confidence, confidence_source="nlp.percent.v1",
+                    direct_response="Indica una sola acción concreta para que pueda continuar.",
+                )
             # COMPUERTAS SEMÁNTICAS DE ACCIÓN EN DOS FASES
             if not self._passes_semantic_gates(norm_text, nlp_res.intencion, nlp_res.entidades):
-                logger.warning(
-                    "Compuerta semántica bloqueó intención '%s' para la consulta '%s'",
-                    nlp_res.intencion, text
-                )
+                logger.warning("La compuerta semántica rechazó una acción.")
                 return IntelligenceRouteResult(
                     route_type=RouteType.BLOCKED,
                     confidence=confidence,
+                    confidence_source="nlp.percent.v1",
                     reason="Acción bloqueada por la evaluación semántica.",
                     raw_query=raw_text,
                 )
@@ -146,6 +154,7 @@ class IntelligenceRouter:
                 return IntelligenceRouteResult(
                     route_type=RouteType.TOOL,
                     confidence=confidence,
+                    confidence_source="nlp.percent.v1",
                     intent=nlp_res.intencion,
                     entities=nlp_res.entidades,
                     reason=f"Intención {nlp_res.intencion} validada por NLP con confianza {confidence:.2f}",
@@ -251,6 +260,18 @@ class IntelligenceRouter:
     def _is_conversational_query(self, norm_text: str) -> bool:
         """Heurística para identificar consultas generales."""
         return len(norm_text.split()) >= 4
+
+    def negation_response(self, text: str) -> str:
+        if re.search(r"\b(?:no se|no estoy segur[oa]|tal vez|quizas|deberia)\b", self._normalize(text)):
+            return "No ejecutaré ninguna acción. ¿Qué acción concreta deseas solicitar?"
+        return "Entendido. No ejecutaré ninguna acción."
+
+    def has_ambiguous_action(self, text: str) -> bool:
+        norm = self._normalize(text)
+        conditional = re.search(r"\b(?:que pasaria si|en caso de que|supongamos|tal vez|quizas)\b", norm)
+        action = r"(?:apaga|apagar|reinicia|reiniciar|bloquea|bloquear|elimina|eliminar|borra|borrar|cierra|cerrar|mueve|mover|copia|copiar|abre|abrir|crea|crear|renombra|renombrar|suspende|suspender|deten|detener)"
+        multiple = re.search(rf"\b{action}\b.*?\b(?:y|o|luego|despues)\s+(?:luego\s+|despues\s+)?{action}\b", norm)
+        return bool(conditional or multiple)
 
     def is_negated(self, text: str) -> bool:
         """Bloquea negaciones explícitas antes de resolver acciones o parámetros."""

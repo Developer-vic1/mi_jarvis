@@ -12,6 +12,7 @@ sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from config import LOG_PATH, LOG_MAX_BYTES, LOG_BACKUP_COUNT, MODO_DEBUG
 from nucleo.paths import paths
+from nucleo.privacy import PrivateLogFormatter
 
 
 def configurar_logging() -> None:
@@ -33,7 +34,7 @@ def configurar_logging() -> None:
         encoding="utf-8",
     )
     file_handler.setLevel(nivel)
-    file_handler.setFormatter(logging.Formatter(
+    file_handler.setFormatter(PrivateLogFormatter(
         "%(asctime)s | %(levelname)-8s | %(name)-20s | %(message)s",
         datefmt="%Y-%m-%d %H:%M:%S",
     ))
@@ -43,7 +44,7 @@ def configurar_logging() -> None:
     console_handler = logging.StreamHandler()
     console_level = logging.DEBUG if MODO_DEBUG else logging.WARNING
     console_handler.setLevel(console_level)
-    console_handler.setFormatter(logging.Formatter(
+    console_handler.setFormatter(PrivateLogFormatter(
         "%(levelname)-8s | %(name)-20s | %(message)s"
     ))
     handlers.append(console_handler)
@@ -166,7 +167,9 @@ def iniciar_jarvis_texto() -> None:
     configurar_logging()
     from nucleo.cerebro import Cerebro
 
-    cerebro = Cerebro(salida=lambda texto: None)
+    from nucleo.conversacion import GestorConversacion
+
+    cerebro = Cerebro(salida=lambda texto: None, conversacion=GestorConversacion())
     cerebro.inicializar()
     try:
         while True:
@@ -181,6 +184,9 @@ def iniciar_jarvis_texto() -> None:
                     print(f"JARVIS> {respuesta}")
     except (EOFError, KeyboardInterrupt):
         return
+    finally:
+        cerebro.conversacion.limpiar()
+        cerebro.conversacion.session.close()
 
 
 def parsear_argumentos() -> argparse.Namespace:

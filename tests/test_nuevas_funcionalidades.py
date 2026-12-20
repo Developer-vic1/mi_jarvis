@@ -78,11 +78,12 @@ def test_gestor_conversacion_cancelacion():
     assert gc.intencion_pendiente is None
 
 
-def test_gestor_conversacion_timeout():
+def test_gestor_conversacion_timeout(monkeypatch):
     """Verifica el timeout de 5 segundos para respuestas del usuario."""
     gc = GestorConversacion()
     gc.limpiar()
 
+    monkeypatch.setattr('nucleo.conversacion.time.time', lambda: 1_000)
     gc.registrar_pregunta(
         intencion="CREAR_CARPETA",
         parametro_faltante="nombre",
@@ -90,7 +91,7 @@ def test_gestor_conversacion_timeout():
     )
     
     # Simular paso del tiempo > 5s
-    gc._timestamp_pregunta = time.time() - 6.0
+    monkeypatch.setattr('nucleo.conversacion.time.time', lambda: 1_006)
 
     assert gc.verificar_timeout() is True
     assert gc.hay_conversacion_pendiente is False

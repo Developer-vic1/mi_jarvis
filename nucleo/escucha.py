@@ -111,7 +111,6 @@ class Escuchador:
                 audio, language=IDIOMA_STR
             )
             texto = texto.strip().lower()
-            logger.info("Texto reconocido: '%s'", texto)
 
             # Si JARVIS estaba hablando y se detecta "jarvis" o palabra de parada -> BARGE-IN
             from config import WAKE_WORDS
@@ -122,7 +121,7 @@ class Escuchador:
                 if es_interrupcion:
                     from nucleo.voz import interrumpir_tts
                     interrumpir_tts()
-                    logger.info("[Barge-in] Interrupción activada por el usuario durante habla TTS: '%s'", texto)
+                    logger.info("Interrupción de la reproducción por el usuario.")
                     return "jarvis"
                 else:
                     # Ignorar audio ambiental/propia voz de jarvis si no es la wake word
@@ -139,7 +138,7 @@ class Escuchador:
             return None
 
         except sr.RequestError as e:
-            logger.error("Error en Google Speech API: %s", e)
+            logger.error("El servicio de transcripción no respondió correctamente.")
             return None
 
         except Exception as e:

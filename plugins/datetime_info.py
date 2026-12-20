@@ -13,6 +13,7 @@ import logging
 from datetime import datetime
 
 import plugins
+from nucleo.tool_policy import ToolResult
 
 logger = logging.getLogger("jarvis.datetime")
 
@@ -38,31 +39,19 @@ class PluginDateTime(plugins.BasePlugin):
             categoria="Información",
         )
 
-    def manejar(self, intencion: str, entidades: dict, contexto: dict) -> str:
+    def manejar(self, intencion: str, entidades: dict, contexto: dict) -> ToolResult:
         ahora = datetime.now()
-
-        if intencion == "HORA":
-            hora_12 = ahora.strftime("%I:%M %p").lstrip("0")
-            return f"Son las {hora_12}."
-
-        elif intencion == "FECHA":
-            dia = ahora.day
-            mes = MESES[ahora.month - 1]
-            año = ahora.year
-            return f"Hoy es {dia} de {mes} de {año}."
-
-        elif intencion == "DIA_SEMANA":
-            dia_semana = DIAS_SEMANA[ahora.weekday()]
-            return f"Hoy es {dia_semana}."
-
-        elif intencion == "MES":
-            mes = MESES[ahora.month - 1]
-            return f"Estamos en {mes}."
-
-        elif intencion == "AÑO":
-            return f"Estamos en el año {ahora.year}."
-
-        return "No pude obtener la información de fecha."
+        mes = MESES[ahora.month - 1]
+        lecturas = {
+            "HORA": f"Son las {ahora.strftime('%I:%M %p').lstrip('0')}.",
+            "FECHA": f"Hoy es {ahora.day} de {mes} de {ahora.year}.",
+            "DIA_SEMANA": f"Hoy es {DIAS_SEMANA[ahora.weekday()]}.",
+            "MES": f"Estamos en {mes}.",
+            "AÑO": f"Estamos en el año {ahora.year}.",
+        }
+        if intencion in lecturas:
+            return ToolResult("succeeded", "local_clock_read", lecturas[intencion])
+        return ToolResult("failed", "unknown_clock_query")
 
 
 plugins.registrar(PluginDateTime())

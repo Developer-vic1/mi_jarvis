@@ -32,11 +32,13 @@ class IntelligenceRouteResult:
     direct_response: Optional[str] = None
     reason: str = ""
     raw_query: str = ""
+    confidence_source: str = "deterministic.v1"
 
     def to_dict(self) -> Dict[str, Any]:
         return {
             "route_type": self.route_type.value,
             "confidence": round(self.confidence, 2),
+            "confidence_source": self.confidence_source,
             "intent": self.intent,
             "entities": self.entities,
             "direct_response": self.direct_response,

@@ -119,11 +119,10 @@ class TestCerebroConversacionalE2E:
     """Pruebas completas de integración del flujo conversacional con Cerebro."""
 
     def setup_method(self):
-        gestor_conversacion.limpiar()
         self.cerebro = Cerebro()
 
     def teardown_method(self):
-        gestor_conversacion.limpiar()
+        self.cerebro.conversacion.limpiar()
 
     @patch("nucleo.voz.hablar")
     def test_flujo_confirmacion_afirmativa(self, mock_hablar):
@@ -133,7 +132,7 @@ class TestCerebroConversacionalE2E:
         assert self.cerebro.sesion_activa
 
         # 2. Registrar pregunta pendiente simulando confirmación requerida
-        gestor_conversacion.registrar_solicitud_confirmacion(
+        self.cerebro.conversacion.registrar_solicitud_confirmacion(
             intencion="HORA",
             accion="HORA",
             pregunta="¿Desea consultar la hora?",
@@ -150,7 +149,7 @@ class TestCerebroConversacionalE2E:
     @patch("nucleo.voz.hablar")
     def test_flujo_confirmacion_negativa(self, mock_hablar):
         self.cerebro._activar_sesion()
-        gestor_conversacion.registrar_solicitud_confirmacion(
+        self.cerebro.conversacion.registrar_solicitud_confirmacion(
             intencion="LINUX_APAGAR",
             accion="LINUX_APAGAR",
             pregunta="¿Desea apagar el sistema?",
@@ -158,12 +157,12 @@ class TestCerebroConversacionalE2E:
         )
         r = self.cerebro.procesar("no")
         assert "cancel" in r.lower()
-        assert not gestor_conversacion.hay_conversacion_pendiente
+        assert not self.cerebro.conversacion.hay_conversacion_pendiente
 
     @patch("nucleo.voz.hablar")
     def test_flujo_cancelacion_explicita(self, mock_hablar):
         self.cerebro._activar_sesion()
-        gestor_conversacion.registrar_solicitud_confirmacion(
+        self.cerebro.conversacion.registrar_solicitud_confirmacion(
             intencion="ABRIR_APP",
             accion="ABRIR_APP",
             pregunta="¿Desea abrir WhatsApp?",
@@ -171,12 +170,12 @@ class TestCerebroConversacionalE2E:
         )
         r = self.cerebro.procesar("cancela")
         assert "cancelad" in r.lower()
-        assert not gestor_conversacion.hay_conversacion_pendiente
+        assert not self.cerebro.conversacion.hay_conversacion_pendiente
 
     @patch("nucleo.voz.hablar")
     def test_si_sin_contexto_no_ejecuta_nada(self, mock_hablar):
         self.cerebro._activar_sesion()
-        assert not gestor_conversacion.hay_conversacion_pendiente
+        assert not self.cerebro.conversacion.hay_conversacion_pendiente
 
         r = self.cerebro.procesar("sí")
         assert r is not None
@@ -185,7 +184,7 @@ class TestCerebroConversacionalE2E:
     @patch("nucleo.voz.hablar")
     def test_cambio_de_tema_durante_pregunta(self, mock_hablar):
         self.cerebro._activar_sesion()
-        gestor_conversacion.registrar_solicitud_confirmacion(
+        self.cerebro.conversacion.registrar_solicitud_confirmacion(
             intencion="ABRIR_APP",
             accion="ABRIR_APP",
             pregunta="¿Desea abrir WhatsApp?",
@@ -194,13 +193,13 @@ class TestCerebroConversacionalE2E:
         # Usuario cambia de tema preguntando la hora
         r = self.cerebro.procesar("qué hora es")
         assert r is not None
-        assert not gestor_conversacion.hay_conversacion_pendiente
+        assert not self.cerebro.conversacion.hay_conversacion_pendiente
         assert "son las" in r.lower() or ":" in r
 
     @patch("nucleo.voz.hablar")
     def test_timeout_limpia_y_evita_ejecucion_tardia(self, mock_hablar):
         self.cerebro._activar_sesion()
-        ctx = gestor_conversacion.registrar_solicitud_confirmacion(
+        ctx = self.cerebro.conversacion.registrar_solicitud_confirmacion(
             intencion="LINUX_APAGAR",
             accion="LINUX_APAGAR",
             pregunta="¿Desea apagar el sistema?",

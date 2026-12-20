@@ -17,6 +17,7 @@ from pathlib import Path
 from typing import Any, Callable
 
 from eventos.bus import EventBus, bus as default_bus
+from nucleo.tool_policy import ToolResult, ToolSession, execute
 
 
 DESKTOP_DIRS = [
@@ -169,48 +170,58 @@ class SafeCapabilityExecutor:
         event_bus: EventBus = default_bus,
         launcher: Callable[[list[str]], Any] | None = None,
         project_root: Path | None = None,
+        postcondition: Callable[[CapabilityRecord, Any], bool | None] | None = None,
     ) -> None:
         self.inventory = inventory or ApplicationInventory()
         self.event_bus = event_bus
         self.launcher = launcher or (lambda cmd: subprocess.Popen(cmd, start_new_session=True))
+        self.postcondition = postcondition
         self.project_root = project_root or Path(__file__).resolve().parents[2]
 
     def catalog(self) -> list[CapabilityRecord]:
         return self.inventory.catalog()
 
-    def execute(self, capability_id: str, payload: dict[str, Any] | None = None) -> dict[str, Any]:
-        payload = payload or {}
-        record = self._find(capability_id)
+    def execute(
+        self, capability_id: str, payload: dict[str, Any] | None = None, *, session: ToolSession | None = None,
+    ) -> dict[str, Any]:
         started = time.time()
+        record = self._find(capability_id)
+        args = dict(payload or {})
+        if args.get("capability_id") == capability_id:
+            args.pop("capability_id")
         if not record:
-            return self._result(capability_id, "failed", "capability_not_found", started)
+            return self._result(capability_id, "denied", "capability_not_found", started)
         if record.status != "available":
-            return self._result(record.id, "failed", f"capability_{record.status}", started, record)
-        self.event_bus.emitir("tool.started", {"capability_id": record.id, "label": record.label})
-        try:
-            if record.action == "OPEN_APP":
-                if not record.command:
-                    return self._result(record.id, "failed", "missing_command", started, record)
-                self.launcher(list(record.command))
-            elif record.action == "OPEN_PROJECT_FOLDER":
-                opener = shutil.which("xdg-open") or shutil.which("gio")
-                if opener and Path(opener).name == "gio":
-                    self.launcher([opener, "open", str(self.project_root)])
-                elif opener:
-                    self.launcher([opener, str(self.project_root)])
-                else:
-                    return self._result(record.id, "failed", "no_file_opener", started, record)
-            elif record.action in {"TOGGLE_WAKE", "TOGGLE_MIC", "VOICE_QUICK_CHECK"}:
-                self.event_bus.emitir("ui.godot.capability_requested", {"capability_id": record.id, **payload})
-            else:
-                return self._result(record.id, "failed", "unsupported_action", started, record)
-        except OSError as exc:
-            result = self._result(record.id, "failed", str(exc), started, record)
-            self.event_bus.emitir("tool.finished", result)
-            return result
-        result = self._result(record.id, "ok", "accepted", started, record)
-        self.event_bus.emitir("tool.finished", result)
-        return result
+            return self._result(record.id, "denied", "capability_unavailable", started, record)
+        result = execute(
+            session, capability_id, args, lambda: self._dispatch(record),
+            routed=record.safe and not record.requires_confirmation, capability=True,
+        )
+        evidence = self._result(record.id, result.status, result.reason, started, record)
+        self.event_bus.emitir("tool.finished", evidence)
+        return evidence
+
+    def _dispatch(self, record: CapabilityRecord) -> ToolResult:
+        self.event_bus.emitir("tool.started", {"capability_id": record.id})
+        if record.action == "OPEN_APP" and record.command:
+            process = self.launcher(list(record.command))
+            return self._launched(record, process)
+        if record.action == "OPEN_PROJECT_FOLDER":
+            opener = shutil.which("xdg-open") or shutil.which("gio")
+            if not opener:
+                return ToolResult("failed", "no_file_opener")
+            args = [opener, "open"] if Path(opener).name == "gio" else [opener]
+            process = self.launcher([*args, str(self.project_root)])
+            return self._launched(record, process)
+        return ToolResult("denied", "unsupported_action")
+
+    def _launched(self, record: CapabilityRecord, process: Any) -> ToolResult:
+        observed = self.postcondition(record, process) if self.postcondition else None
+        if observed is True:
+            return ToolResult("succeeded", "postcondition_verified")
+        if observed is False:
+            return ToolResult("failed", "postcondition_failed")
+        return ToolResult("accepted", "dispatched")
 
     def _find(self, capability_id: str) -> CapabilityRecord | None:
         for record in self.catalog():

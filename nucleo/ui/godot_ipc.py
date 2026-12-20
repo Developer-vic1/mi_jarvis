@@ -9,6 +9,8 @@ from __future__ import annotations
 
 import hmac
 import json
+import math
+import re
 import socket
 import socketserver
 import threading
@@ -20,6 +22,7 @@ from typing import Any, Callable, Optional
 from eventos.bus import EventBus, Eventos, bus as default_bus
 from nucleo.ui.godot_capabilities import SafeCapabilityExecutor
 from nucleo.ui.godot_settings import GodotSettingsStore
+from nucleo.tool_policy import ToolSession
 
 PROTOCOL_VERSION = 1
 DEFAULT_HOST = "127.0.0.1"
@@ -187,34 +190,46 @@ def validate_message(data: Any, *, inbound: bool = False) -> GodotIpcMessage:
         raise GodotIpcProtocolError("message_not_object")
     version = data.get("version")
     if type(version) is not int or version != PROTOCOL_VERSION:
-        raise GodotIpcProtocolError(f"unsupported_version:{version}")
+        raise GodotIpcProtocolError("unsupported_version")
     msg_type = data.get("type")
     if not isinstance(msg_type, str) or not msg_type:
         raise GodotIpcProtocolError("invalid_type")
     allowed = COMMAND_TYPES if inbound else OUTBOUND_TYPES
     if msg_type not in allowed:
-        raise GodotIpcProtocolError(f"unsupported_type:{msg_type}")
+        raise GodotIpcProtocolError("unsupported_type")
     payload = data.get("payload", {})
     if not isinstance(payload, dict):
         raise GodotIpcProtocolError("payload_not_object")
     timestamp = data.get("timestamp", time.time())
     if type(timestamp) not in (float, int) or not 0 <= timestamp < 100_000_000_000:
         raise GodotIpcProtocolError("invalid_timestamp")
-    if inbound and msg_type in AGENT_COMMANDS:
-        _validate_agent_payload(msg_type, payload)
+    if inbound:
+        if msg_type in AGENT_COMMANDS:
+            _validate_agent_payload(msg_type, payload)
+        elif msg_type == "invoke_capability":
+            capability = payload.get("capability_id")
+            if payload.keys() != {"capability_id"} or not isinstance(capability, str) or not re.fullmatch(r"[A-Za-z0-9_:-]{1,100}", capability):
+                raise GodotIpcProtocolError("invalid_capability_payload")
+        elif msg_type == "set_setting":
+            value = payload.get("value")
+            if (payload.keys() != {"key", "value"} or not isinstance(payload.get("key"), str)
+                    or type(value) not in {str, int, float, bool} or (type(value) is float and not math.isfinite(value))):
+                raise GodotIpcProtocolError("invalid_setting_payload")
+        elif payload:
+            raise GodotIpcProtocolError("unexpected_command_arguments")
     return GodotIpcMessage(type=msg_type, payload=payload, version=version, timestamp=timestamp)
 
 
 def _validate_agent_payload(command: str, payload: dict) -> None:
     if command == "agent_attach":
         token = payload.get("token")
-        valid = isinstance(token, str) and len(token) == 64 and token.isascii()
+        valid = payload.keys() == {"token"} and isinstance(token, str) and re.fullmatch(r"[0-9a-f]{64}", token) is not None
     elif command == "agent_input":
         value = payload.get("text")
-        valid = isinstance(value, str) and 0 < len(value.strip()) <= 500 and value.isprintable()
+        valid = payload.keys() == {"text"} and isinstance(value, str) and 0 < len(value.strip()) <= 500 and value.isprintable()
     elif command == "agent_decide":
         identifier = payload.get("id")
-        valid = isinstance(identifier, str) and 0 < len(identifier) <= 64 and type(payload.get("confirmed")) is bool
+        valid = payload.keys() == {"id", "confirmed"} and isinstance(identifier, str) and re.fullmatch(r"[0-9a-f]{48}", identifier) is not None and type(payload.get("confirmed")) is bool
     else:
         valid = not payload
     if not valid:
@@ -251,24 +266,31 @@ def event_to_messages(event_name: str, data: Optional[dict[str, Any]] = None) ->
         level = float(payload.get("nivel", payload.get("level", payload.get("audio_intensity", 0.0))) or 0.0)
         messages.append(GodotIpcMessage("audio_level", {"audio_intensity": max(0.0, min(1.0, level)), "source": "microphone"}))
     elif event_name == "wake.detected":
-        messages.append(GodotIpcMessage("wake_detected", payload))
+        messages.append(GodotIpcMessage("wake_detected", {}))
     elif event_name in {Eventos.HABLANDO, "jarvis.voice.started"}:
-        messages.append(GodotIpcMessage("tts_started", {"text": payload.get("texto", payload.get("text", ""))}))
+        messages.append(GodotIpcMessage("tts_started", {}))
     elif event_name in {"tts.level", "jarvis.tts_level"}:
         level = float(payload.get("level", payload.get("tts_level", 0.0)) or 0.0)
         messages.append(GodotIpcMessage("tts_level", {"tts_level": _clamp01(level), "source": "tts"}))
     elif event_name in {Eventos.FIN_HABLA, Eventos.VOICE_FINISHED, "jarvis.voice.finished"}:
-        messages.append(GodotIpcMessage("tts_finished", payload))
+        messages.append(GodotIpcMessage("tts_finished", {}))
     elif event_name in {Eventos.ERROR, "jarvis.error", "wake.error", "audio.error"}:
-        messages.append(GodotIpcMessage("error", payload))
+        repeated = payload.get("repeat_count")
+        filtered = {"error": "No pude completar la operación."}
+        if type(repeated) is int:
+            filtered["repeat_count"] = repeated
+        messages.append(GodotIpcMessage("error", filtered))
     elif event_name in {Eventos.EJECUTANDO, "tool.started"}:
-        messages.append(GodotIpcMessage("tool_started", payload))
-    elif event_name in {Eventos.EXITO, "tool.finished"}:
-        messages.append(GodotIpcMessage("tool_finished", payload))
+        messages.append(GodotIpcMessage("tool_started", {}))
+    elif event_name == "tool.finished":
+        status = payload.get("status")
+        if status not in ("accepted", "reported", "succeeded", "failed", "denied", "timeout", "expired"):
+            status = "reported"
+        messages.append(GodotIpcMessage("tool_finished", {"status": status}))
     elif event_name.startswith("memory."):
-        messages.append(GodotIpcMessage("memory_activity", payload))
+        messages.append(GodotIpcMessage("memory_activity", {}))
     if _is_public_activity(event_name):
-        messages.append(GodotIpcMessage("activity_event", {"event": event_name, **payload}))
+        messages.append(GodotIpcMessage("activity_event", {"event": event_name}))
     return messages
 
 
@@ -279,7 +301,7 @@ def _is_public_activity(event_name: str) -> bool:
 
 
 def _clamp01(value: float) -> float:
-    return max(0.0, min(1.0, float(value)))
+    return max(0.0, min(1.0, value)) if math.isfinite(value) else 0.0
 
 
 class _GodotTcpServer(socketserver.ThreadingTCPServer):
@@ -302,9 +324,6 @@ class _GodotIpcHandler(socketserver.StreamRequestHandler):
     def handle(self) -> None:
         bridge: GodotIpcServer = self.server.bridge  # type: ignore[attr-defined]
         bridge._send_to_handler(self, GodotIpcMessage("hello", bridge.status_snapshot()))
-        if bridge._agent is None:
-            bridge._send_to_handler(self, GodotIpcMessage("settings_snapshot", bridge.settings_store.load().as_dict()))
-            bridge._send_to_handler(self, GodotIpcMessage("activity_state", bridge.activity_tracker.state.as_dict()))
         try:
             while raw := self.rfile.readline(MAX_MESSAGE_BYTES + 1):
                 if len(raw) > MAX_MESSAGE_BYTES:
@@ -338,6 +357,7 @@ class GodotIpcServer:
         capability_executor: SafeCapabilityExecutor | None = None,
         agent_token: str | None = None,
         agent_voice: bool = True,
+        agent_mode: bool = True,
     ) -> None:
         if host not in {"127.0.0.1", "localhost"}:
             raise ValueError("godot_ipc_must_bind_localhost")
@@ -355,7 +375,8 @@ class GodotIpcServer:
         self._agent_token = agent_token
         self._agent_client: _GodotIpcHandler | None = None
         self._agent = None
-        if agent_token is not None:
+        self._renderer_session = None
+        if agent_token is not None and agent_mode:
             from nucleo.ui.agent_session import AgentSession
 
             self._agent = AgentSession(self._publish_agent, voice_enabled=agent_voice)
@@ -417,6 +438,10 @@ class GodotIpcServer:
         self._server = None
         self._thread = None
         self._running = False
+        if self._renderer_session:
+            self._renderer_session.close()
+            self._renderer_session = None
+        self._agent_client = None
         if self._agent:
             self._agent.close()
 
@@ -426,7 +451,7 @@ class GodotIpcServer:
         with self._lock:
             self._outbound_counts[msg.type] += 1
             self._recent_ipc.append({"direction": "out", "type": msg.type, "timestamp": round(time.time(), 3)})
-            clients = [self._agent_client] if self._agent else list(self._clients)
+            clients = [self._agent_client]
         for client in clients:
             if client is not None:
                 self._write(client, payload)
@@ -452,36 +477,37 @@ class GodotIpcServer:
 
     def handle_command(self, message: GodotIpcMessage, source: _GodotIpcHandler | None = None) -> None:
         validate_message(message.as_dict(), inbound=True)
-        if message.type in AGENT_COMMANDS:
-            if not self._agent or source is None:
-                return
-            if message.type == "agent_attach":
-                if not hmac.compare_digest(message.payload["token"], self._agent_token):
-                    raise GodotIpcProtocolError("unauthorized_renderer")
-                with self._lock:
-                    if self._agent_client is not None and source is not self._agent_client:
-                        raise GodotIpcProtocolError("renderer_already_connected")
-                    self._agent_client = source
+        if message.type == "agent_attach":
+            if source is None or not self._agent_token or not hmac.compare_digest(message.payload["token"], self._agent_token):
+                raise GodotIpcProtocolError("unauthorized_renderer")
+            with self._lock:
+                if self._agent_client is source:
+                    return
+                if self._agent_client is not None:
+                    raise GodotIpcProtocolError("renderer_already_connected")
+                self._agent_client = source
+                self._renderer_session = ToolSession("local_desktop_user") if not self._agent else None
+            if self._agent:
                 self._agent.set_voice_allowed(not self.settings_store.load().mic_muted)
                 self._agent.connect()
-            elif source is self._agent_client:
+            self.send_status_bundle(source)
+            return
+        if message.type != "request_status" and (source is None or source is not self._agent_client):
+            raise GodotIpcProtocolError("unauthorized_renderer")
+        if message.type in AGENT_COMMANDS:
+            if self._agent:
                 self._agent.submit(message.type, message.payload)
             return
-        if self._agent:
-            if message.type == "activar_escucha":
-                if source is not None and source is self._agent_client:
-                    self._agent.submit("agent_listen", {})
-                return
-            if message.type in {"invoke_capability", "set_setting", "toggle_mic", "toggle_wake", "exit_jarvis"}:
-                if source is None or source is not self._agent_client:
-                    return
-                if message.type == "invoke_capability" and self._agent.blocks_tools:
-                    return
+        if self._agent and message.type == "activar_escucha":
+            self._agent.submit("agent_listen", {})
+            return
+        if self._agent and message.type == "invoke_capability" and self._agent.blocks_tools:
+            raise GodotIpcProtocolError("interaction_busy")
         with self._lock:
             self._inbound_counts[message.type] += 1
             self._recent_ipc.append({"direction": "in", "type": message.type, "timestamp": round(time.time(), 3)})
         if message.type != "request_status":
-            self.event_bus.emitir("ui.godot.command", {"command": message.type, **message.payload})
+            self.event_bus.emitir("ui.godot.command", {"command": message.type})
         if message.type == "request_status":
             if source is not None:
                 self.send_status_bundle(source)
@@ -507,7 +533,8 @@ class GodotIpcServer:
             self._handle_set_setting(message.payload)
         elif message.type == "invoke_capability":
             capability_id = str(message.payload.get("capability_id", ""))
-            result = self.capability_executor.execute(capability_id, message.payload)
+            session = self._agent.tool_session if self._agent else self._renderer_session
+            result = self.capability_executor.execute(capability_id, message.payload, session=session)
             self.broadcast(GodotIpcMessage("capability_result", result))
         elif message.type in {"open_settings", "expand_widget", "collapse_widget", "hide_widget", "show_widget", "restart_ui", "exit_jarvis"}:
             ui_type = {
@@ -525,23 +552,29 @@ class GodotIpcServer:
         try:
             from nucleo.cerebro import activar_sesion
             activar_sesion()
-            self.broadcast(GodotIpcMessage("capability_result", {"capability_id": "ACTIVAR_ESCUCHA", "label": "Hablar", "status": "ok", "reason": "escucha_activada"}))
-        except Exception as exc:
-            self.broadcast(GodotIpcMessage("error", {"error": f"No pude activar la escucha: {exc}"}))
+            self.broadcast(GodotIpcMessage("capability_result", {"capability_id": "ACTIVAR_ESCUCHA", "label": "Hablar", "status": "accepted", "reason": "escucha_activada"}))
+        except Exception:
+            self.broadcast(GodotIpcMessage("error", {"error": "No pude activar la escucha."}))
 
     def broadcast_status_bundle(self) -> None:
         self.broadcast(GodotIpcMessage("status_snapshot", self.status_snapshot()))
         self.broadcast(GodotIpcMessage("settings_snapshot", self.settings_store.load().as_dict()))
-        self.broadcast(GodotIpcMessage("command_catalog", {"capabilities": [record.as_dict() for record in self.capability_executor.catalog()]}))
+        self.broadcast(GodotIpcMessage("command_catalog", {"capabilities": [self._public_capability(record) for record in self.capability_executor.catalog()]}))
         self.broadcast(GodotIpcMessage("activity_state", self.activity_tracker.state.as_dict()))
 
     def send_status_bundle(self, handler: _GodotIpcHandler) -> None:
         self._send_to_handler(handler, GodotIpcMessage("status_snapshot", self.status_snapshot()))
-        if self._agent is not None and handler is not self._agent_client:
+        if handler is not self._agent_client:
             return
         self._send_to_handler(handler, GodotIpcMessage("settings_snapshot", self.settings_store.load().as_dict()))
-        self._send_to_handler(handler, GodotIpcMessage("command_catalog", {"capabilities": [record.as_dict() for record in self.capability_executor.catalog()]}))
+        self._send_to_handler(handler, GodotIpcMessage("command_catalog", {"capabilities": [self._public_capability(record) for record in self.capability_executor.catalog()]}))
         self._send_to_handler(handler, GodotIpcMessage("activity_state", self.activity_tracker.state.as_dict()))
+
+    @staticmethod
+    def _public_capability(record) -> dict:
+        data = record.as_dict()
+        data.pop("command", None)
+        return data
 
     def status_snapshot(self) -> dict[str, Any]:
         settings = self.settings_store.load()
@@ -564,8 +597,8 @@ class GodotIpcServer:
         key = str(payload.get("key", ""))
         try:
             settings = self.settings_store.update(key, payload.get("value"))
-        except ValueError as exc:
-            self.broadcast(GodotIpcMessage("error", {"error": str(exc), "setting": key}))
+        except ValueError:
+            self.broadcast(GodotIpcMessage("error", {"error": "Ajuste inválido."}))
             return
         if self._agent and key == "mic_muted":
             self._agent.set_voice_allowed(not settings.mic_muted)
@@ -580,8 +613,7 @@ class GodotIpcServer:
         if event_name == "ui.godot.command":
             return
         if event_name in {Eventos.ERROR, "jarvis.error", "wake.error", "audio.error"}:
-            error_text = str(data.get("mensaje", data.get("error", data)))
-            dedup_key = (event_name, error_text)
+            dedup_key = (event_name, "runtime_error")
             count, last_sent = self._error_dedup.get(dedup_key, (0, 0.0))
             count += 1
             if count > 1 and now - last_sent < self._error_dedup_interval:
@@ -616,6 +648,9 @@ class GodotIpcServer:
         with self._lock:
             self._clients.discard(handler)
             if handler is self._agent_client:
+                if self._renderer_session:
+                    self._renderer_session.close()
+                self._renderer_session = None
                 self._agent_client = None
 
     def diagnostics_snapshot(self) -> dict[str, Any]:

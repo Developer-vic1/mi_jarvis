@@ -16,6 +16,8 @@ from abc import ABC, abstractmethod
 from dataclasses import dataclass, field
 from typing import Optional
 
+from nucleo.tool_policy import ToolResult
+
 logger = logging.getLogger("jarvis.plugins")
 
 # ─────────────────────────────────────────────────────────────────────────────
@@ -43,7 +45,7 @@ class BasePlugin(ABC):
         intencion: str,
         entidades: dict,
         contexto: dict,
-    ) -> str:
+    ) -> str | ToolResult:
         """
         Procesa una intención y devuelve una respuesta textual.
 
@@ -53,7 +55,7 @@ class BasePlugin(ABC):
             contexto: Diccionario de contexto de la sesión actual.
 
         Returns:
-            Texto de respuesta para hablar/mostrar al usuario.
+            Resultado estructurado o texto de un plugin heredado.
         """
         ...
 

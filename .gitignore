@@ -32,3 +32,18 @@ CLAUDE.local.md
 /interface/godot/.godot/
 /interface/godot/**/*.import
 /interface/godot/**/*.uid
+
+# Local logs, secrets and private runtime data
+/logs/
+*.log
+.env
+.env.*
+!.env.example
+/data/
+/datos/*
+!/datos/audio_config.json
+!/datos/ui_config.json
+!/datos/ui_config_window.json
+*.db
+*.sqlite
+*.sqlite3
