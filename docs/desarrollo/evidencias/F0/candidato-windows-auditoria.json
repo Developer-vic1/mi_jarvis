@@ -1,0 +1,15 @@
+{
+  "commit_probado": "de1f7fd87f76cd014bb36e53d69c2a5f69ea7b92",
+  "provider_imports": [],
+  "local_text_reply_count": 1,
+  "git_ignore": {
+    ".env": true,
+    "logs/f0-fixture.log": true,
+    "datos/f0-fixture.json": true,
+    "data/f0-fixture.sqlite": true
+  },
+  "provider_requirements": [],
+  "text_exit": 0,
+  "local_calculation": true,
+  "silent_start": true
+}

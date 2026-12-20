@@ -1,0 +1,58 @@
+{
+  "fase": "F0",
+  "estado": "BLOQUEADA",
+  "fase_siguiente": "PENDIENTE",
+  "aceptacion": null,
+  "commit_probado": "de1f7fd87f76cd014bb36e53d69c2a5f69ea7b92",
+  "rama": "fix/core-safety",
+  "base": "01b7f2e",
+  "neural_core_incorporado_desde": "5634433",
+  "fecha": "2026-12-20T01:06:44-04:00",
+  "windows": {
+    "build": "26300.10251",
+    "python_suite": "3.14.11",
+    "python_hardware": "3.13.18",
+    "godot": "4.6.3",
+    "suite_exit": 0,
+    "regresion": {
+      "tests": 674,
+      "failures": 0,
+      "errors": 0,
+      "skipped": 4,
+      "passed": 670,
+      "duration_s": 71.571
+    },
+    "omisiones": [
+      {
+        "test": "test_discover_openwakeword_base_model_real_installation",
+        "reason": "could not import 'openwakeword': No module named 'openwakeword'"
+      },
+      {
+        "test": "test_construir_indice_no_vacio",
+        "reason": "Requiere aplicaciones .desktop de Linux"
+      },
+      {
+        "test": "test_single_instance_segunda_invocacion_activa_existente",
+        "reason": "Requiere sockets Unix"
+      },
+      {
+        "test": "test_nucleo_visual_estados_minimos_si_hay_display",
+        "reason": "could not import 'gi': No module named 'gi'"
+      }
+    ]
+  },
+  "casos_f0_nuevos_aprobados": 42,
+  "pruebas_opcionales_acordadas": [],
+  "matriz": {
+    "APROBADA": 16,
+    "PENDIENTE": 6
+  },
+  "linux": {
+    "estado": "PENDIENTE",
+    "evidencia": null,
+    "decisión": "Victor solicitó dejar Linux pendiente"
+  },
+  "descarga_corpus": 0,
+  "modelos_entrenados": 0,
+  "integracion_develop": null
+}
