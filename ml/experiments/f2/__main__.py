@@ -29,6 +29,9 @@ def main() -> int:
     es2bash = work.add_parser("review-es2bash", help="Revisa solo las solicitudes autorizadas del Parquet es2bash")
     es2bash.add_argument("--root", type=Path, required=True)
     es2bash.add_argument("--receipt", required=True)
+    volume = work.add_parser("review-massive-volume", help="Revisa volumen y silencio del lote local autorizado")
+    volume.add_argument("--root", type=Path, required=True)
+    volume.add_argument("--receipt", required=True)
     for command in (prepare_oos, record_oos):
         command.add_argument("--root", type=Path, required=True)
         command.add_argument("--receipt", required=True)
@@ -73,6 +76,10 @@ def main() -> int:
 
             output, sheet = prepare_review(args.root, args.receipt)
             output["local_review_sheet"] = sheet.name
+        elif args.command == "review-massive-volume":
+            from .volume_review import prepare_review
+
+            output = prepare_review(args.root, args.receipt)
         else:
             from .oos_review import record_review
 

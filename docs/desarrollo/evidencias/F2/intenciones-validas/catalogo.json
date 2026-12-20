@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "state": "es2bash_authorized_local_review_completed",
+  "state": "massive_volume_local_review_completed_f2_blocked",
   "base_f2_reference": "6e95bd9797b0c21bc399e006a8c6126c8e0250db",
   "branch_base": "4d76ce05c615a414634708274c70c3b33300ec66",
   "target_real_in_domain": 1250,
@@ -150,8 +150,16 @@
         "audio_volume_mute": 5,
         "audio_volume_other": 1
       },
-      "reason": "El lote A1 original sigue condicionado para OOS. El prefijo no contiene positivos aprobados de volumen o silencio. No se amplió la inspección del archivo.",
-      "next_review_proposal": "revision-es2bash/propuesta-massive-volumen.json"
+      "reason": "La revisión dirigida local amplía la observación de train bajo un permiso nuevo, independiente de OOS. No concede uso de entrenamiento.",
+      "next_review_proposal": "revision-es2bash/propuesta-massive-volumen.json",
+      "directed_local_review": {
+        "manifest": "revision-massive-volumen/manifiesto-volumen.json",
+        "screened_rows": 93,
+        "audio_domain_count": 72,
+        "shape_compatible": 5,
+        "approved_for_training": 0,
+        "additional_download_bytes": 0
+      }
     },
     {
       "source_id": "agentnet",
@@ -192,5 +200,6 @@
       "evaluation_disposition": "reference_only",
       "reason": "Documentación de uso, no solicitudes humanas ni corpus de entrenamiento. Solo vocabulario e información de referencia para revisión."
     }
-  ]
+  ],
+  "local_massive_utterances_reviewed_in_this_scope": 93
 }

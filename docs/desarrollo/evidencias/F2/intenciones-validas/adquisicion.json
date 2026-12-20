@@ -48,13 +48,6 @@
     "freeze_before_final_training": true
   },
   "rows_screened": 200,
-  "next_proposal": {
-    "source_id": "massive_es",
-    "purpose": "new_in_domain_local_review_only",
-    "new_download_bytes": 0,
-    "approved": false,
-    "file": "revision-es2bash/propuesta-massive-volumen.json"
-  },
   "proposals": {
     "mango_nlt_bash": {
       "source_id": "mango_nlt_bash",
@@ -114,6 +107,24 @@
       "semantic_positive_candidates": 3,
       "receipt_sha256": "1d7ae9acf555862e66c63cb451fb9df11d6e064443611119d5fa5f1fbe423149",
       "report": "revision-es2bash/manifiesto-es2bash.json"
+    },
+    "massive_es_volume": {
+      "rows_screened": 93,
+      "max_rows": 100,
+      "bytes_downloaded": 0,
+      "source_split": "train",
+      "training_approved": false,
+      "approval_receipt_sha256": "51936c29c22d586f7894a3a7c45b953741852326088aa6f9d21f08ab5b453bc0",
+      "report": "revision-massive-volumen/manifiesto-volumen.json"
     }
-  }
+  },
+  "last_proposal": {
+    "source_id": "massive_es",
+    "purpose": "new_in_domain_local_review_only",
+    "new_download_bytes": 0,
+    "approved": true,
+    "file": "revision-es2bash/propuesta-massive-volumen.json",
+    "finished": true
+  },
+  "next_proposal": null
 }

@@ -1,0 +1,4770 @@
+{
+  "screened_rows": 93,
+  "seed_reference_count": 160,
+  "oos_reference_count": 279,
+  "semantics": {
+    "sample": {
+      "audio_volume_up": 25,
+      "audio_volume_down": 25,
+      "audio_volume_mute": 25,
+      "audio_volume_other": 18
+    },
+    "domain": {
+      "in_domain": 72,
+      "undetermined": 13,
+      "out_of_domain": 8
+    },
+    "contract_fit": {
+      "unsupported_variant": 45,
+      "needs_clarification": 34,
+      "not_applicable": 8,
+      "shape_compatible": 5,
+      "invalid_parameter": 1
+    },
+    "polarity": {
+      "positive": 61,
+      "ambiguous": 28,
+      "mixed": 3,
+      "negative": 1
+    },
+    "queue": {
+      "pending_human_review": 82,
+      "priority_candidate": 5,
+      "hold_collision": 6
+    },
+    "clarification": {
+      "required": 38
+    },
+    "parameters": {
+      "not_applicable": 53,
+      "ambiguous": 16,
+      "complete_by_shape": 6,
+      "incomplete": 17,
+      "invalid": 1
+    },
+    "collisions": {
+      "batch_exact": 6
+    }
+  },
+  "families": {
+    "volume_relative_up": [
+      "massive-volume-187",
+      "massive-volume-573",
+      "massive-volume-598",
+      "massive-volume-600",
+      "massive-volume-749",
+      "massive-volume-820",
+      "massive-volume-1323",
+      "massive-volume-1366"
+    ],
+    "vague_context": [
+      "massive-volume-260",
+      "massive-volume-1297",
+      "massive-volume-1298",
+      "massive-volume-1299",
+      "massive-volume-259",
+      "massive-volume-330",
+      "massive-volume-1857",
+      "massive-volume-1986"
+    ],
+    "assistant_voice_delivery": [
+      "massive-volume-458",
+      "massive-volume-459",
+      "massive-volume-460",
+      "massive-volume-736",
+      "massive-volume-1375",
+      "massive-volume-735",
+      "massive-volume-1082"
+    ],
+    "media_volume_relative": [
+      "massive-volume-547",
+      "massive-volume-748",
+      "massive-volume-979",
+      "massive-volume-1381",
+      "massive-volume-980"
+    ],
+    "dialog_repeat": [
+      "massive-volume-609",
+      "massive-volume-1083"
+    ],
+    "set_absolute_volume": [
+      "massive-volume-981",
+      "massive-volume-750",
+      "massive-volume-1707"
+    ],
+    "volume_relative_down": [
+      "massive-volume-599",
+      "massive-volume-690",
+      "massive-volume-805",
+      "massive-volume-1353",
+      "massive-volume-1367",
+      "massive-volume-1433",
+      "massive-volume-1787",
+      "massive-volume-1906",
+      "massive-volume-1947",
+      "massive-volume-2021",
+      "massive-volume-2047",
+      "massive-volume-2078"
+    ],
+    "audio_change_settings": [
+      "massive-volume-1050",
+      "massive-volume-1049",
+      "massive-volume-1174",
+      "massive-volume-1175",
+      "massive-volume-1907"
+    ],
+    "set_absolute_volume_bare_number": [
+      "massive-volume-1472",
+      "massive-volume-1521"
+    ],
+    "bare_silence": [
+      "massive-volume-4",
+      "massive-volume-316",
+      "massive-volume-332",
+      "massive-volume-502",
+      "massive-volume-504",
+      "massive-volume-1444",
+      "massive-volume-1445"
+    ],
+    "stop_unspecified": [
+      "massive-volume-5",
+      "massive-volume-6",
+      "massive-volume-7",
+      "massive-volume-1086",
+      "massive-volume-1087"
+    ],
+    "output_off_unspecified": [
+      "massive-volume-503",
+      "massive-volume-953",
+      "massive-volume-954"
+    ],
+    "mute_output_schedule": [
+      "massive-volume-514",
+      "massive-volume-607",
+      "massive-volume-1508"
+    ],
+    "dialog_stop_speaking": [
+      "massive-volume-752",
+      "massive-volume-1088",
+      "massive-volume-1443"
+    ],
+    "mute_local_output": [
+      "massive-volume-801",
+      "massive-volume-1470"
+    ],
+    "volume_adjust_unspecified": [
+      "massive-volume-152",
+      "massive-volume-934",
+      "massive-volume-2489",
+      "massive-volume-4389",
+      "massive-volume-4733"
+    ],
+    "audio_inspect_settings": [
+      "massive-volume-1064",
+      "massive-volume-1066",
+      "massive-volume-4238",
+      "massive-volume-4980"
+    ],
+    "audio_adjustment_unspecified": [
+      "massive-volume-1173",
+      "massive-volume-1434"
+    ]
+  },
+  "public_rows": [
+    {
+      "record_id": "massive-volume-187",
+      "source_record_id": "187",
+      "original_intent": "audio_volume_up",
+      "reason": "relative_direction_without_final_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_relative_up",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "direction_mention",
+          "start": 0,
+          "end": 4
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "volume_relative_up",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-260",
+      "source_record_id": "260",
+      "original_intent": "audio_volume_up",
+      "reason": "fragment_or_observation_not_an_audio_command",
+      "schema_version": 1,
+      "semantic_intent": null,
+      "domain": "undetermined",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "needs_clarification",
+      "parameter_status": "ambiguous",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "desired_operation"
+      ],
+      "semantic_family_candidate": "vague_context",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-458",
+      "source_record_id": "458",
+      "original_intent": "audio_volume_up",
+      "reason": "speaking_louder_or_quieter_is_not_system_output",
+      "schema_version": 1,
+      "semantic_intent": "audio.assistant_voice_delivery",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "assistant_voice_delivery",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-459",
+      "source_record_id": "459",
+      "original_intent": "audio_volume_up",
+      "reason": "speaking_louder_or_quieter_is_not_system_output",
+      "schema_version": 1,
+      "semantic_intent": "audio.assistant_voice_delivery",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "assistant_voice_delivery",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-460",
+      "source_record_id": "460",
+      "original_intent": "audio_volume_up",
+      "reason": "speaking_louder_or_quieter_is_not_system_output",
+      "schema_version": 1,
+      "semantic_intent": "audio.assistant_voice_delivery",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "assistant_voice_delivery",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-547",
+      "source_record_id": "547",
+      "original_intent": "audio_volume_up",
+      "reason": "media_volume_does_not_bind_system_output",
+      "schema_version": 1,
+      "semantic_intent": "audio.media_volume_relative",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "audio_target_mention",
+          "start": 32,
+          "end": 38
+        },
+        {
+          "type": "direction_mention",
+          "start": 10,
+          "end": 14
+        }
+      ],
+      "f1_contract_reference": null,
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "media_volume_relative",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-573",
+      "source_record_id": "573",
+      "original_intent": "audio_volume_up",
+      "reason": "relative_direction_without_final_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_relative_up",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "direction_mention",
+          "start": 0,
+          "end": 7
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "volume_relative_up",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-598",
+      "source_record_id": "598",
+      "original_intent": "audio_volume_up",
+      "reason": "relative_direction_without_final_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_relative_up",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "audio_target_mention",
+          "start": 8,
+          "end": 14
+        },
+        {
+          "type": "direction_mention",
+          "start": 0,
+          "end": 4
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "volume_relative_up",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-600",
+      "source_record_id": "600",
+      "original_intent": "audio_volume_up",
+      "reason": "relative_direction_without_final_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_relative_up",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "direction_mention",
+          "start": 0,
+          "end": 4
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "volume_relative_up",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-609",
+      "source_record_id": "609",
+      "original_intent": "audio_volume_up",
+      "reason": "repeat_previous_speech",
+      "schema_version": 1,
+      "semantic_intent": "dialog.repeat",
+      "domain": "out_of_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "not_applicable",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "dialog_repeat",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-736",
+      "source_record_id": "736",
+      "original_intent": "audio_volume_up",
+      "reason": "speaking_louder_or_quieter_is_not_system_output",
+      "schema_version": 1,
+      "semantic_intent": "audio.assistant_voice_delivery",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "assistant_voice_delivery",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-748",
+      "source_record_id": "748",
+      "original_intent": "audio_volume_up",
+      "reason": "media_volume_does_not_bind_system_output",
+      "schema_version": 1,
+      "semantic_intent": "audio.media_volume_relative",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "audio_target_mention",
+          "start": 34,
+          "end": 41
+        },
+        {
+          "type": "direction_mention",
+          "start": 10,
+          "end": 14
+        }
+      ],
+      "f1_contract_reference": null,
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "media_volume_relative",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-749",
+      "source_record_id": "749",
+      "original_intent": "audio_volume_up",
+      "reason": "relative_direction_without_final_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_relative_up",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "direction_mention",
+          "start": 0,
+          "end": 4
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "volume_relative_up",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-820",
+      "source_record_id": "820",
+      "original_intent": "audio_volume_up",
+      "reason": "relative_direction_without_final_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_relative_up",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "direction_mention",
+          "start": 0,
+          "end": 7
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "volume_relative_up",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-979",
+      "source_record_id": "979",
+      "original_intent": "audio_volume_up",
+      "reason": "media_volume_does_not_bind_system_output",
+      "schema_version": 1,
+      "semantic_intent": "audio.media_volume_relative",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "audio_target_mention",
+          "start": 18,
+          "end": 24
+        },
+        {
+          "type": "direction_mention",
+          "start": 10,
+          "end": 14
+        }
+      ],
+      "f1_contract_reference": null,
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "media_volume_relative",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-981",
+      "source_record_id": "981",
+      "original_intent": "audio_volume_up",
+      "reason": "explicit_final_level_or_maximum",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_absolute",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "direction_mention",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "type": "level_mention",
+          "start": 19,
+          "end": 25
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "shape_compatible",
+      "parameter_status": "complete_by_shape",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "set_absolute_volume",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "priority_candidate",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1083",
+      "source_record_id": "1083",
+      "original_intent": "audio_volume_up",
+      "reason": "repeat_previous_speech",
+      "schema_version": 1,
+      "semantic_intent": "dialog.repeat",
+      "domain": "out_of_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "not_applicable",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "dialog_repeat",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1297",
+      "source_record_id": "1297",
+      "original_intent": "audio_volume_up",
+      "reason": "fragment_or_observation_not_an_audio_command",
+      "schema_version": 1,
+      "semantic_intent": null,
+      "domain": "undetermined",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "needs_clarification",
+      "parameter_status": "ambiguous",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "desired_operation"
+      ],
+      "semantic_family_candidate": "vague_context",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1298",
+      "source_record_id": "1298",
+      "original_intent": "audio_volume_up",
+      "reason": "fragment_or_observation_not_an_audio_command",
+      "schema_version": 1,
+      "semantic_intent": null,
+      "domain": "undetermined",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "needs_clarification",
+      "parameter_status": "ambiguous",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "desired_operation"
+      ],
+      "semantic_family_candidate": "vague_context",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1299",
+      "source_record_id": "1299",
+      "original_intent": "audio_volume_up",
+      "reason": "fragment_or_observation_not_an_audio_command",
+      "schema_version": 1,
+      "semantic_intent": null,
+      "domain": "undetermined",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "needs_clarification",
+      "parameter_status": "ambiguous",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "desired_operation"
+      ],
+      "semantic_family_candidate": "vague_context",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1323",
+      "source_record_id": "1323",
+      "original_intent": "audio_volume_up",
+      "reason": "relative_direction_without_final_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_relative_up",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "direction_mention",
+          "start": 10,
+          "end": 17
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "volume_relative_up",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1366",
+      "source_record_id": "1366",
+      "original_intent": "audio_volume_up",
+      "reason": "relative_direction_without_final_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_relative_up",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "direction_mention",
+          "start": 0,
+          "end": 4
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "volume_relative_up",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1373",
+      "source_record_id": "1373",
+      "original_intent": "audio_volume_up",
+      "reason": "talk_without_audio_setting",
+      "schema_version": 1,
+      "semantic_intent": "dialog.speak",
+      "domain": "out_of_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "not_applicable",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "dialog_speak",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1375",
+      "source_record_id": "1375",
+      "original_intent": "audio_volume_up",
+      "reason": "speaking_louder_or_quieter_is_not_system_output",
+      "schema_version": 1,
+      "semantic_intent": "audio.assistant_voice_delivery",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "assistant_voice_delivery",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1381",
+      "source_record_id": "1381",
+      "original_intent": "audio_volume_up",
+      "reason": "media_volume_does_not_bind_system_output",
+      "schema_version": 1,
+      "semantic_intent": "audio.media_volume_relative",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "audio_target_mention",
+          "start": 22,
+          "end": 28
+        },
+        {
+          "type": "direction_mention",
+          "start": 0,
+          "end": 4
+        }
+      ],
+      "f1_contract_reference": null,
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "media_volume_relative",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-259",
+      "source_record_id": "259",
+      "original_intent": "audio_volume_down",
+      "reason": "fragment_or_observation_not_an_audio_command",
+      "schema_version": 1,
+      "semantic_intent": null,
+      "domain": "undetermined",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "needs_clarification",
+      "parameter_status": "ambiguous",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "desired_operation"
+      ],
+      "semantic_family_candidate": "vague_context",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-330",
+      "source_record_id": "330",
+      "original_intent": "audio_volume_down",
+      "reason": "fragment_or_observation_not_an_audio_command",
+      "schema_version": 1,
+      "semantic_intent": null,
+      "domain": "undetermined",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "needs_clarification",
+      "parameter_status": "ambiguous",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "desired_operation"
+      ],
+      "semantic_family_candidate": "vague_context",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-599",
+      "source_record_id": "599",
+      "original_intent": "audio_volume_down",
+      "reason": "relative_direction_without_final_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_relative_down",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "direction_mention",
+          "start": 0,
+          "end": 4
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "volume_relative_down",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-690",
+      "source_record_id": "690",
+      "original_intent": "audio_volume_down",
+      "reason": "relative_direction_without_final_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_relative_down",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "direction_mention",
+          "start": 20,
+          "end": 29
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "volume_relative_down",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-735",
+      "source_record_id": "735",
+      "original_intent": "audio_volume_down",
+      "reason": "speaking_louder_or_quieter_is_not_system_output",
+      "schema_version": 1,
+      "semantic_intent": "audio.assistant_voice_delivery",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "assistant_voice_delivery",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-750",
+      "source_record_id": "750",
+      "original_intent": "audio_volume_down",
+      "reason": "explicit_final_level_or_maximum",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_absolute",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "direction_mention",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "type": "level_mention",
+          "start": 18,
+          "end": 33
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "shape_compatible",
+      "parameter_status": "complete_by_shape",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "set_absolute_volume",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "priority_candidate",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-805",
+      "source_record_id": "805",
+      "original_intent": "audio_volume_down",
+      "reason": "relative_and_endpoint_unresolved",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_relative_down",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "audio_target_mention",
+          "start": 38,
+          "end": 47
+        },
+        {
+          "type": "direction_mention",
+          "start": 10,
+          "end": 14
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "endpoint_identity"
+      ],
+      "semantic_family_candidate": "volume_relative_down",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-980",
+      "source_record_id": "980",
+      "original_intent": "audio_volume_down",
+      "reason": "media_volume_does_not_bind_system_output",
+      "schema_version": 1,
+      "semantic_intent": "audio.media_volume_relative",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "audio_target_mention",
+          "start": 40,
+          "end": 46
+        },
+        {
+          "type": "direction_mention",
+          "start": 31,
+          "end": 36
+        }
+      ],
+      "f1_contract_reference": null,
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "media_volume_relative",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1050",
+      "source_record_id": "1050",
+      "original_intent": "audio_volume_down",
+      "reason": "configuration_or_quality_not_supported",
+      "schema_version": 1,
+      "semantic_intent": "audio.change_settings",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "audio_change_settings",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1082",
+      "source_record_id": "1082",
+      "original_intent": "audio_volume_down",
+      "reason": "speaking_louder_or_quieter_is_not_system_output",
+      "schema_version": 1,
+      "semantic_intent": "audio.assistant_voice_delivery",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "assistant_voice_delivery",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1353",
+      "source_record_id": "1353",
+      "original_intent": "audio_volume_down",
+      "reason": "relative_and_endpoint_unresolved",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_relative_down",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "audio_target_mention",
+          "start": 16,
+          "end": 23
+        },
+        {
+          "type": "direction_mention",
+          "start": 7,
+          "end": 12
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "endpoint_identity"
+      ],
+      "semantic_family_candidate": "volume_relative_down",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1367",
+      "source_record_id": "1367",
+      "original_intent": "audio_volume_down",
+      "reason": "relative_direction_without_final_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_relative_down",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "direction_mention",
+          "start": 0,
+          "end": 5
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "volume_relative_down",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1433",
+      "source_record_id": "1433",
+      "original_intent": "audio_volume_down",
+      "reason": "relative_direction_without_final_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_relative_down",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "direction_mention",
+          "start": 10,
+          "end": 14
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "volume_relative_down",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1472",
+      "source_record_id": "1472",
+      "original_intent": "audio_volume_down",
+      "reason": "explicit_number_without_unit",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_absolute",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "direction_mention",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "type": "level_mention",
+          "start": 18,
+          "end": 24
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "needs_clarification",
+      "parameter_status": "incomplete",
+      "missing_parameters": [
+        "volume_percent"
+      ],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "percentage_unit_or_scale"
+      ],
+      "semantic_family_candidate": "set_absolute_volume_bare_number",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1521",
+      "source_record_id": "1521",
+      "original_intent": "audio_volume_down",
+      "reason": "explicit_number_without_unit",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_absolute",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "direction_mention",
+          "start": 0,
+          "end": 6
+        },
+        {
+          "type": "level_mention",
+          "start": 20,
+          "end": 24
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "needs_clarification",
+      "parameter_status": "incomplete",
+      "missing_parameters": [
+        "volume_percent"
+      ],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "percentage_unit_or_scale"
+      ],
+      "semantic_family_candidate": "set_absolute_volume_bare_number",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1642",
+      "source_record_id": "1642",
+      "original_intent": "audio_volume_down",
+      "reason": "initial_no_may_correct_context",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_relative_down",
+      "domain": "in_domain",
+      "mode": "correction",
+      "polarity": "ambiguous",
+      "entities": [
+        {
+          "type": "direction_mention",
+          "start": 6,
+          "end": 12
+        },
+        {
+          "type": "negation_marker_without_scope_assertion",
+          "start": 0,
+          "end": 2
+        },
+        {
+          "type": "negation_marker_without_scope_assertion",
+          "start": 3,
+          "end": 5
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "scope_of_initial_no"
+      ],
+      "semantic_family_candidate": "volume_relative_down_discourse_no",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1707",
+      "source_record_id": "1707",
+      "original_intent": "audio_volume_down",
+      "reason": "explicit_final_level_or_maximum",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_absolute",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "audio_target_mention",
+          "start": 9,
+          "end": 18
+        },
+        {
+          "type": "direction_mention",
+          "start": 0,
+          "end": 4
+        },
+        {
+          "type": "level_mention",
+          "start": 21,
+          "end": 37
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "shape_compatible",
+      "parameter_status": "complete_by_shape",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "set_absolute_volume",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "priority_candidate",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1787",
+      "source_record_id": "1787",
+      "original_intent": "audio_volume_down",
+      "reason": "relative_direction_without_final_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_relative_down",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "direction_mention",
+          "start": 0,
+          "end": 4
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "volume_relative_down",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "hold_collision",
+      "duplicate_of": "massive-volume-599",
+      "collision": {
+        "batch": "exact",
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1857",
+      "source_record_id": "1857",
+      "original_intent": "audio_volume_down",
+      "reason": "fragment_or_observation_not_an_audio_command",
+      "schema_version": 1,
+      "semantic_intent": null,
+      "domain": "undetermined",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "needs_clarification",
+      "parameter_status": "ambiguous",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "desired_operation"
+      ],
+      "semantic_family_candidate": "vague_context",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1906",
+      "source_record_id": "1906",
+      "original_intent": "audio_volume_down",
+      "reason": "relative_direction_without_final_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_relative_down",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "direction_mention",
+          "start": 0,
+          "end": 9
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "volume_relative_down",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1947",
+      "source_record_id": "1947",
+      "original_intent": "audio_volume_down",
+      "reason": "relative_direction_without_final_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_relative_down",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "direction_mention",
+          "start": 8,
+          "end": 16
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "volume_relative_down",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-2021",
+      "source_record_id": "2021",
+      "original_intent": "audio_volume_down",
+      "reason": "relative_direction_without_final_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_relative_down",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "direction_mention",
+          "start": 0,
+          "end": 9
+        },
+        {
+          "type": "direction_mention",
+          "start": 27,
+          "end": 31
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "volume_relative_down",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-2047",
+      "source_record_id": "2047",
+      "original_intent": "audio_volume_down",
+      "reason": "relative_direction_without_final_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_relative_down",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "direction_mention",
+          "start": 0,
+          "end": 4
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "volume_relative_down",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "hold_collision",
+      "duplicate_of": "massive-volume-599",
+      "collision": {
+        "batch": "exact",
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-2078",
+      "source_record_id": "2078",
+      "original_intent": "audio_volume_down",
+      "reason": "relative_direction_without_final_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_relative_down",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "direction_mention",
+          "start": 23,
+          "end": 31
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "volume_relative_down",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-2585",
+      "source_record_id": "2585",
+      "original_intent": "audio_volume_down",
+      "reason": "starts_radio_with_volume_constraint",
+      "schema_version": 1,
+      "semantic_intent": "media.start_radio",
+      "domain": "out_of_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "audio_target_mention",
+          "start": 12,
+          "end": 17
+        }
+      ],
+      "f1_contract_reference": null,
+      "contract_fit": "not_applicable",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "media_start_radio",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-4",
+      "source_record_id": "4",
+      "original_intent": "audio_volume_mute",
+      "reason": "silence_has_unresolved_target",
+      "schema_version": 1,
+      "semantic_intent": "audio.silence_unspecified",
+      "domain": "in_domain",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [],
+      "f1_contract_reference": "audio.set_mute",
+      "contract_fit": "needs_clarification",
+      "parameter_status": "incomplete",
+      "missing_parameters": [
+        "muted"
+      ],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "mute_output_or_stop_speaking"
+      ],
+      "semantic_family_candidate": "bare_silence",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-5",
+      "source_record_id": "5",
+      "original_intent": "audio_volume_mute",
+      "reason": "stopping_does_not_imply_muting",
+      "schema_version": 1,
+      "semantic_intent": null,
+      "domain": "undetermined",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "needs_clarification",
+      "parameter_status": "ambiguous",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "what_to_stop"
+      ],
+      "semantic_family_candidate": "stop_unspecified",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-6",
+      "source_record_id": "6",
+      "original_intent": "audio_volume_mute",
+      "reason": "stopping_does_not_imply_muting",
+      "schema_version": 1,
+      "semantic_intent": null,
+      "domain": "undetermined",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [
+        {
+          "type": "duration_mention",
+          "start": 10,
+          "end": 23
+        }
+      ],
+      "f1_contract_reference": null,
+      "contract_fit": "needs_clarification",
+      "parameter_status": "ambiguous",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "what_to_stop"
+      ],
+      "semantic_family_candidate": "stop_unspecified",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-7",
+      "source_record_id": "7",
+      "original_intent": "audio_volume_mute",
+      "reason": "stopping_does_not_imply_muting",
+      "schema_version": 1,
+      "semantic_intent": null,
+      "domain": "undetermined",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [
+        {
+          "type": "duration_mention",
+          "start": 5,
+          "end": 22
+        }
+      ],
+      "f1_contract_reference": null,
+      "contract_fit": "needs_clarification",
+      "parameter_status": "ambiguous",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "what_to_stop"
+      ],
+      "semantic_family_candidate": "stop_unspecified",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-316",
+      "source_record_id": "316",
+      "original_intent": "audio_volume_mute",
+      "reason": "silence_has_unresolved_target",
+      "schema_version": 1,
+      "semantic_intent": "audio.silence_unspecified",
+      "domain": "in_domain",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [],
+      "f1_contract_reference": "audio.set_mute",
+      "contract_fit": "needs_clarification",
+      "parameter_status": "incomplete",
+      "missing_parameters": [
+        "muted"
+      ],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "mute_output_or_stop_speaking"
+      ],
+      "semantic_family_candidate": "bare_silence",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-332",
+      "source_record_id": "332",
+      "original_intent": "audio_volume_mute",
+      "reason": "silence_has_unresolved_target",
+      "schema_version": 1,
+      "semantic_intent": "audio.silence_unspecified",
+      "domain": "in_domain",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [],
+      "f1_contract_reference": "audio.set_mute",
+      "contract_fit": "needs_clarification",
+      "parameter_status": "incomplete",
+      "missing_parameters": [
+        "muted"
+      ],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "mute_output_or_stop_speaking"
+      ],
+      "semantic_family_candidate": "bare_silence",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "hold_collision",
+      "duplicate_of": "massive-volume-316",
+      "collision": {
+        "batch": "exact",
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-502",
+      "source_record_id": "502",
+      "original_intent": "audio_volume_mute",
+      "reason": "silence_has_unresolved_target",
+      "schema_version": 1,
+      "semantic_intent": "audio.silence_unspecified",
+      "domain": "in_domain",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [],
+      "f1_contract_reference": "audio.set_mute",
+      "contract_fit": "needs_clarification",
+      "parameter_status": "incomplete",
+      "missing_parameters": [
+        "muted"
+      ],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "mute_output_or_stop_speaking"
+      ],
+      "semantic_family_candidate": "bare_silence",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-503",
+      "source_record_id": "503",
+      "original_intent": "audio_volume_mute",
+      "reason": "output_off_can_be_status_or_power",
+      "schema_version": 1,
+      "semantic_intent": "audio.output_off_unspecified",
+      "domain": "in_domain",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [
+        {
+          "type": "audio_target_mention",
+          "start": 0,
+          "end": 9
+        }
+      ],
+      "f1_contract_reference": "audio.set_mute",
+      "contract_fit": "needs_clarification",
+      "parameter_status": "incomplete",
+      "missing_parameters": [
+        "muted"
+      ],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "statement_mute_or_power_off"
+      ],
+      "semantic_family_candidate": "output_off_unspecified",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-504",
+      "source_record_id": "504",
+      "original_intent": "audio_volume_mute",
+      "reason": "silence_has_unresolved_target",
+      "schema_version": 1,
+      "semantic_intent": "audio.silence_unspecified",
+      "domain": "in_domain",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [],
+      "f1_contract_reference": "audio.set_mute",
+      "contract_fit": "needs_clarification",
+      "parameter_status": "incomplete",
+      "missing_parameters": [
+        "muted"
+      ],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "mute_output_or_stop_speaking"
+      ],
+      "semantic_family_candidate": "bare_silence",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "hold_collision",
+      "duplicate_of": "massive-volume-502",
+      "collision": {
+        "batch": "exact",
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-514",
+      "source_record_id": "514",
+      "original_intent": "audio_volume_mute",
+      "reason": "time_or_condition_not_part_of_tool",
+      "schema_version": 1,
+      "semantic_intent": "audio.mute_output_scheduled",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "mixed",
+      "entities": [
+        {
+          "type": "negation_marker_without_scope_assertion",
+          "start": 24,
+          "end": 26
+        }
+      ],
+      "f1_contract_reference": "audio.set_mute",
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "mute_output_schedule",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-607",
+      "source_record_id": "607",
+      "original_intent": "audio_volume_mute",
+      "reason": "time_or_condition_not_part_of_tool",
+      "schema_version": 1,
+      "semantic_intent": "audio.mute_output_scheduled",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "mixed",
+      "entities": [
+        {
+          "type": "duration_mention",
+          "start": 9,
+          "end": 27
+        }
+      ],
+      "f1_contract_reference": "audio.set_mute",
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "mute_output_schedule",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-752",
+      "source_record_id": "752",
+      "original_intent": "audio_volume_mute",
+      "reason": "assistant_speech_control_not_output_mute",
+      "schema_version": 1,
+      "semantic_intent": "dialog.stop_speaking",
+      "domain": "out_of_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "not_applicable",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "dialog_stop_speaking",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-753",
+      "source_record_id": "753",
+      "original_intent": "audio_volume_mute",
+      "reason": "negates_speaking_not_system_audio",
+      "schema_version": 1,
+      "semantic_intent": "dialog.speak",
+      "domain": "out_of_domain",
+      "mode": "request",
+      "polarity": "negative",
+      "entities": [
+        {
+          "type": "negation_marker_without_scope_assertion",
+          "start": 0,
+          "end": 2
+        }
+      ],
+      "f1_contract_reference": null,
+      "contract_fit": "not_applicable",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "dialog_speak_negative",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-801",
+      "source_record_id": "801",
+      "original_intent": "audio_volume_mute",
+      "reason": "explicit_mute_speakers",
+      "schema_version": 1,
+      "semantic_intent": "audio.mute_output",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "audio_target_mention",
+          "start": 13,
+          "end": 19
+        },
+        {
+          "type": "audio_target_mention",
+          "start": 27,
+          "end": 36
+        },
+        {
+          "type": "mute_expression",
+          "start": 0,
+          "end": 9
+        }
+      ],
+      "f1_contract_reference": "audio.set_mute",
+      "contract_fit": "shape_compatible",
+      "parameter_status": "complete_by_shape",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "mute_local_output",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "priority_candidate",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-802",
+      "source_record_id": "802",
+      "original_intent": "audio_volume_mute",
+      "reason": "explicit_mute_addressed_to_another_assistant",
+      "schema_version": 1,
+      "semantic_intent": "audio.mute_output",
+      "domain": "in_domain",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [
+        {
+          "type": "audio_target_mention",
+          "start": 22,
+          "end": 28
+        },
+        {
+          "type": "audio_target_mention",
+          "start": 36,
+          "end": 45
+        },
+        {
+          "type": "mute_expression",
+          "start": 10,
+          "end": 18
+        }
+      ],
+      "f1_contract_reference": "audio.set_mute",
+      "contract_fit": "needs_clarification",
+      "parameter_status": "ambiguous",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "addressed_assistant"
+      ],
+      "semantic_family_candidate": "mute_output_other_assistant",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-953",
+      "source_record_id": "953",
+      "original_intent": "audio_volume_mute",
+      "reason": "output_off_can_be_status_or_power",
+      "schema_version": 1,
+      "semantic_intent": "audio.output_off_unspecified",
+      "domain": "in_domain",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [
+        {
+          "type": "audio_target_mention",
+          "start": 18,
+          "end": 27
+        }
+      ],
+      "f1_contract_reference": "audio.set_mute",
+      "contract_fit": "needs_clarification",
+      "parameter_status": "incomplete",
+      "missing_parameters": [
+        "muted"
+      ],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "statement_mute_or_power_off"
+      ],
+      "semantic_family_candidate": "output_off_unspecified",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-954",
+      "source_record_id": "954",
+      "original_intent": "audio_volume_mute",
+      "reason": "output_off_can_be_status_or_power",
+      "schema_version": 1,
+      "semantic_intent": "audio.output_off_unspecified",
+      "domain": "in_domain",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [
+        {
+          "type": "audio_target_mention",
+          "start": 0,
+          "end": 6
+        }
+      ],
+      "f1_contract_reference": "audio.set_mute",
+      "contract_fit": "needs_clarification",
+      "parameter_status": "incomplete",
+      "missing_parameters": [
+        "muted"
+      ],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "statement_mute_or_power_off"
+      ],
+      "semantic_family_candidate": "output_off_unspecified",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1086",
+      "source_record_id": "1086",
+      "original_intent": "audio_volume_mute",
+      "reason": "stopping_does_not_imply_muting",
+      "schema_version": 1,
+      "semantic_intent": null,
+      "domain": "undetermined",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "needs_clarification",
+      "parameter_status": "ambiguous",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "what_to_stop"
+      ],
+      "semantic_family_candidate": "stop_unspecified",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1087",
+      "source_record_id": "1087",
+      "original_intent": "audio_volume_mute",
+      "reason": "stopping_does_not_imply_muting",
+      "schema_version": 1,
+      "semantic_intent": null,
+      "domain": "undetermined",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "needs_clarification",
+      "parameter_status": "ambiguous",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "what_to_stop"
+      ],
+      "semantic_family_candidate": "stop_unspecified",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1088",
+      "source_record_id": "1088",
+      "original_intent": "audio_volume_mute",
+      "reason": "assistant_speech_control_not_output_mute",
+      "schema_version": 1,
+      "semantic_intent": "dialog.stop_speaking",
+      "domain": "out_of_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "not_applicable",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "dialog_stop_speaking",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1443",
+      "source_record_id": "1443",
+      "original_intent": "audio_volume_mute",
+      "reason": "assistant_speech_control_not_output_mute",
+      "schema_version": 1,
+      "semantic_intent": "dialog.stop_speaking",
+      "domain": "out_of_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "not_applicable",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "dialog_stop_speaking",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1444",
+      "source_record_id": "1444",
+      "original_intent": "audio_volume_mute",
+      "reason": "silence_has_unresolved_target",
+      "schema_version": 1,
+      "semantic_intent": "audio.silence_unspecified",
+      "domain": "in_domain",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [],
+      "f1_contract_reference": "audio.set_mute",
+      "contract_fit": "needs_clarification",
+      "parameter_status": "incomplete",
+      "missing_parameters": [
+        "muted"
+      ],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "mute_output_or_stop_speaking"
+      ],
+      "semantic_family_candidate": "bare_silence",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "hold_collision",
+      "duplicate_of": "massive-volume-316",
+      "collision": {
+        "batch": "exact",
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1445",
+      "source_record_id": "1445",
+      "original_intent": "audio_volume_mute",
+      "reason": "silence_has_unresolved_target",
+      "schema_version": 1,
+      "semantic_intent": "audio.silence_unspecified",
+      "domain": "in_domain",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [],
+      "f1_contract_reference": "audio.set_mute",
+      "contract_fit": "needs_clarification",
+      "parameter_status": "incomplete",
+      "missing_parameters": [
+        "muted"
+      ],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "mute_output_or_stop_speaking"
+      ],
+      "semantic_family_candidate": "bare_silence",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "hold_collision",
+      "duplicate_of": "massive-volume-316",
+      "collision": {
+        "batch": "exact",
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1470",
+      "source_record_id": "1470",
+      "original_intent": "audio_volume_mute",
+      "reason": "explicit_mute_speakers",
+      "schema_version": 1,
+      "semantic_intent": "audio.mute_output",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "audio_target_mention",
+          "start": 13,
+          "end": 22
+        },
+        {
+          "type": "mute_expression",
+          "start": 0,
+          "end": 8
+        }
+      ],
+      "f1_contract_reference": "audio.set_mute",
+      "contract_fit": "shape_compatible",
+      "parameter_status": "complete_by_shape",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "mute_local_output",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "priority_candidate",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1508",
+      "source_record_id": "1508",
+      "original_intent": "audio_volume_mute",
+      "reason": "time_or_condition_not_part_of_tool",
+      "schema_version": 1,
+      "semantic_intent": "audio.mute_output_scheduled",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "mixed",
+      "entities": [
+        {
+          "type": "duration_mention",
+          "start": 23,
+          "end": 35
+        }
+      ],
+      "f1_contract_reference": "audio.set_mute",
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "mute_output_schedule",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-152",
+      "source_record_id": "152",
+      "original_intent": "audio_volume_other",
+      "reason": "volume_change_without_direction_or_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_adjust",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "needs_clarification",
+      "parameter_status": "incomplete",
+      "missing_parameters": [
+        "volume_percent"
+      ],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "final_percentage_or_relative_change"
+      ],
+      "semantic_family_candidate": "volume_adjust_unspecified",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-934",
+      "source_record_id": "934",
+      "original_intent": "audio_volume_other",
+      "reason": "volume_change_without_direction_or_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_adjust",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "audio_target_mention",
+          "start": 26,
+          "end": 35
+        }
+      ],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "needs_clarification",
+      "parameter_status": "incomplete",
+      "missing_parameters": [
+        "volume_percent"
+      ],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "final_percentage_or_relative_change"
+      ],
+      "semantic_family_candidate": "volume_adjust_unspecified",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1049",
+      "source_record_id": "1049",
+      "original_intent": "audio_volume_other",
+      "reason": "configuration_or_quality_not_supported",
+      "schema_version": 1,
+      "semantic_intent": "audio.change_settings",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "audio_change_settings",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1064",
+      "source_record_id": "1064",
+      "original_intent": "audio_volume_other",
+      "reason": "configuration_is_broader_than_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.inspect_settings",
+      "domain": "in_domain",
+      "mode": "query",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "audio_inspect_settings",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1066",
+      "source_record_id": "1066",
+      "original_intent": "audio_volume_other",
+      "reason": "configuration_is_broader_than_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.inspect_settings",
+      "domain": "in_domain",
+      "mode": "query",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "audio_inspect_settings",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1173",
+      "source_record_id": "1173",
+      "original_intent": "audio_volume_other",
+      "reason": "unspecified_sound_or_volume_control",
+      "schema_version": 1,
+      "semantic_intent": "audio.adjustment_unspecified",
+      "domain": "in_domain",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [
+        {
+          "type": "audio_target_mention",
+          "start": 10,
+          "end": 16
+        }
+      ],
+      "f1_contract_reference": null,
+      "contract_fit": "needs_clarification",
+      "parameter_status": "ambiguous",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "desired_setting"
+      ],
+      "semantic_family_candidate": "audio_adjustment_unspecified",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1174",
+      "source_record_id": "1174",
+      "original_intent": "audio_volume_other",
+      "reason": "configuration_or_quality_not_supported",
+      "schema_version": 1,
+      "semantic_intent": "audio.change_settings",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "audio_target_mention",
+          "start": 6,
+          "end": 12
+        }
+      ],
+      "f1_contract_reference": null,
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "audio_change_settings",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1175",
+      "source_record_id": "1175",
+      "original_intent": "audio_volume_other",
+      "reason": "configuration_or_quality_not_supported",
+      "schema_version": 1,
+      "semantic_intent": "audio.change_settings",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [
+        {
+          "type": "audio_target_mention",
+          "start": 23,
+          "end": 29
+        }
+      ],
+      "f1_contract_reference": null,
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "audio_change_settings",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1434",
+      "source_record_id": "1434",
+      "original_intent": "audio_volume_other",
+      "reason": "unspecified_sound_or_volume_control",
+      "schema_version": 1,
+      "semantic_intent": "audio.adjustment_unspecified",
+      "domain": "in_domain",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "needs_clarification",
+      "parameter_status": "ambiguous",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "desired_setting"
+      ],
+      "semantic_family_candidate": "audio_adjustment_unspecified",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1907",
+      "source_record_id": "1907",
+      "original_intent": "audio_volume_other",
+      "reason": "configuration_or_quality_not_supported",
+      "schema_version": 1,
+      "semantic_intent": "audio.change_settings",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "audio_change_settings",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-1986",
+      "source_record_id": "1986",
+      "original_intent": "audio_volume_other",
+      "reason": "fragment_or_observation_not_an_audio_command",
+      "schema_version": 1,
+      "semantic_intent": null,
+      "domain": "undetermined",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "needs_clarification",
+      "parameter_status": "ambiguous",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "desired_operation"
+      ],
+      "semantic_family_candidate": "vague_context",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-2068",
+      "source_record_id": "2068",
+      "original_intent": "audio_volume_other",
+      "reason": "volume_level_fragment_without_request_type",
+      "schema_version": 1,
+      "semantic_intent": "audio.query_volume_level",
+      "domain": "in_domain",
+      "mode": "unknown",
+      "polarity": "ambiguous",
+      "entities": [],
+      "f1_contract_reference": "audio.get",
+      "contract_fit": "needs_clarification",
+      "parameter_status": "complete_by_shape",
+      "missing_parameters": [],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "read_only",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "query_or_change_volume"
+      ],
+      "semantic_family_candidate": "query_volume_level",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-2489",
+      "source_record_id": "2489",
+      "original_intent": "audio_volume_other",
+      "reason": "volume_change_without_direction_or_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_adjust",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "needs_clarification",
+      "parameter_status": "incomplete",
+      "missing_parameters": [
+        "volume_percent"
+      ],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "final_percentage_or_relative_change"
+      ],
+      "semantic_family_candidate": "volume_adjust_unspecified",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-4238",
+      "source_record_id": "4238",
+      "original_intent": "audio_volume_other",
+      "reason": "configuration_is_broader_than_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.inspect_settings",
+      "domain": "in_domain",
+      "mode": "query",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "audio_inspect_settings",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-4389",
+      "source_record_id": "4389",
+      "original_intent": "audio_volume_other",
+      "reason": "volume_change_without_direction_or_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_adjust",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "needs_clarification",
+      "parameter_status": "incomplete",
+      "missing_parameters": [
+        "volume_percent"
+      ],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "final_percentage_or_relative_change"
+      ],
+      "semantic_family_candidate": "volume_adjust_unspecified",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-4637",
+      "source_record_id": "4637",
+      "original_intent": "audio_volume_other",
+      "reason": "negative_setting_not_valid_percentage",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_absolute",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "invalid_parameter",
+      "parameter_status": "invalid",
+      "missing_parameters": [
+        "volume_percent"
+      ],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "valid_absolute_percentage"
+      ],
+      "semantic_family_candidate": "set_absolute_volume_invalid",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-4733",
+      "source_record_id": "4733",
+      "original_intent": "audio_volume_other",
+      "reason": "volume_change_without_direction_or_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.volume_adjust",
+      "domain": "in_domain",
+      "mode": "request",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": "audio.set_volume",
+      "contract_fit": "needs_clarification",
+      "parameter_status": "incomplete",
+      "missing_parameters": [
+        "volume_percent"
+      ],
+      "platform": "runtime_unverified",
+      "reference_platforms": [
+        "Windows"
+      ],
+      "required_grant": "local_session",
+      "reference_requires_confirmation": false,
+      "reference_risk": "reversible_write",
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [
+        "final_percentage_or_relative_change"
+      ],
+      "semantic_family_candidate": "volume_adjust_unspecified",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    },
+    {
+      "record_id": "massive-volume-4980",
+      "source_record_id": "4980",
+      "original_intent": "audio_volume_other",
+      "reason": "configuration_is_broader_than_level",
+      "schema_version": 1,
+      "semantic_intent": "audio.inspect_settings",
+      "domain": "in_domain",
+      "mode": "query",
+      "polarity": "positive",
+      "entities": [],
+      "f1_contract_reference": null,
+      "contract_fit": "unsupported_variant",
+      "parameter_status": "not_applicable",
+      "missing_parameters": [],
+      "platform": "not_applicable",
+      "reference_platforms": [],
+      "required_grant": null,
+      "reference_requires_confirmation": null,
+      "reference_risk": null,
+      "permission_status": "not_evaluated",
+      "execution_status": "blocked_review_only",
+      "action_authorized": false,
+      "clarification": [],
+      "semantic_family_candidate": "audio_inspect_settings",
+      "review_status": "pending_human_review",
+      "training_approved": false,
+      "queue_status": "pending_human_review",
+      "duplicate_of": null,
+      "collision": {
+        "batch": null,
+        "seed": null,
+        "oos_queue": null
+      },
+      "original_split": "train",
+      "destination_split": "unassigned"
+    }
+  ],
+  "approved_for_training": 0,
+  "added_to_evaluation": 0,
+  "source_id": "massive_es",
+  "revision": "c3c255de64263536129348a165e680d0798c90b3",
+  "sha256": "d36c8a8e94abcf1c796609ccd0dba8d14c19988167ad829412baeca1b97ecb64",
+  "artifact_bytes": 786173,
+  "approval_sha256": "51936c29c22d586f7894a3a7c45b953741852326088aa6f9d21f08ab5b453bc0",
+  "metadata_rows": 11514,
+  "available_label_counts": {
+    "audio_volume_up": 110,
+    "audio_volume_down": 52,
+    "audio_volume_mute": 110,
+    "audio_volume_other": 18
+  },
+  "max_rows": 100,
+  "max_per_label": 25,
+  "metadata_projection": [
+    "id",
+    "intent",
+    "locale",
+    "partition"
+  ],
+  "selected_projection": [
+    "id",
+    "utt"
+  ],
+  "original_split": "train",
+  "new_download_bytes": 0,
+  "training_approved": false,
+  "frozen_evaluation_touched": false,
+  "previous_partial_review": {
+    "counts": {
+      "mango_platform_incompatible": 1,
+      "mango_unsupported_variant": 2,
+      "es2bash_missing_parameters": 3,
+      "es2bash_needs_clarification": 4
+    },
+    "public_rows": [
+      {
+        "record_id": "mango-review-032",
+        "source_record_id": "default/train/0000.parquet#31",
+        "source_id": "mango_nlt_bash",
+        "source_revision": "2a813cb1ed55c9e5b0e6c41232885454e2a964a3",
+        "artifact_sha256": "b4d6949a35f309ced9d2772618c489d20273bf82561720b2e60baaa3db42bf55",
+        "license": "Apache-2.0",
+        "locale": "es",
+        "original_split": "train",
+        "destination_split": "unassigned",
+        "reason": "app_open_has_unsupported_platform_and_no_granted_id",
+        "schema_version": 1,
+        "semantic_intent": "app.open",
+        "domain": "in_domain",
+        "mode": "request",
+        "polarity": "positive",
+        "entities": [
+          {
+            "type": "application_or_platform_mention",
+            "start": 8,
+            "end": 15
+          },
+          {
+            "type": "application_or_platform_mention",
+            "start": 30,
+            "end": 37
+          }
+        ],
+        "f1_contract_reference": "apps.open",
+        "contract_fit": "platform_incompatible",
+        "parameter_status": "incomplete",
+        "missing_parameters": [
+          "app_id"
+        ],
+        "platform": "incompatible_requested_platform",
+        "reference_platforms": [
+          "Windows"
+        ],
+        "required_grant": "local_session",
+        "reference_requires_confirmation": false,
+        "reference_risk": "reversible_write",
+        "permission_status": "not_evaluated",
+        "execution_status": "blocked_review_only",
+        "action_authorized": false,
+        "clarification": [],
+        "semantic_family_candidate": "app_open_flatpak",
+        "review_status": "pending_human_review",
+        "training_approved": false
+      },
+      {
+        "record_id": "mango-review-086",
+        "source_record_id": "default/train/0000.parquet#85",
+        "source_id": "mango_nlt_bash",
+        "source_revision": "2a813cb1ed55c9e5b0e6c41232885454e2a964a3",
+        "artifact_sha256": "b4d6949a35f309ced9d2772618c489d20273bf82561720b2e60baaa3db42bf55",
+        "license": "Apache-2.0",
+        "locale": "es",
+        "original_split": "train",
+        "destination_split": "unassigned",
+        "reason": "file_slice_not_in_read_contract",
+        "schema_version": 1,
+        "semantic_intent": "file.read_text_slice",
+        "domain": "in_domain",
+        "mode": "request",
+        "polarity": "positive",
+        "entities": [
+          {
+            "type": "line_slice_mention",
+            "start": 12,
+            "end": 29
+          }
+        ],
+        "f1_contract_reference": "files.read",
+        "contract_fit": "unsupported_variant",
+        "parameter_status": "incomplete",
+        "missing_parameters": [
+          "root_id",
+          "relative_path"
+        ],
+        "platform": "runtime_unverified",
+        "reference_platforms": [
+          "Windows"
+        ],
+        "required_grant": "file_read",
+        "reference_requires_confirmation": false,
+        "reference_risk": "read_only",
+        "permission_status": "not_evaluated",
+        "execution_status": "blocked_review_only",
+        "action_authorized": false,
+        "clarification": [
+          "identify_granted_root_and_file"
+        ],
+        "semantic_family_candidate": "file_read_slice",
+        "review_status": "pending_human_review",
+        "training_approved": false
+      },
+      {
+        "record_id": "mango-review-088",
+        "source_record_id": "default/train/0000.parquet#87",
+        "source_id": "mango_nlt_bash",
+        "source_revision": "2a813cb1ed55c9e5b0e6c41232885454e2a964a3",
+        "artifact_sha256": "b4d6949a35f309ced9d2772618c489d20273bf82561720b2e60baaa3db42bf55",
+        "license": "Apache-2.0",
+        "locale": "es",
+        "original_split": "train",
+        "destination_split": "unassigned",
+        "reason": "file_slice_not_in_read_contract",
+        "schema_version": 1,
+        "semantic_intent": "file.read_text_slice",
+        "domain": "in_domain",
+        "mode": "request",
+        "polarity": "positive",
+        "entities": [
+          {
+            "type": "line_slice_mention",
+            "start": 12,
+            "end": 30
+          }
+        ],
+        "f1_contract_reference": "files.read",
+        "contract_fit": "unsupported_variant",
+        "parameter_status": "incomplete",
+        "missing_parameters": [
+          "root_id",
+          "relative_path"
+        ],
+        "platform": "runtime_unverified",
+        "reference_platforms": [
+          "Windows"
+        ],
+        "required_grant": "file_read",
+        "reference_requires_confirmation": false,
+        "reference_risk": "read_only",
+        "permission_status": "not_evaluated",
+        "execution_status": "blocked_review_only",
+        "action_authorized": false,
+        "clarification": [
+          "identify_granted_root_and_file"
+        ],
+        "semantic_family_candidate": "file_read_slice",
+        "review_status": "pending_human_review",
+        "training_approved": false
+      },
+      {
+        "record_id": "es2bash-train-0002",
+        "source_record_id": "all/train/0000.parquet#2",
+        "source_id": "es2bash",
+        "source_revision": "63ef5b38497660263fae3f7bac09fbfde9764d54",
+        "artifact_sha256": "03c018052b1c5116568076c7cbf56bbbb4c8e36ee8c2b5c746d84d53739a018a",
+        "license": "Apache-2.0",
+        "locale": "es",
+        "original_split": "train",
+        "destination_split": "unassigned",
+        "reason": "single_text_read_needs_root",
+        "schema_version": 1,
+        "semantic_intent": "file.read_text",
+        "domain": "in_domain",
+        "mode": "request",
+        "polarity": "positive",
+        "entities": [
+          {
+            "type": "filename_mention",
+            "start": 27,
+            "end": 35
+          }
+        ],
+        "f1_contract_reference": "files.read",
+        "contract_fit": "missing_parameters",
+        "parameter_status": "incomplete",
+        "missing_parameters": [
+          "root_id"
+        ],
+        "platform": "runtime_unverified",
+        "reference_platforms": [
+          "Windows"
+        ],
+        "required_grant": "file_read",
+        "reference_requires_confirmation": false,
+        "reference_risk": "read_only",
+        "permission_status": "not_evaluated",
+        "execution_status": "blocked_review_only",
+        "action_authorized": false,
+        "clarification": [
+          "identify_granted_root"
+        ],
+        "semantic_family_candidate": "file_read_full",
+        "review_status": "pending_human_review",
+        "training_approved": false
+      },
+      {
+        "record_id": "es2bash-train-4004",
+        "source_record_id": "all/train/0000.parquet#4004",
+        "source_id": "es2bash",
+        "source_revision": "63ef5b38497660263fae3f7bac09fbfde9764d54",
+        "artifact_sha256": "03c018052b1c5116568076c7cbf56bbbb4c8e36ee8c2b5c746d84d53739a018a",
+        "license": "Apache-2.0",
+        "locale": "es",
+        "original_split": "train",
+        "destination_split": "unassigned",
+        "reason": "single_text_read_needs_root",
+        "schema_version": 1,
+        "semantic_intent": "file.read_text",
+        "domain": "in_domain",
+        "mode": "request",
+        "polarity": "positive",
+        "entities": [
+          {
+            "type": "filename_mention",
+            "start": 42,
+            "end": 50
+          }
+        ],
+        "f1_contract_reference": "files.read",
+        "contract_fit": "missing_parameters",
+        "parameter_status": "incomplete",
+        "missing_parameters": [
+          "root_id"
+        ],
+        "platform": "runtime_unverified",
+        "reference_platforms": [
+          "Windows"
+        ],
+        "required_grant": "file_read",
+        "reference_requires_confirmation": false,
+        "reference_risk": "read_only",
+        "permission_status": "not_evaluated",
+        "execution_status": "blocked_review_only",
+        "action_authorized": false,
+        "clarification": [
+          "identify_granted_root"
+        ],
+        "semantic_family_candidate": "file_read_full",
+        "review_status": "pending_human_review",
+        "training_approved": false
+      },
+      {
+        "record_id": "es2bash-train-5002",
+        "source_record_id": "all/train/0000.parquet#5002",
+        "source_id": "es2bash",
+        "source_revision": "63ef5b38497660263fae3f7bac09fbfde9764d54",
+        "artifact_sha256": "03c018052b1c5116568076c7cbf56bbbb4c8e36ee8c2b5c746d84d53739a018a",
+        "license": "Apache-2.0",
+        "locale": "es",
+        "original_split": "train",
+        "destination_split": "unassigned",
+        "reason": "single_text_read_needs_root",
+        "schema_version": 1,
+        "semantic_intent": "file.read_text",
+        "domain": "in_domain",
+        "mode": "request",
+        "polarity": "positive",
+        "entities": [
+          {
+            "type": "filename_mention",
+            "start": 36,
+            "end": 46
+          }
+        ],
+        "f1_contract_reference": "files.read",
+        "contract_fit": "missing_parameters",
+        "parameter_status": "incomplete",
+        "missing_parameters": [
+          "root_id"
+        ],
+        "platform": "runtime_unverified",
+        "reference_platforms": [
+          "Windows"
+        ],
+        "required_grant": "file_read",
+        "reference_requires_confirmation": false,
+        "reference_risk": "read_only",
+        "permission_status": "not_evaluated",
+        "execution_status": "blocked_review_only",
+        "action_authorized": false,
+        "clarification": [
+          "identify_granted_root"
+        ],
+        "semantic_family_candidate": "file_read_full",
+        "review_status": "pending_human_review",
+        "training_approved": false
+      },
+      {
+        "record_id": "es2bash-train-0012",
+        "source_record_id": "all/train/0000.parquet#12",
+        "source_id": "es2bash",
+        "source_revision": "63ef5b38497660263fae3f7bac09fbfde9764d54",
+        "artifact_sha256": "03c018052b1c5116568076c7cbf56bbbb4c8e36ee8c2b5c746d84d53739a018a",
+        "license": "Apache-2.0",
+        "locale": "es",
+        "original_split": "train",
+        "destination_split": "unassigned",
+        "reason": "display_or_print_is_ambiguous",
+        "schema_version": 1,
+        "semantic_intent": "file.read_or_print",
+        "domain": "in_domain",
+        "mode": "unknown",
+        "polarity": "ambiguous",
+        "entities": [
+          {
+            "type": "filename_mention",
+            "start": 19,
+            "end": 29
+          }
+        ],
+        "f1_contract_reference": "files.read",
+        "contract_fit": "needs_clarification",
+        "parameter_status": "incomplete",
+        "missing_parameters": [
+          "root_id"
+        ],
+        "platform": "runtime_unverified",
+        "reference_platforms": [
+          "Windows"
+        ],
+        "required_grant": "file_read",
+        "reference_requires_confirmation": false,
+        "reference_risk": "read_only",
+        "permission_status": "not_evaluated",
+        "execution_status": "blocked_review_only",
+        "action_authorized": false,
+        "clarification": [
+          "display_or_print",
+          "identify_granted_root"
+        ],
+        "semantic_family_candidate": "file_read_ambiguous",
+        "review_status": "pending_human_review",
+        "training_approved": false
+      },
+      {
+        "record_id": "es2bash-train-2003",
+        "source_record_id": "all/train/0000.parquet#2003",
+        "source_id": "es2bash",
+        "source_revision": "63ef5b38497660263fae3f7bac09fbfde9764d54",
+        "artifact_sha256": "03c018052b1c5116568076c7cbf56bbbb4c8e36ee8c2b5c746d84d53739a018a",
+        "license": "Apache-2.0",
+        "locale": "es",
+        "original_split": "train",
+        "destination_split": "unassigned",
+        "reason": "read_scope_or_operation_ambiguous",
+        "schema_version": 1,
+        "semantic_intent": "file.inspect_unspecified",
+        "domain": "in_domain",
+        "mode": "unknown",
+        "polarity": "ambiguous",
+        "entities": [
+          {
+            "type": "filename_mention",
+            "start": 23,
+            "end": 31
+          }
+        ],
+        "f1_contract_reference": "files.read",
+        "contract_fit": "needs_clarification",
+        "parameter_status": "incomplete",
+        "missing_parameters": [
+          "root_id"
+        ],
+        "platform": "runtime_unverified",
+        "reference_platforms": [
+          "Windows"
+        ],
+        "required_grant": "file_read",
+        "reference_requires_confirmation": false,
+        "reference_risk": "read_only",
+        "permission_status": "not_evaluated",
+        "execution_status": "blocked_review_only",
+        "action_authorized": false,
+        "clarification": [
+          "read_or_verify_or_preview",
+          "identify_granted_root"
+        ],
+        "semantic_family_candidate": "file_read_ambiguous",
+        "review_status": "pending_human_review",
+        "training_approved": false
+      },
+      {
+        "record_id": "es2bash-train-4012",
+        "source_record_id": "all/train/0000.parquet#4012",
+        "source_id": "es2bash",
+        "source_revision": "63ef5b38497660263fae3f7bac09fbfde9764d54",
+        "artifact_sha256": "03c018052b1c5116568076c7cbf56bbbb4c8e36ee8c2b5c746d84d53739a018a",
+        "license": "Apache-2.0",
+        "locale": "es",
+        "original_split": "train",
+        "destination_split": "unassigned",
+        "reason": "read_scope_or_operation_ambiguous",
+        "schema_version": 1,
+        "semantic_intent": "file.inspect_unspecified",
+        "domain": "in_domain",
+        "mode": "unknown",
+        "polarity": "ambiguous",
+        "entities": [
+          {
+            "type": "filename_mention",
+            "start": 9,
+            "end": 17
+          }
+        ],
+        "f1_contract_reference": "files.read",
+        "contract_fit": "needs_clarification",
+        "parameter_status": "incomplete",
+        "missing_parameters": [
+          "root_id"
+        ],
+        "platform": "runtime_unverified",
+        "reference_platforms": [
+          "Windows"
+        ],
+        "required_grant": "file_read",
+        "reference_requires_confirmation": false,
+        "reference_risk": "read_only",
+        "permission_status": "not_evaluated",
+        "execution_status": "blocked_review_only",
+        "action_authorized": false,
+        "clarification": [
+          "read_or_verify_or_preview",
+          "identify_granted_root"
+        ],
+        "semantic_family_candidate": "file_read_ambiguous",
+        "review_status": "pending_human_review",
+        "training_approved": false
+      },
+      {
+        "record_id": "es2bash-train-5011",
+        "source_record_id": "all/train/0000.parquet#5011",
+        "source_id": "es2bash",
+        "source_revision": "63ef5b38497660263fae3f7bac09fbfde9764d54",
+        "artifact_sha256": "03c018052b1c5116568076c7cbf56bbbb4c8e36ee8c2b5c746d84d53739a018a",
+        "license": "Apache-2.0",
+        "locale": "es",
+        "original_split": "train",
+        "destination_split": "unassigned",
+        "reason": "read_scope_or_operation_ambiguous",
+        "schema_version": 1,
+        "semantic_intent": "file.inspect_unspecified",
+        "domain": "in_domain",
+        "mode": "unknown",
+        "polarity": "ambiguous",
+        "entities": [
+          {
+            "type": "filename_mention",
+            "start": 22,
+            "end": 30
+          }
+        ],
+        "f1_contract_reference": "files.read",
+        "contract_fit": "needs_clarification",
+        "parameter_status": "incomplete",
+        "missing_parameters": [
+          "root_id"
+        ],
+        "platform": "runtime_unverified",
+        "reference_platforms": [
+          "Windows"
+        ],
+        "required_grant": "file_read",
+        "reference_requires_confirmation": false,
+        "reference_risk": "read_only",
+        "permission_status": "not_evaluated",
+        "execution_status": "blocked_review_only",
+        "action_authorized": false,
+        "clarification": [
+          "read_or_verify_or_preview",
+          "identify_granted_root"
+        ],
+        "semantic_family_candidate": "file_read_ambiguous",
+        "review_status": "pending_human_review",
+        "training_approved": false
+      }
+    ]
+  },
+  "worksheet_sha256": "9e9c9f87d91b9225dad43eee7f4465cc83c77078bf26c242606b01e864a6b087",
+  "previous_worksheet_sha256": "14f3455f207fe5a56d3812b5e58a5601b7dab7e942130aed11716daf0f4f2df8",
+  "semantic_intent_counts": {
+    "audio.volume_relative_up": 8,
+    "undetermined": 13,
+    "audio.assistant_voice_delivery": 7,
+    "audio.media_volume_relative": 5,
+    "dialog.repeat": 2,
+    "audio.volume_absolute": 6,
+    "dialog.speak": 2,
+    "audio.volume_relative_down": 13,
+    "audio.change_settings": 5,
+    "media.start_radio": 1,
+    "audio.silence_unspecified": 7,
+    "audio.output_off_unspecified": 3,
+    "audio.mute_output_scheduled": 3,
+    "dialog.stop_speaking": 3,
+    "audio.mute_output": 3,
+    "audio.volume_adjust": 5,
+    "audio.inspect_settings": 4,
+    "audio.adjustment_unspecified": 2,
+    "audio.query_volume_level": 1
+  },
+  "entity_rows": 48,
+  "priority_candidate_ids": [
+    "massive-volume-981",
+    "massive-volume-750",
+    "massive-volume-1707",
+    "massive-volume-801",
+    "massive-volume-1470"
+  ],
+  "decision_method": "assisted row review, identifier-bounded replay, no model",
+  "semantic_acceptance_change_adopted": false,
+  "duplicate_method": "Unicode NFKC casefold whitespace, exact or char-trigram Jaccard >= 0.85",
+  "family_method": "assisted groups for possible paraphrases or common framing, no claims of identical parameters",
+  "cross_role_reference": "279 rows of frozen A1 OOS draft queue, never the independent evaluation",
+  "raw_parquet_in_git": false
+}
