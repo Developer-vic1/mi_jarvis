@@ -31,3 +31,21 @@ Siguen faltando ejemplos humanos propios para **los 19 contratos**. Para archivo
 El rendimiento de la muestra es insuficiente para inferir cobertura de F1. Se propone una revisión dirigida de **hasta 100 solicitudes de volumen y silencio** del Parquet train A1 de MASSIVE es-ES, que ya está descargado y fijado. El filtro se limita a cuatro etiquetas externas. El plan separa cambios relativos, nivel absoluto, silencio y consultas, y revisa posibles conflictos con la cola OOS. Se requiere autorización específica para ampliar el alcance local de A1. [Propuesta fijada](propuesta-massive-volumen.json) · [Ficha de MASSIVE](https://huggingface.co/datasets/AmazonScience/massive)
 
 **F2-E permanece bloqueada.** No se consultó la columna de comandos, no se ejecutaron acciones del corpus y no se ajustaron B1, B2 ni B3. Los criterios y pendientes previos permanecen vigentes.
+
+## Reproducción y regresión
+
+Con la venv F2-E y el catálogo local fijado en el entorno, el comando de revisión trabaja sin red. Requiere el recibo local con la autorización de Victor y el Parquet verificado. Repetirlo produjo el mismo manifiesto y la misma huella de la hoja.
+
+```powershell
+& "<venv-f2>/Scripts/python.exe" -m ml.experiments.f2 review-es2bash --root "<learning>" --receipt es2bash-review-approved-v1.json
+python -m pytest -q tests/f2/test_es2bash_review.py
+python -m pytest -q -rs -k "not test_f2_11_f2_12_f2_14_numerical_smoke_ephemeral and not test_f2_17_f2_18_normalization_and_frozen_relevance"
+```
+
+En Windows, con Godot 4.6.3 en PATH y JARVIS_DATA_DIR aislado, pasaron **12 pruebas focalizadas** y **786 de la regresión**, con 0 fallos. La primera pasada omitió tres pruebas Godot por configuración de PATH. Las tres pasaron en la repetición.
+
+**Omitidas por el entorno (4).** OpenWakeWord, diferido a voz, y tres casos de Linux que requieren aplicaciones .desktop, sockets Unix o GTK/PyGObject.
+
+**Excluidas deliberadamente (2).** test_f2_11_f2_12_f2_14_numerical_smoke_ephemeral y test_f2_17_f2_18_normalization_and_frozen_relevance ajustan B1 o B2 con fixtures. Quedaron fuera solo de esta ejecución. Ambas siguen en el repositorio.
+
+[JUnit focalizado](es2bash.junit.xml) · [JUnit Windows](windows.junit.xml) · [Entorno, omisiones y exclusiones](pruebas.json)

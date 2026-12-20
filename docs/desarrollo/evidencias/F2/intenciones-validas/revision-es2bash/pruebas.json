@@ -1,0 +1,87 @@
+{
+  "candidate": "719c24afc8be786b2695be7c2c4809892e77036b",
+  "branch": "feature/nlu-in-domain-data",
+  "phase": "F2-E",
+  "state": "BLOQUEADA",
+  "environment": {
+    "os": "Windows 11 10.0.26300",
+    "python": "3.14.11",
+    "pytest": "9.2.0",
+    "godot": "4.6.3.stable.official.7d41c59c4",
+    "pyarrow_lab": "26.0.1"
+  },
+  "targeted": {
+    "tests": 12,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 12,
+    "seconds": 0.246
+  },
+  "windows": {
+    "tests": 790,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 4,
+    "passed": 786,
+    "seconds": 68.157
+  },
+  "windows_omitted": [
+    {
+      "test": "tests.audio.test_wake_word.test_discover_openwakeword_base_model_real_installation",
+      "reason": "could not import 'openwakeword': No module named 'openwakeword'"
+    },
+    {
+      "test": "tests.test_aplicaciones.TestIndiceApps.test_construir_indice_no_vacio",
+      "reason": "Requiere aplicaciones .desktop de Linux"
+    },
+    {
+      "test": "tests.test_final_producto.test_single_instance_segunda_invocacion_activa_existente",
+      "reason": "Requiere sockets Unix"
+    },
+    {
+      "test": "tests.test_final_producto.test_nucleo_visual_estados_minimos_si_hay_display",
+      "reason": "could not import 'gi': No module named 'gi'"
+    }
+  ],
+  "windows_deliberately_deselected": [
+    {
+      "test": "test_f2_11_f2_12_f2_14_numerical_smoke_ephemeral",
+      "reason": "La prueba ajusta B1 y B2 con fixtures. La autorización no permite entrenarlos en esta ejecución."
+    },
+    {
+      "test": "test_f2_17_f2_18_normalization_and_frozen_relevance",
+      "reason": "La prueba ajusta B2 con fixtures. La autorización no permite entrenarlo en esta ejecución."
+    }
+  ],
+  "preliminary_superseded": {
+    "tests": 790,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 7,
+    "passed": 783,
+    "seconds": 64.479,
+    "extra_skips": [
+      {
+        "test": "tests.ui.test_godot_ipc.test_godot_project_loads_headless_when_binary_available",
+        "reason": "godot binary unavailable"
+      },
+      {
+        "test": "tests.ui.test_neural_agent.test_godot_agent_transitions",
+        "reason": "Godot no está en PATH"
+      },
+      {
+        "test": "tests.ui.test_settings_window.test_settings_window_100_cycles_stress_test",
+        "reason": "Godot no está en PATH"
+      }
+    ],
+    "reason": "Godot no estaba en PATH. Las tres pruebas se ejecutaron y pasaron en la regresión final."
+  },
+  "runtime_artifacts_outside_git": true,
+  "replay_reproduced_same_manifest_and_sheet": true,
+  "criteria_f0_f1_f2_changed": false,
+  "training_rows_added": 0,
+  "evaluation_rows_added": 0,
+  "dataset_commands_executed": 0,
+  "model_fit_runs_B1_B2_B3": 0
+}

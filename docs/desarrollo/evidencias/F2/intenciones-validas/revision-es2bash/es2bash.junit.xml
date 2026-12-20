@@ -1,0 +1,17 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="12" time="0.246" timestamp="2026-12-20T18:32:30.441206-04:00">
+    <testcase classname="tests.f2.test_es2bash_review" name="test_explicit_authorization_rejects_scope_expansion[override0]" time="0.003" />
+    <testcase classname="tests.f2.test_es2bash_review" name="test_explicit_authorization_rejects_scope_expansion[override1]" time="0.001" />
+    <testcase classname="tests.f2.test_es2bash_review" name="test_explicit_authorization_rejects_scope_expansion[override2]" time="0.001" />
+    <testcase classname="tests.f2.test_es2bash_review" name="test_explicit_authorization_rejects_scope_expansion[override3]" time="0.001" />
+    <testcase classname="tests.f2.test_es2bash_review" name="test_explicit_authorization_rejects_scope_expansion[override4]" time="0.001" />
+    <testcase classname="tests.f2.test_es2bash_review" name="test_explicit_authorization_rejects_scope_expansion[override5]" time="0.001" />
+    <testcase classname="tests.f2.test_es2bash_review" name="test_explicit_authorization_rejects_scope_expansion[override6]" time="0.001" />
+    <testcase classname="tests.f2.test_es2bash_review" name="test_receipt_and_integrity_gate_the_parser" time="0.063" />
+    <testcase classname="tests.f2.test_es2bash_review" name="test_arrow_projects_only_request_and_samples_exactly_100_rows" time="0.014" />
+    <testcase classname="tests.f2.test_es2bash_review" name="test_review_prioritizes_semantic_candidates_and_redacts_public_rows" time="0.008" />
+    <testcase classname="tests.f2.test_es2bash_review" name="test_duplicates_and_seed_collisions_cannot_enter_worksheet" time="0.002" />
+    <testcase classname="tests.f2.test_es2bash_review" name="test_review_rejects_excess_or_repeated_positions" time="0.001" />
+  </testsuite>
+</testsuites>
