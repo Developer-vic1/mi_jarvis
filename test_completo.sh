@@ -49,18 +49,16 @@ print('Todos los módulos importados correctamente.')
 
 # 5. Validación del launcher
 echo -e "\n[5/7] Probando jarvis_launcher.sh (--help)..."
-JARVIS_FOREGROUND=1 "${JARVIS_DIR}/jarvis_launcher.sh" --help > /dev/null 2>&1 || {
+"${JARVIS_DIR}/jarvis_launcher.sh" --help > /dev/null 2>&1 || {
     echo "FAIL: Error al ejecutar jarvis_launcher.sh."; exit 1;
 }
 
 # 6. Validación de autostart
 echo -e "\n[6/7] Validando configuración de autostart..."
-AUTOSTART_FILE="${HOME}/.config/autostart/jarvis.desktop"
-if [ -f "${AUTOSTART_FILE}" ] && grep -q "jarvis_launcher.sh" "${AUTOSTART_FILE}"; then
-    echo "Autostart verificado en ${AUTOSTART_FILE}."
-else
-    echo "FAIL: Archivo autostart no válido o no encontrado en ${AUTOSTART_FILE}."; exit 1;
-fi
+"${VENV_PYTHON}" -c '
+from nucleo.ui.autostart import AutostartManager
+assert not AutostartManager().status()["entries"], "Hay entradas de autostart heredadas"
+'
 
 # 7. Validación de Single Instance
 echo -e "\n[7/7] Probando mecanismo de Single Instance..."

@@ -140,8 +140,6 @@ class Escuchador:
 
         except sr.RequestError as e:
             logger.error("Error en Google Speech API: %s", e)
-            from nucleo.voz import hablar
-            hablar("Tengo problemas de conexión con el servicio de reconocimiento.")
             return None
 
         except Exception as e:

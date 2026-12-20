@@ -13,6 +13,7 @@ Comandos soportados:
 import logging
 import os
 import subprocess
+from pathlib import Path
 from typing import Optional
 
 import plugins
@@ -31,50 +32,21 @@ INTENCIONES = [
 
 
 
-def _ejecutar_en_terminal(cmd: str, directorio: Optional[str] = None) -> tuple[bool, str]:
-    """
-    Ejecuta un comando en una terminal Tilix visible para el usuario.
-    Si Tilix no está disponible, usa gnome-terminal.
-
-    Args:
-        cmd: Comando a ejecutar.
-        directorio: Directorio de trabajo (cwd).
-
-    Returns:
-        Tupla (éxito, mensaje).
-    """
+def _ejecutar_en_terminal(args: list[str], directorio: Optional[str] = None) -> tuple[bool, str]:
+    """Abre una terminal para ejecutar los argumentos de una herramienta."""
     cwd = directorio or _obtener_directorio_proyecto()
-
-    # Intentar con Tilix
-    for terminal in [
-        ["tilix", "--new-session", "--working-directory", cwd, "--command", cmd],
-        ["gnome-terminal", "--working-directory", cwd, "--", "bash", "-c", f"{cmd}; exec bash"],
-        ["xterm", "-e", f"cd '{cwd}' && {cmd}"],
-    ]:
+    for terminal in (
+        ["gnome-terminal", "--working-directory", cwd, "--", *args],
+        ["xterm", "-e", *args],
+    ):
         try:
-            subprocess.Popen(
-                terminal,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-            )
-            logger.info("Comando en terminal: %s (cwd: %s)", cmd, cwd)
-            return True, f"Ejecutando: {cmd}"
+            subprocess.Popen(terminal, cwd=cwd)
+            return True, f"Iniciando {args[0]}."
         except FileNotFoundError:
             continue
-        except Exception as e:
-            logger.error("Error lanzando terminal: %s", e)
-            continue
-
-    # Fallback: ejecutar en background sin terminal visible
-    try:
-        subprocess.Popen(
-            cmd, shell=True, cwd=cwd,
-            stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL,
-        )
-        return True, f"Ejecutando en segundo plano: {cmd}"
-    except Exception as e:
-        logger.error("Error ejecutando en background: %s", e)
-        return False, str(e)
+        except OSError as exc:
+            return False, str(exc)
+    return False, "No hay una terminal compatible disponible."
 
 
 def _obtener_directorio_proyecto() -> str:
@@ -175,7 +147,7 @@ class PluginDesarrollo(plugins.BasePlugin):
     # ── Docker ────────────────────────────────────────────────────────────────
 
     def _docker_up(self, entidades: dict, contexto: dict) -> str:
-        ok, _ = _ejecutar_en_terminal("docker compose up")
+        ok, _ = _ejecutar_en_terminal(['docker', 'compose', 'up'])
         if ok:
             return "Levantando contenedores Docker."
         return "No pude levantar Docker Compose."
@@ -198,13 +170,13 @@ class PluginDesarrollo(plugins.BasePlugin):
     # ── Frameworks ────────────────────────────────────────────────────────────
 
     def _laravel_serve(self, entidades: dict, contexto: dict) -> str:
-        ok, _ = _ejecutar_en_terminal("php artisan serve")
+        ok, _ = _ejecutar_en_terminal(['php', 'artisan', 'serve'])
         if ok:
             return "Iniciando servidor Laravel en http://127.0.0.1:8000"
         return "No pude iniciar el servidor Laravel."
 
     def _flutter_run(self, entidades: dict, contexto: dict) -> str:
-        ok, _ = _ejecutar_en_terminal("flutter run")
+        ok, _ = _ejecutar_en_terminal(['flutter', 'run'])
         if ok:
             return "Ejecutando Flutter."
         return "No pude ejecutar Flutter. Verifica que esté instalado y el proyecto sea válido."
@@ -213,7 +185,11 @@ class PluginDesarrollo(plugins.BasePlugin):
         script = entidades.get("objeto", "").strip()
         if not script:
             return "¿Qué script Python deseas ejecutar?"
-        ok, _ = _ejecutar_en_terminal(f"python3 {script}")
+        proyecto = Path(_obtener_directorio_proyecto()).resolve()
+        ruta = (proyecto / script).resolve()
+        if not ruta.is_relative_to(proyecto) or ruta.suffix.lower() != ".py" or not ruta.is_file():
+            return "Indica un archivo Python existente dentro del proyecto."
+        ok, _ = _ejecutar_en_terminal(["python3", str(ruta)], str(proyecto))
         if ok:
             return f"Ejecutando {script} con Python."
         return "No pude ejecutar el script."
@@ -235,107 +211,6 @@ def abrir_integrador() -> str:
     exito, mensaje = ejecutar_abrir_integrador()
     return mensaje
 
-
-
-    # ── Git ───────────────────────────────────────────────────────────────────
-
-    def _git_pull(self, entidades: dict, contexto: dict) -> str:
-        ok, salida = _ejecutar_git(["pull"])
-        if ok:
-            if "Already up to date" in salida or "Ya está actualizado" in salida:
-                return "El repositorio ya está actualizado."
-            return f"Git pull completado. {salida[:100]}"
-        return f"Error en git pull: {salida[:100]}"
-
-    def _git_status(self, entidades: dict, contexto: dict) -> str:
-        ok, salida = _ejecutar_git(["status", "--short"])
-        if not ok:
-            return f"Error al consultar git status: {salida[:100]}"
-        if not salida:
-            return "El repositorio está limpio. No hay cambios pendientes."
-        lineas = salida.split("\n")
-        num = len(lineas)
-        return f"Hay {num} cambio{'s' if num > 1 else ''} pendiente{'s' if num > 1 else ''}. {salida[:120]}"
-
-    def _git_log(self, entidades: dict, contexto: dict) -> str:
-        ok, salida = _ejecutar_git(["log", "--oneline", "-5"])
-        if ok and salida:
-            return f"Últimos commits:\n{salida}"
-        return "No pude obtener el historial de commits."
-
-    def _git_push(self, entidades: dict, contexto: dict) -> str:
-        ok, salida = _ejecutar_git(["push"])
-        if ok:
-            return "Cambios enviados al repositorio remoto."
-        return f"Error en git push: {salida[:100]}"
-
-    # ── Docker ────────────────────────────────────────────────────────────────
-
-    def _docker_up(self, entidades: dict, contexto: dict) -> str:
-        ok, msg = _ejecutar_en_terminal("docker compose up")
-        if ok:
-            return "Levantando contenedores Docker."
-        return "No pude levantar Docker Compose."
-
-    def _docker_down(self, entidades: dict, contexto: dict) -> str:
-        directorio = _obtener_directorio_proyecto()
-        try:
-            subprocess.Popen(
-                ["docker", "compose", "down"],
-                cwd=directorio,
-                stdout=subprocess.DEVNULL,
-                stderr=subprocess.DEVNULL,
-            )
-            return "Deteniendo contenedores Docker."
-        except FileNotFoundError:
-            return "Docker no está instalado o no está en el PATH."
-        except Exception as e:
-            return f"Error deteniendo contenedores: {e}"
-
-    # ── Laravel ───────────────────────────────────────────────────────────────
-
-    def _laravel_serve(self, entidades: dict, contexto: dict) -> str:
-        ok, msg = _ejecutar_en_terminal("php artisan serve")
-        if ok:
-            return "Iniciando servidor Laravel en http://127.0.0.1:8000"
-        return "No pude iniciar el servidor Laravel."
-
-    # ── Flutter ───────────────────────────────────────────────────────────────
-
-    def _flutter_run(self, entidades: dict, contexto: dict) -> str:
-        ok, msg = _ejecutar_en_terminal("flutter run")
-        if ok:
-            return "Ejecutando Flutter."
-        return "No pude ejecutar Flutter. Verifica que esté instalado y el proyecto sea válido."
-
-    # ── Python ────────────────────────────────────────────────────────────────
-
-    def _python_run(self, entidades: dict, contexto: dict) -> str:
-        script = entidades.get("objeto", "").strip()
-        if not script:
-            return "¿Qué script Python deseas ejecutar?"
-        ok, msg = _ejecutar_en_terminal(f"python3 {script}")
-        if ok:
-            return f"Ejecutando {script} con Python."
-        return "No pude ejecutar el script."
-
-    # ── Cambiar ventana ───────────────────────────────────────────────────────
-
-    def _cambiar_ventana(self, entidades: dict, contexto: dict) -> str:
-        app = entidades.get("app", "").strip()
-        if not app:
-            return "¿A qué ventana deseas cambiar?"
-        try:
-            subprocess.run(["wmctrl", "-a", app], check=True, timeout=3)
-            return f"Cambiando a {app}."
-        except subprocess.CalledProcessError:
-            return f"No encontré ninguna ventana abierta de '{app}'."
-        except FileNotFoundError:
-            return "wmctrl no está instalado."
-        except Exception as e:
-            return f"Error cambiando ventana: {e}"
-
-    
 
 
 plugins.registrar(PluginDesarrollo())

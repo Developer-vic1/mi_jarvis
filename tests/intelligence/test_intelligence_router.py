@@ -91,7 +91,7 @@ class TestIntelligenceRouterHierarchy:
     def test_self_modelo(self, router):
         res = router.route("qué modelo de lenguaje usas")
         assert res.route_type == RouteType.SELF_QUERY
-        assert "Qwen" in res.direct_response
+        assert "deterministas" in res.direct_response
 
     # ── 5. Social & Wake Word Queries ─────────────────────────────────────────
     def test_social_estas_despierto(self, router):
@@ -124,7 +124,7 @@ class TestIntelligenceRouterHierarchy:
         res = router.route("cuál es el clima hoy")
         # Jamás debe activar LINUX_REINICIAR ni TOOL de reinicio
         assert res.intent != "LINUX_REINICIAR"
-        assert res.route_type in {RouteType.CONVERSATION, RouteType.TOOL, RouteType.UNKNOWN}
+        assert res.route_type in {RouteType.CONVERSATION, RouteType.UNKNOWN, RouteType.BLOCKED}
 
     def test_gate_tiempo_never_restarts_linux(self, router):
         res = router.route("cómo está el tiempo")
@@ -161,7 +161,7 @@ class TestIntelligenceRouterHierarchy:
         assert res.route_type == RouteType.TOOL
         assert res.intent == "FECHA"
 
-    # ── 8. Conversation / Reasoning via LLM ──────────────────────────────────
+    # ── 8. Consultas explicativas ──────────────────────────────────
     def test_conversation_explicame_recursividad(self, router):
         res = router.route("explícame cómo funciona la recursividad en programación")
         assert res.route_type == RouteType.CONVERSATION

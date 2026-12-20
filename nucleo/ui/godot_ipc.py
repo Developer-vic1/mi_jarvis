@@ -8,6 +8,7 @@ sent back to Python as validated command messages.
 from __future__ import annotations
 
 import json
+import socket
 import socketserver
 import threading
 import time
@@ -355,6 +356,13 @@ class GodotIpcServer:
             pass
         if self._server:
             self._server.shutdown()
+            with self._lock:
+                clients = list(self._clients)
+            for client in clients:
+                try:
+                    client.request.shutdown(socket.SHUT_RDWR)
+                except OSError:
+                    pass
             self._server.server_close()
         if self._thread:
             self._thread.join(timeout=2.0)

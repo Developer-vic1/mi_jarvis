@@ -289,21 +289,35 @@ class PluginArchivos(plugins.BasePlugin):
         if not objeto:
             return "¿Qué deseas eliminar?"
 
-        # Buscar en el directorio actual del contexto
+        # Resolver la misma ruta mostrada en la confirmación.
         ubicacion = contexto.get("ubicacion_actual", HOME_DIR)
+        if entidades.get("_confirmado"):
+            ruta = entidades.pop("_ruta_eliminar", None)
+            if ruta and self._ruta_eliminable(ruta, ubicacion):
+                return self.confirmar_eliminar(ruta)
+            return "La ruta de eliminación no es válida."
         ruta = _buscar_local(objeto, ubicacion)
 
         if not ruta:
             return f"No encontré '{objeto}' en {ubicacion}. ¿Puedes indicar la ruta?"
 
+        if not self._ruta_eliminable(ruta, ubicacion):
+            return "La ruta de eliminación no es válida."
         # Pedir confirmación
         nombre_base = os.path.basename(ruta)
         tipo = "carpeta" if os.path.isdir(ruta) else "archivo"
-        contexto["_confirmar_eliminar"] = ruta
+        entidades["_ruta_eliminar"] = os.path.abspath(ruta)
         return (
             f"¿Confirmas que deseas eliminar la {tipo} '{nombre_base}'? "
             f"Di 'sí' para confirmar o 'no' para cancelar."
         )
+
+    @staticmethod
+    def _ruta_eliminable(ruta: str, ubicacion: str) -> bool:
+        from pathlib import Path
+        ruta_real = Path(ruta).resolve()
+        raiz = Path(ubicacion).resolve()
+        return ruta_real != raiz and ruta_real.is_relative_to(raiz) and not Path(ruta).is_symlink()
 
     def confirmar_eliminar(self, ruta: str) -> str:
         """Ejecuta la eliminación tras confirmación del usuario."""

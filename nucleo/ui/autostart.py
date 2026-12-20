@@ -1,83 +1,83 @@
-"""User-level autostart helpers for JARVIS UI."""
+"""Audit and remove entries written by older JARVIS installers."""
 
 from __future__ import annotations
 
-import platform
-import sys
-from dataclasses import dataclass
+import os
+import re
 from pathlib import Path
-from typing import Optional
-
-
-@dataclass
-class AutostartStatus:
-    supported: bool
-    installed: bool
-    path: Optional[Path]
-    platform: str
-    detail: str = ""
-
-    def as_dict(self) -> dict:
-        return {"supported": self.supported, "installed": self.installed, "path": str(self.path) if self.path else "", "platform": self.platform, "detail": self.detail}
+import platform
+import shlex
 
 
 class AutostartManager:
-    def __init__(self, project_root: Optional[Path] = None, python_executable: Optional[Path] = None) -> None:
-        self.project_root = project_root or Path(__file__).resolve().parents[2]
-        self.python_executable = python_executable or Path(sys.executable)
+    def __init__(self, project_root: Path | None = None) -> None:
+        self.project_root = (project_root or Path(__file__).resolve().parents[2]).resolve()
         self.platform = platform.system()
 
-    def target_path(self) -> Optional[Path]:
+    def _paths(self) -> list[Path]:
         if self.platform == "Linux":
-            return Path.home() / ".config" / "autostart" / "jarvis-widget.desktop"
+            config = Path(os.environ.get("XDG_CONFIG_HOME") or Path.home() / ".config")
+            dirs = {config / "autostart", Path.home() / ".config" / "autostart"}
+            return [d / name for d in sorted(dirs) for name in ("jarvis.desktop", "jarvis-widget.desktop")]
+        if self.platform == "Windows" and (appdata := os.environ.get("APPDATA")):
+            return [Path(appdata) / "Microsoft/Windows/Start Menu/Programs/Startup/jarvis-widget.cmd"]
+        return []
+
+    def _belongs_to_checkout(self, path: Path, content: str) -> bool:
+        widget = self.project_root / "scripts" / "run_jarvis_widget.py"
         if self.platform == "Windows":
+            command = re.fullmatch(r'@echo off\nstart "JARVIS" "[^"\n]+" "([^"\n]+)"\n?', content)
+            return bool(command and Path(command[1]) == widget)
+
+        lines = content.splitlines()
+        commands = [line[5:] for line in lines if line.startswith("Exec=")]
+        if lines[:1] != ["[Desktop Entry]"] or len(commands) != 1:
+            return False
+        # Older .desktop files sometimes omitted quoting around paths.
+        command = commands[0]
+        if path.name == "jarvis-widget.desktop":
+            if "Name=JARVIS Widget" not in lines:
+                return False
             try:
-                import os
-                appdata = os.environ.get("APPDATA")
-                return Path(appdata) / "Microsoft" / "Windows" / "Start Menu" / "Programs" / "Startup" / "jarvis-widget.cmd" if appdata else None
-            except Exception:
-                return None
-        return None
+                args = shlex.split(command)
+            except ValueError:
+                return False
+            if len(args) != 2:
+                # Unquoted paths with spaces are invalid XDG launchers.
+                return False
+            return Path(args[1]) == widget and Path(args[0]).name.startswith("python")
 
-    def status(self) -> AutostartStatus:
-        path = self.target_path()
-        supported = path is not None and self.platform in {"Linux", "Windows"}
-        return AutostartStatus(supported, bool(path and path.exists()), path, self.platform)
+        if "Name=JARVIS" not in lines:
+            return False
+        if command in {str(self.project_root / "jarvis_launcher.sh"), f'"{self.project_root / "jarvis_launcher.sh"}"'}:
+            return True
+        wrapper = Path.home() / ".local/bin/jarvis"
+        if command not in {str(wrapper), f'"{wrapper}"'} or not wrapper.is_file():
+            return False
+        lines = wrapper.read_text(encoding="utf-8").splitlines()
+        godot = self.project_root / "scripts" / "run_godot_ui.py"
+        return (
+            len(lines) == 2
+            and lines[0] == "#!/usr/bin/env bash"
+            and bool(re.fullmatch(r'exec "[^"\n]+" "' + re.escape(str(godot)) + r'" "\$@"', lines[1]))
+        )
 
-    def install(self) -> AutostartStatus:
-        path = self.target_path()
-        if path is None:
-            return AutostartStatus(False, False, None, self.platform, "unsupported_platform")
-        path.parent.mkdir(parents=True, exist_ok=True)
-        if self.platform == "Linux":
-            content = self._desktop_entry()
-        elif self.platform == "Windows":
-            content = self._windows_cmd()
-        else:
-            return AutostartStatus(False, False, path, self.platform, "unsupported_platform")
-        path.write_text(content, encoding="utf-8")
-        return self.status()
-
-    def remove(self) -> AutostartStatus:
-        path = self.target_path()
-        if path and path.exists():
-            path.unlink()
-        return self.status()
-
-    def _desktop_entry(self) -> str:
-        script = self.project_root / "scripts" / "run_jarvis_widget.py"
-        return "\n".join([
-            "[Desktop Entry]",
-            "Type=Application",
-            "Name=JARVIS Widget",
-            "Comment=Start JARVIS desktop widget",
-            f"Exec={self.python_executable} {script}",
-            "Terminal=false",
-            "X-GNOME-Autostart-enabled=true",
-            "Categories=Utility;Qt;",
-            "",
-        ])
-
-    def _windows_cmd(self) -> str:
-        script = self.project_root / "scripts" / "run_jarvis_widget.py"
-        return f'@echo off\r\nstart "JARVIS" "{self.python_executable}" "{script}"\r\n'
+    def status(self, *, remove: bool = False) -> dict:
+        entries = []
+        for path in self._paths():
+            if path.is_symlink():
+                entries.append({"path": str(path), "status": "unverified"})
+                continue
+            try:
+                content = path.read_text(encoding="utf-8-sig")
+                verified = self._belongs_to_checkout(path, content)
+                state = "verified" if verified else "unverified"
+                if verified and remove:
+                    path.unlink()
+                    state = "removed"
+                entries.append({"path": str(path), "status": state})
+            except FileNotFoundError:
+                continue
+            except (OSError, UnicodeError):
+                entries.append({"path": str(path), "status": "unverified"})
+        return {"platform": self.platform, "entries": entries}

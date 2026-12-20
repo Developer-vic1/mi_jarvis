@@ -248,7 +248,6 @@ func _render_appearance() -> void:
 func _render_general() -> void:
 	_add_group("CONFIGURACIÓN GENERAL")
 	_add_toggle("Iniciar JARVIS con el sistema", "start_with_system", bool(_settings.get("start_with_system", false)))
-	_add_toggle("Continuar activo en segundo plano al cerrar ventana", "continue_active_on_close", bool(_settings.get("continue_active_on_close", true)))
 	_add_toggle("Notificaciones de escritorio", "desktop_notifications", bool(_settings.get("desktop_notifications", true)))
 	_add_info("Ruta del proyecto", "Portable Local-First")
 	_add_info("Dispositivo GPU", "NVIDIA GeForce RTX 4060")

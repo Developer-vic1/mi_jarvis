@@ -27,13 +27,15 @@ class IntelligenceRouter:
     """
     Enrutador cognitivo de JARVIS. Evalúa las intenciones en orden de prioridad estricto,
     aplica compuertas semánticas de seguridad y despacha a módulos deterministas
-    antes de delegar en el LLM local.
+    para resolver solicitudes localmente.
     """
 
     def route(
         self,
         raw_text: str,
         has_pending_conversation: bool = False,
+        *,
+        nlp_result=None,
     ) -> IntelligenceRouteResult:
         """
         Analiza una entrada de usuario y decide la ruta óptima de procesamiento.
@@ -49,6 +51,15 @@ class IntelligenceRouter:
             )
 
         norm_text = self._normalize(text)
+
+        if self.is_negated(text):
+            return IntelligenceRouteResult(
+                route_type=RouteType.BLOCKED,
+                confidence=1.0,
+                direct_response="Entendido. No ejecutaré ninguna acción.",
+                reason="Negación explícita.",
+                raw_query=raw_text,
+            )
 
         # ── 1. Turno Conversacional Pendiente (Máxima Prioridad) ───────────────
         if has_pending_conversation:
@@ -106,40 +117,47 @@ class IntelligenceRouter:
                 raw_query=raw_text,
             )
 
-        # ── 6. Consultas Conversacionales y Explicativas Explícitas (LLM) ───────
+        # ── 6. Consultas Conversacionales y Explicativas Explícitas ───────
         if self._is_explicit_conversational_query(norm_text):
             return IntelligenceRouteResult(
                 route_type=RouteType.CONVERSATION,
                 confidence=0.90,
-                reason="Consulta explicativa o conversacional explícita dirigida a Local LLM.",
+                reason="Consulta explicativa sin respuesta local.",
                 raw_query=raw_text,
             )
 
         # ── 7. Herramientas, Acciones del Sistema y Plugins (NLP) ───────────────
-        nlp_res = analizar_nlp(text)
-        if nlp_res and nlp_res.intencion and nlp_res.confianza >= UMBRAL_EJECUCION_TOOL:
+        nlp_res = nlp_result if nlp_result is not None else analizar_nlp(text)
+        confidence = nlp_res.confianza / 100.0 if nlp_res else 0.0
+        if nlp_res and nlp_res.tiene_intencion and confidence >= UMBRAL_EJECUCION_TOOL:
             # COMPUERTAS SEMÁNTICAS DE ACCIÓN EN DOS FASES
             if not self._passes_semantic_gates(norm_text, nlp_res.intencion, nlp_res.entidades):
                 logger.warning(
                     "Compuerta semántica bloqueó intención '%s' para la consulta '%s'",
                     nlp_res.intencion, text
                 )
+                return IntelligenceRouteResult(
+                    route_type=RouteType.BLOCKED,
+                    confidence=confidence,
+                    reason="Acción bloqueada por la evaluación semántica.",
+                    raw_query=raw_text,
+                )
             else:
                 return IntelligenceRouteResult(
                     route_type=RouteType.TOOL,
-                    confidence=nlp_res.confianza,
+                    confidence=confidence,
                     intent=nlp_res.intencion,
                     entities=nlp_res.entidades,
-                    reason=f"Intención {nlp_res.intencion} validada por NLP con confianza {nlp_res.confianza:.2f}",
+                    reason=f"Intención {nlp_res.intencion} validada por NLP con confianza {confidence:.2f}",
                     raw_query=raw_text,
                 )
 
-        # ── 8. Razonamiento General y Conversación (Fallback a LLM) ────────────
-        if self._is_conversational_query(norm_text):
+        # ── 8. Consultas sin respuesta local ────────────
+        if not (nlp_res and nlp_res.intencion) and self._is_conversational_query(norm_text):
             return IntelligenceRouteResult(
                 route_type=RouteType.CONVERSATION,
                 confidence=0.80,
-                reason="Consulta de razonamiento general dirigida a Local LLM.",
+                reason="Consulta sin respuesta en el catálogo local.",
                 raw_query=raw_text,
             )
 
@@ -220,7 +238,7 @@ class IntelligenceRouter:
         return True
 
     def _is_explicit_conversational_query(self, norm_text: str) -> bool:
-        """Identifica consultas que explícitamente solicitan explicaciones o diálogo al LLM."""
+        """Identifica consultas que explícitamente solicitan explicaciones."""
         conversational_starters = [
             "que opinas", "explicame", "explica", "como funciona",
             "por que", "diferencia entre", "cual es el significado",
@@ -231,8 +249,16 @@ class IntelligenceRouter:
         return any(norm_text.startswith(s) or f" {s} " in f" {norm_text} " for s in conversational_starters)
 
     def _is_conversational_query(self, norm_text: str) -> bool:
-        """Heurística para identificar consultas dirigidas al LLM."""
+        """Heurística para identificar consultas generales."""
         return len(norm_text.split()) >= 4
+
+    def is_negated(self, text: str) -> bool:
+        """Bloquea negaciones explícitas antes de resolver acciones o parámetros."""
+        return bool(re.search(
+            r"\b(?:no|nunca|jamas|tampoco|evita|evitar|abstente)\b"
+            r"|\bsin\s+(?:abrir|cerrar|reiniciar|apagar|borrar|eliminar|ejecutar|hacer)\b",
+            self._normalize(text),
+        ))
 
     def _normalize(self, text: str) -> str:
         t = unicodedata.normalize("NFKD", text).encode("ASCII", "ignore").decode("utf-8")

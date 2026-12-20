@@ -241,17 +241,7 @@ class GestorConversacion:
 
     def es_confirmacion_afirmativa(self, texto: str) -> bool:
         """Evalúa de forma determinista y segura si el texto del usuario es afirmativo."""
-        txt = self._normalizar_texto(texto)
-        if not txt:
-            return False
-        if txt in FRASES_CONFIRMACION_AFIRMATIVA:
-            return True
-        for f in ["si ", "sí ", "claro ", "ok ", "por supuesto ", "vale "]:
-            if txt.startswith(f):
-                resto = txt[len(f):].strip()
-                if not any(neg in resto for neg in ["no ", "pero no", "cancela", "para"]):
-                    return True
-        return False
+        return self._normalizar_texto(texto) in FRASES_CONFIRMACION_AFIRMATIVA
 
     def es_confirmacion_negativa(self, texto: str) -> bool:
         """Evalúa si el texto del usuario es una cancelación o rechazo."""

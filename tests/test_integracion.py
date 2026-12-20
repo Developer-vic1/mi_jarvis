@@ -69,8 +69,7 @@ class TestFlujoCompleto:
         assert cerebro.estado == EstadoJarvis.REPOSO
 
         with patch("nucleo.cerebro.hablar"):
-            with patch("nucleo.cerebro.hablar_contexto"):
-                cerebro.procesar("jarvis")
+            cerebro.procesar("jarvis")
 
         assert cerebro.estado == EstadoJarvis.ESCUCHANDO
 
@@ -83,8 +82,7 @@ class TestFlujoCompleto:
         assert cerebro.estado == EstadoJarvis.ESCUCHANDO
 
         with patch("nucleo.cerebro.hablar"):
-            with patch("nucleo.cerebro.hablar_contexto"):
-                cerebro.procesar("descansa")
+            cerebro.procesar("descansa")
 
         assert cerebro.estado == EstadoJarvis.REPOSO
 

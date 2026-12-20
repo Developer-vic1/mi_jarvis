@@ -19,11 +19,6 @@ from typing import Optional
 
 import joblib
 import numpy as np
-from sklearn.linear_model import LogisticRegression
-from sklearn.metrics import precision_recall_fscore_support
-from sklearn.model_selection import train_test_split
-from sklearn.pipeline import make_pipeline
-from sklearn.preprocessing import StandardScaler
 
 from nucleo.audio.training.dataset import AudioSample, DatasetManager, ValidationStatus, utc_now
 from nucleo.audio.training.quality import CalibrationQualityAnalyzer
@@ -449,6 +444,10 @@ class PersonalizedWakeExperiment:
         features = extractor.extract_many(samples)
         X = np.vstack([feature.vector for feature in features])
         embedding_dim = int(X.shape[1]) if X.size else 0
+        from sklearn.linear_model import LogisticRegression
+        from sklearn.pipeline import make_pipeline
+        from sklearn.preprocessing import StandardScaler
+
         clf = make_pipeline(
             StandardScaler(),
             LogisticRegression(max_iter=1000, class_weight="balanced", random_state=self.random_state),
@@ -505,6 +504,8 @@ class PersonalizedWakeExperiment:
 
     def _split_indices(self, samples: list[AudioSample], y: np.ndarray, validation_ratio: float) -> tuple[np.ndarray, np.ndarray]:
         indices = np.arange(len(samples))
+        from sklearn.model_selection import train_test_split
+
         train_idx, val_idx = train_test_split(
             indices,
             test_size=validation_ratio,
@@ -533,6 +534,8 @@ class PersonalizedWakeExperiment:
         return base_metrics, combined_metrics
 
     def _binary_metrics(self, y_true, predictions, probabilities, samples, val_idx, features: list[WakeFeature]) -> dict:
+        from sklearn.metrics import precision_recall_fscore_support
+
         precision, recall, _f1, _support = precision_recall_fscore_support(y_true, predictions, average="binary", zero_division=0)
         tp = int(((predictions == 1) & (y_true == 1)).sum())
         fp = int(((predictions == 1) & (y_true == 0)).sum())

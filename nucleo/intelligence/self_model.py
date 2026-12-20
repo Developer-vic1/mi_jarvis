@@ -11,7 +11,6 @@ from typing import Dict, List, Optional, Tuple
 
 from nucleo.runtime.hardware_detector import hardware_detector
 from nucleo.runtime.resource_manager import resource_manager
-from nucleo.runtime.model_registry import model_registry
 
 logger = logging.getLogger("jarvis.intelligence.self_model")
 
@@ -30,7 +29,6 @@ class SelfModel:
         "Conocimiento general y geográfico offline.",
         "Gestión de archivos, carpetas y repositorios Git.",
         "Control de proyectos de desarrollo (Docker, Laravel, Flutter, Python).",
-        "Razonamiento y diálogo local asistido por LLM.",
     ]
 
     def is_self_query(self, text: str) -> bool:
@@ -56,11 +54,7 @@ class SelfModel:
 
         # 2. Modelo de Lenguaje
         if re.search(r"que\s+modelo|que\s+llm|modelo\s+de\s+lenguaje", t):
-            models = model_registry.list_models()
-            active = next((m for m in models if m["status"] == "RUNNING"), None)
-            if active:
-                return f"Actualmente estoy operando con el modelo local {active['model_id']} en formato {active['quantization']}, señor."
-            return "Mi motor cognitivo principal está configurado con Qwen3 4B cuantizado en Q4_K_M, ejecutándose en un proceso local aislado, señor."
+            return "Uso herramientas y conocimiento deterministas para interpretar las solicitudes, señor."
 
         # 3. Identidad
         if re.search(r"quien\s+eres|presentate|quien\s+te\s+creo", t):

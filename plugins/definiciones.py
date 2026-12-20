@@ -8,8 +8,6 @@ Fallback a wiktionary si la primera API falla.
 import logging
 from typing import Optional
 
-import requests  # type: ignore[import]
-
 import plugins
 
 logger = logging.getLogger("jarvis.definiciones")
@@ -29,6 +27,8 @@ def _buscar_dictionaryapi(palabra: str) -> Optional[str]:
     Returns:
         Definición encontrada o None.
     """
+    import requests
+
     try:
         resp = requests.get(
             API_URL.format(palabra=palabra.lower()),
@@ -67,6 +67,8 @@ def _buscar_wiktionary(palabra: str) -> Optional[str]:
     Returns:
         Definición encontrada o None.
     """
+    import requests
+
     try:
         resp = requests.get(
             API_WIKTIONARY.format(palabra=palabra.lower()),

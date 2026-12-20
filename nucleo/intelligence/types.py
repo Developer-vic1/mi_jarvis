@@ -17,7 +17,8 @@ class RouteType(str, Enum):
     SELF_QUERY = "SELF_QUERY"            # Introspección y estado real de JARVIS
     TOOL = "TOOL"                        # Acción, comando de sistema o plugin
     SOCIAL = "SOCIAL"                    # Saludos, cortesía e identidad
-    CONVERSATION = "CONVERSATION"        # Razonamiento y diálogo complejo vía LLM local
+    CONVERSATION = "CONVERSATION"        # Consulta explicativa sin respuesta local
+    BLOCKED = "BLOCKED"                  # Acción rechazada por las compuertas
     UNKNOWN = "UNKNOWN"                  # Entrada no clasificable
 
 

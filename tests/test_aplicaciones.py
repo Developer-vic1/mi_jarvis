@@ -15,6 +15,7 @@ from plugins.aplicaciones import GestorApps, construir_indice, AppEntry, _limpia
 
 
 class TestIndiceApps:
+    @pytest.mark.skipif(sys.platform != "linux", reason="Requiere aplicaciones .desktop de Linux")
     def test_construir_indice_no_vacio(self):
         apps = construir_indice()
         assert len(apps) > 0, "El índice de apps no debe estar vacío"

@@ -40,7 +40,7 @@ class ListenerVoz:
         """Solicita detener el listener."""
         self._stop_event.set()
         if self._thread and self._thread.is_alive():
-            self._thread.join(timeout=1.0)
+            self._thread.join(timeout=5.0)
         logger.info("Listener de voz detenido.")
 
     def _run(self, procesar: Callable[[str], object]) -> None:
@@ -59,7 +59,7 @@ class ListenerVoz:
                     if not sesion_activa():
                         self._stop_event.wait(0.05)
                         continue
-                texto = escuchar_microfono()
+                texto = escuchar_microfono() if legacy_stt else escuchar_microfono(stop_event=self._stop_event)
                 if self._stop_event.is_set():
                     break
                 if not texto:
@@ -73,7 +73,7 @@ class ListenerVoz:
                 procesar(texto)
             except Exception as e:
                 logger.error("Error en listener de voz: %s", e, exc_info=True)
-                bus.emitir(Eventos.ERROR, {"mensaje": f"Error en escucha: {e}"})
+                self._stop_event.wait(0.25)
 
 
 listener_voz = ListenerVoz()

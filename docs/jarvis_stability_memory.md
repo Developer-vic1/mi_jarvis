@@ -1,5 +1,8 @@
 # JARVIS Stability And Memory Notes
 
+Registro histórico anterior a la etapa de arranque manual. El estado actual se
+documenta en [la guía de operaciones](desarrollo/operaciones.md).
+
 ## Scope
 
 This block stops visual expansion work and hardens the resident Godot renderer,

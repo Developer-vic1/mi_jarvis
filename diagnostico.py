@@ -142,13 +142,11 @@ def check_ui() -> tuple[bool, str]:
 
 
 def check_autostart() -> tuple[bool, str]:
-    desktop_file = Path.home() / ".config" / "autostart" / "jarvis.desktop"
-    if desktop_file.exists():
-        content = desktop_file.read_text(encoding="utf-8")
-        if "jarvis_launcher.sh" in content:
-            return True, str(desktop_file)
-        return False, f"El archivo {desktop_file} no apunta a jarvis_launcher.sh"
-    return False, f"Entrada autostart no encontrada en {desktop_file}"
+    from nucleo.ui.autostart import AutostartManager
+    entries = AutostartManager().status()["entries"]
+    if entries:
+        return False, ", ".join(f"{entry['path']} ({entry['status']})" for entry in entries)
+    return True, "No se encontraron entradas de los instaladores anteriores."
 
 
 def check_single_instance() -> tuple[bool, str]:
