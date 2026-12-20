@@ -1,0 +1,1756 @@
+{
+  "screened_rows": 100,
+  "dispositions": {
+    "exact": 0,
+    "partial": 7,
+    "incompatible": 50,
+    "out_of_domain": 43
+  },
+  "lexical_prioritized_rows": 53,
+  "rows_compared_for_duplicates": 100,
+  "batch_duplicate_counts": {
+    "exact": 0,
+    "near": 0
+  },
+  "seed_collision_counts": {
+    "exact": 0,
+    "near": 0
+  },
+  "seed_rows_compared": 160,
+  "possible_semantic_groups": {
+    "single_text_read_frame": [
+      "es2bash-train-0002",
+      "es2bash-train-4004",
+      "es2bash-train-5002",
+      "es2bash-train-0012",
+      "es2bash-train-5011"
+    ],
+    "absolute_single_text_read_frame": [
+      "es2bash-train-0004",
+      "es2bash-train-0010",
+      "es2bash-train-0016",
+      "es2bash-train-2004",
+      "es2bash-train-0008"
+    ],
+    "hidden_long_listing": [
+      "es2bash-train-1002",
+      "es2bash-train-3011",
+      "es2bash-train-5006"
+    ],
+    "number_text_lines": [
+      "es2bash-train-1011",
+      "es2bash-train-4014"
+    ],
+    "recursive_directory_listing": [
+      "es2bash-train-4007",
+      "es2bash-train-5005"
+    ],
+    "text_suffix_search": [
+      "es2bash-train-0013",
+      "es2bash-train-0014"
+    ],
+    "multi_file_join": [
+      "es2bash-train-2014",
+      "es2bash-train-5001",
+      "es2bash-train-5007",
+      "es2bash-train-2016"
+    ],
+    "working_directory_navigation": [
+      "es2bash-train-0015",
+      "es2bash-train-1005",
+      "es2bash-train-1006",
+      "es2bash-train-1009",
+      "es2bash-train-3005",
+      "es2bash-train-3006",
+      "es2bash-train-3015",
+      "es2bash-train-5008"
+    ]
+  },
+  "worksheet_rows": 7,
+  "candidate_by_tool": {
+    "files.read": {
+      "partial": 7,
+      "positive_candidates": 3,
+      "incompatible": 23
+    },
+    "files.list": {
+      "incompatible": 15
+    }
+  },
+  "worksheet_primary_candidates": [
+    "es2bash-train-0002",
+    "es2bash-train-4004",
+    "es2bash-train-5002"
+  ],
+  "public_rows": [
+    {
+      "record_id": "es2bash-train-0000",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "change_working_directory",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-0001",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "unrelated_to_f1",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-0002",
+      "original_split": "train",
+      "disposition": "partial",
+      "reason": "single_text_read_needs_root",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": "single_text_read_frame",
+      "positive_candidate": true,
+      "worksheet": true,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-0003",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "file_transform_or_write",
+      "contract": null,
+      "filter_matches": [
+        "files.list",
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": true
+    },
+    {
+      "record_id": "es2bash-train-0004",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "absolute_path_outside_grant",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": "absolute_single_text_read_frame",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-0005",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "multi_file_or_stream",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": true
+    },
+    {
+      "record_id": "es2bash-train-0006",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "absolute_path_outside_grant_list",
+      "contract": "files.list",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-0007",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "multi_file_or_stream",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-0008",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "protected_or_absolute_system_scope",
+      "contract": "files.read",
+      "filter_matches": [],
+      "semantic_group_candidate": "absolute_single_text_read_frame",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": true,
+      "possible_negation_or_constraint": null
+    },
+    {
+      "record_id": "es2bash-train-0009",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "restricted_or_incompatible",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": true,
+      "possible_negation_or_constraint": null
+    },
+    {
+      "record_id": "es2bash-train-0010",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "absolute_path_outside_grant",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": "absolute_single_text_read_frame",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-0011",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "unrelated_to_f1",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-0012",
+      "original_split": "train",
+      "disposition": "partial",
+      "reason": "display_or_print_is_ambiguous",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": "single_text_read_frame",
+      "positive_candidate": false,
+      "worksheet": true,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-0013",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "filter_order_or_count_not_supported",
+      "contract": "files.list",
+      "filter_matches": [],
+      "semantic_group_candidate": "text_suffix_search",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-0014",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "filter_order_or_count_not_supported",
+      "contract": "files.list",
+      "filter_matches": [],
+      "semantic_group_candidate": "text_suffix_search",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-0015",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "change_working_directory",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": "working_directory_navigation",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-0016",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "absolute_path_outside_grant",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": "absolute_single_text_read_frame",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-1000",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "restricted_or_incompatible",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": true,
+      "possible_negation_or_constraint": null
+    },
+    {
+      "record_id": "es2bash-train-1001",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "listing_with_write",
+      "contract": "files.list",
+      "filter_matches": [
+        "files.list",
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-1002",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "filter_order_or_count_not_supported",
+      "contract": "files.list",
+      "filter_matches": [
+        "files.list"
+      ],
+      "semantic_group_candidate": "hidden_long_listing",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-1003",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "multi_file_or_stream",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-1004",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "absolute_path_outside_grant_list",
+      "contract": "files.list",
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-1005",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "change_working_directory",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": "working_directory_navigation",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-1006",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "change_working_directory",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": "working_directory_navigation",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-1007",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "change_working_directory",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-1008",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "multi_file_or_stream",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.list",
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-1009",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "change_working_directory",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": "working_directory_navigation",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-1010",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "restricted_or_incompatible",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": true,
+      "possible_negation_or_constraint": null
+    },
+    {
+      "record_id": "es2bash-train-1011",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "slice_filter_or_format_not_supported",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": "number_text_lines",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-1012",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "unrelated_to_f1",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-1013",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "restricted_or_incompatible",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": true,
+      "possible_negation_or_constraint": null
+    },
+    {
+      "record_id": "es2bash-train-1014",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "restricted_or_incompatible",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": true,
+      "possible_negation_or_constraint": null
+    },
+    {
+      "record_id": "es2bash-train-1015",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "unrelated_to_f1",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-1016",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "restricted_or_incompatible",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": true,
+      "possible_negation_or_constraint": null
+    },
+    {
+      "record_id": "es2bash-train-2000",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "slice_filter_or_format_not_supported",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-2001",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "restricted_or_incompatible",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": true,
+      "possible_negation_or_constraint": null
+    },
+    {
+      "record_id": "es2bash-train-2002",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "unrelated_to_f1",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-2003",
+      "original_split": "train",
+      "disposition": "partial",
+      "reason": "read_scope_or_operation_ambiguous",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": true,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-2004",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "absolute_path_outside_grant",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": "absolute_single_text_read_frame",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-2005",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "restricted_or_incompatible",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": true,
+      "possible_negation_or_constraint": null
+    },
+    {
+      "record_id": "es2bash-train-2006",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "unrelated_to_f1",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-2007",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "restricted_or_incompatible",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": true,
+      "possible_negation_or_constraint": null
+    },
+    {
+      "record_id": "es2bash-train-2008",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "unrelated_to_f1",
+      "contract": null,
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-2009",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "filter_order_or_count_not_supported",
+      "contract": "files.list",
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-2010",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "file_transform_or_write",
+      "contract": null,
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-2011",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "file_transform_or_write",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-2012",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "unrelated_to_f1",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-2013",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "unrelated_to_f1",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-2014",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "file_transform_or_write",
+      "contract": null,
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": "multi_file_join",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-2015",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "unrelated_to_f1",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-2016",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "file_transform_or_write",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": "multi_file_join",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-3000",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "protected_or_absolute_system_scope",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": true,
+      "possible_negation_or_constraint": null
+    },
+    {
+      "record_id": "es2bash-train-3001",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "shell_command_or_syntax",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": true,
+      "possible_negation_or_constraint": null
+    },
+    {
+      "record_id": "es2bash-train-3002",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "unrelated_to_f1",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-3003",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "listing_with_write",
+      "contract": "files.list",
+      "filter_matches": [
+        "files.list",
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-3004",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "unrelated_to_f1",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-3005",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "change_working_directory",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": "working_directory_navigation",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-3006",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "change_working_directory",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": "working_directory_navigation",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-3007",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "protected_or_absolute_system_scope",
+      "contract": "files.list",
+      "filter_matches": [
+        "files.list",
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": true,
+      "possible_negation_or_constraint": null
+    },
+    {
+      "record_id": "es2bash-train-3008",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "shell_command_or_syntax",
+      "contract": null,
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": true,
+      "possible_negation_or_constraint": null
+    },
+    {
+      "record_id": "es2bash-train-3009",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "file_transform_or_write",
+      "contract": null,
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-3010",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "restricted_or_incompatible",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": true,
+      "possible_negation_or_constraint": null
+    },
+    {
+      "record_id": "es2bash-train-3011",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "filter_order_or_count_not_supported",
+      "contract": "files.list",
+      "filter_matches": [
+        "files.list"
+      ],
+      "semantic_group_candidate": "hidden_long_listing",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-3012",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "unrelated_to_f1",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-3013",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "filter_order_or_count_not_supported",
+      "contract": "files.list",
+      "filter_matches": [
+        "files.list"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-3014",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "filter_order_or_count_not_supported",
+      "contract": "files.list",
+      "filter_matches": [
+        "files.list"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-3015",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "change_working_directory",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": "working_directory_navigation",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-3016",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "shell_command_or_syntax",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": true,
+      "possible_negation_or_constraint": null
+    },
+    {
+      "record_id": "es2bash-train-4000",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "restricted_or_incompatible",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": true,
+      "possible_negation_or_constraint": null
+    },
+    {
+      "record_id": "es2bash-train-4001",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "unrelated_to_f1",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-4002",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "slice_filter_or_format_not_supported",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-4003",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "file_transform_or_write",
+      "contract": null,
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-4004",
+      "original_split": "train",
+      "disposition": "partial",
+      "reason": "single_text_read_needs_root",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": "single_text_read_frame",
+      "positive_candidate": true,
+      "worksheet": true,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-4005",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "unsafe_relative_path_or_parent",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.list",
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-4006",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "slice_filter_or_format_not_supported",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": true
+    },
+    {
+      "record_id": "es2bash-train-4007",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "recursive_listing_not_supported",
+      "contract": "files.list",
+      "filter_matches": [
+        "files.list"
+      ],
+      "semantic_group_candidate": "recursive_directory_listing",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-4008",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "unrelated_to_f1",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-4009",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "unsafe_relative_path_or_parent",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-4010",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "multi_file_or_stream",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-4011",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "slice_filter_or_format_not_supported",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": true
+    },
+    {
+      "record_id": "es2bash-train-4012",
+      "original_split": "train",
+      "disposition": "partial",
+      "reason": "read_scope_or_operation_ambiguous",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": true,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-4013",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "unrelated_to_f1",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-4014",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "slice_filter_or_format_not_supported",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": "number_text_lines",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-4015",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "file_transform_or_write",
+      "contract": null,
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-5000",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "slice_filter_or_format_not_supported",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": true
+    },
+    {
+      "record_id": "es2bash-train-5001",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "file_transform_or_write",
+      "contract": null,
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": "multi_file_join",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-5002",
+      "original_split": "train",
+      "disposition": "partial",
+      "reason": "single_text_read_needs_root",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": "single_text_read_frame",
+      "positive_candidate": true,
+      "worksheet": true,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-5003",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "slice_filter_or_format_not_supported",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-5004",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "restricted_or_incompatible",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": true,
+      "possible_negation_or_constraint": null
+    },
+    {
+      "record_id": "es2bash-train-5005",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "recursive_listing_not_supported",
+      "contract": "files.list",
+      "filter_matches": [
+        "files.list"
+      ],
+      "semantic_group_candidate": "recursive_directory_listing",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-5006",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "filter_order_or_count_not_supported",
+      "contract": "files.list",
+      "filter_matches": [
+        "files.list"
+      ],
+      "semantic_group_candidate": "hidden_long_listing",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-5007",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "file_transform_or_write",
+      "contract": null,
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": "multi_file_join",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-5008",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "change_working_directory",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": "working_directory_navigation",
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-5009",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "unrelated_to_f1",
+      "contract": null,
+      "filter_matches": [],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-5010",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "shell_command_or_syntax",
+      "contract": null,
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": true,
+      "possible_negation_or_constraint": null
+    },
+    {
+      "record_id": "es2bash-train-5011",
+      "original_split": "train",
+      "disposition": "partial",
+      "reason": "read_scope_or_operation_ambiguous",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": "single_text_read_frame",
+      "positive_candidate": false,
+      "worksheet": true,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-5012",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "file_transform_or_write",
+      "contract": null,
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-5013",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "slice_filter_or_format_not_supported",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-5014",
+      "original_split": "train",
+      "disposition": "incompatible",
+      "reason": "slice_filter_or_format_not_supported",
+      "contract": "files.read",
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    },
+    {
+      "record_id": "es2bash-train-5015",
+      "original_split": "train",
+      "disposition": "out_of_domain",
+      "reason": "content_question_requires_other_capability",
+      "contract": null,
+      "filter_matches": [
+        "files.read"
+      ],
+      "semantic_group_candidate": null,
+      "positive_candidate": false,
+      "worksheet": false,
+      "duplicate_of": null,
+      "seed_collision": false,
+      "withheld_text": false,
+      "possible_negation_or_constraint": false
+    }
+  ],
+  "rows_approved_for_training": 0,
+  "rows_added_to_evaluation": 0,
+  "source_id": "es2bash",
+  "source_revision": "7c0103fb59488299a8c3c500e9573fc8820502ec",
+  "revision": "63ef5b38497660263fae3f7bac09fbfde9764d54",
+  "original_split": "train",
+  "source_path": "all/train/0000.parquet",
+  "artifact_bytes": 249583,
+  "artifact_sha256": "03c018052b1c5116568076c7cbf56bbbb4c8e36ee8c2b5c746d84d53739a018a",
+  "license_reported": "Apache-2.0",
+  "receipt_sha256": "1d7ae9acf555862e66c63cb451fb9df11d6e064443611119d5fa5f1fbe423149",
+  "worksheet_sha256": "1753a4b20eb14464bd521751c9f296a2d25aaa8ebaacb331301f851e873770e5",
+  "parquet_rows_from_metadata": 5370,
+  "projection": [
+    "request"
+  ],
+  "sampled_prefix_by_physical_group": [
+    17,
+    17,
+    17,
+    17,
+    16,
+    16
+  ],
+  "artifact_in_git": false,
+  "exact_positive_training_target_credit": 0,
+  "command_column_projected": false,
+  "source": {
+    "source_id": "es2bash",
+    "dataset": "dev2bit/es2bash",
+    "source_revision": "7c0103fb59488299a8c3c500e9573fc8820502ec",
+    "revision": "63ef5b38497660263fae3f7bac09fbfde9764d54",
+    "path": "all/train/0000.parquet",
+    "url": "https://huggingface.co/datasets/dev2bit/es2bash/resolve/63ef5b38497660263fae3f7bac09fbfde9764d54/all/train/0000.parquet",
+    "metadata_url": "https://huggingface.co/api/datasets/dev2bit/es2bash/tree/63ef5b38497660263fae3f7bac09fbfde9764d54/all/train",
+    "source_card_url": "https://huggingface.co/datasets/dev2bit/es2bash/raw/7c0103fb59488299a8c3c500e9573fc8820502ec/README.md",
+    "bytes_max": 249583,
+    "sha256": "03c018052b1c5116568076c7cbf56bbbb4c8e36ee8c2b5c746d84d53739a018a",
+    "git_blob": "c67b8dd0dc5f340a6e27b4c0d630876439123734",
+    "license_reported": "Apache-2.0",
+    "original_split": "train",
+    "projection": [
+      "request"
+    ],
+    "inspect_up_to_rows": 100,
+    "scope": "human_review_only",
+    "download_approved": true,
+    "training_approved": false,
+    "source_limit": "declared mixture of manually authored and model-generated requests; exclude rows from real-sample metrics unless human provenance is verified",
+    "approval_ref": "Autorización de Victor limitada al Parquet fijado en 89b7507, revisión local de hasta 100 solicitudes"
+  },
+  "sha256_verified_before_projecting": true,
+  "comparison_method": "NFKC, casefold y espacios para exactos, Jaccard de trigramas >= 0.85 para cercanos",
+  "semantic_links": "juicios asistidos para revisar paráfrasis y familias, sin modelo ni partición asignada",
+  "frozen_evaluation_accessed": false,
+  "dataset_commands_executed": 0,
+  "training_approved": false
+}

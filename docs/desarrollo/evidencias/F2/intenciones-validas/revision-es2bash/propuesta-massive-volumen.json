@@ -1,0 +1,47 @@
+{
+  "source_id": "massive_es",
+  "locale": "es-ES",
+  "source_revision": "c3c255de64263536129348a165e680d0798c90b3",
+  "source_url": "https://huggingface.co/datasets/AmazonScience/massive/resolve/c3c255de64263536129348a165e680d0798c90b3/es-ES/train-00000-of-00001.parquet",
+  "metadata_url": "https://huggingface.co/api/datasets/AmazonScience/massive/tree/c3c255de64263536129348a165e680d0798c90b3/es-ES",
+  "license": "CC-BY-4.0",
+  "license_url": "https://creativecommons.org/licenses/by/4.0/",
+  "attribution": "Amazon Science, MASSIVE, FitzGerald et al.",
+  "origin": "Parquet train A1 ya adquirido y hash previamente verificado",
+  "artifact": {
+    "path": "es-ES/train-00000-of-00001.parquet",
+    "bytes": 786173,
+    "sha256": "d36c8a8e94abcf1c796609ccd0dba8d14c19988167ad829412baeca1b97ecb64",
+    "published_count": 11514
+  },
+  "expected_new_download_bytes": 0,
+  "acquisition_required": false,
+  "original_split": "train",
+  "scope_approved": false,
+  "training_approved": false,
+  "new_rows_projected_for_volume": 0,
+  "method": "Identificar las etiquetas del esquema fijado por metadatos y escanear solo id, intent, locale y partition. Proyectar en la revisión local hasta 100 utterances coincidentes, con máximo de 25 por etiqueta y orden estable por id. Leer annot_utt solo de esas posiciones si hace falta validar spans. Detener ante discrepancia de hash, tipo o partición.",
+  "intent_review": {
+    "audio_volume_up": "Cambio relativo no compatible con F1, salvo que el texto fije inequívocamente el nivel final como entero de 0 a 100.",
+    "audio_volume_down": "Cambio relativo no compatible con F1, salvo que el texto fije inequívocamente el nivel final como entero de 0 a 100.",
+    "audio_volume_mute": "Candidato para audio.set_mute solo si distingue silenciar o reactivar la salida local de pausar o detener reproducción. Proponer muted booleano según texto.",
+    "audio_volume_other": "Leer volumen/silencio puede corresponder a audio.get. Fijar un nivel absoluto puede corresponder a audio.set_volume. Las peticiones ambiguas quedan pendientes."
+  },
+  "gates": [
+    "Solicitar autorización de revisión dirigida dentro del dominio, independiente del permiso A1 para OOS.",
+    "Confirmar salida local predeterminada y no proponer adaptadores ni autorizaciones.",
+    "Deduplicar por id, texto y familias. Si una fila coincide con la cola A1 OOS, ponerla en conflicto de revisión y no contarla dos veces.",
+    "Conservar train del origen y destino unassigned. Excluir validation/test y el conjunto independiente.",
+    "Conservar atribución y limitar la publicación a estadísticas. Requiere decisión humana por fila y permiso de entrenamiento aparte."
+  ],
+  "previous_observation_from_existing_a1_review": {
+    "rows_sampled_from_train": 300,
+    "deduplicated_upstream_volume_labels": {
+      "audio_volume_up": 5,
+      "audio_volume_down": 2,
+      "audio_volume_mute": 5,
+      "audio_volume_other": 1
+    },
+    "approved_positive_rows": 0
+  }
+}

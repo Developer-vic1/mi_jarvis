@@ -1,11 +1,11 @@
 {
   "schema_version": 1,
-  "state": "mango_authorized_local_review_completed",
+  "state": "es2bash_authorized_local_review_completed",
   "base_f2_reference": "6e95bd9797b0c21bc399e006a8c6126c8e0250db",
   "branch_base": "4d76ce05c615a414634708274c70c3b33300ec66",
   "target_real_in_domain": 1250,
-  "new_corpus_bytes_downloaded": 116640,
-  "new_records_examined": 100,
+  "new_corpus_bytes_downloaded": 366223,
+  "new_records_examined": 200,
   "in_domain_records_approved": 0,
   "sources": [
     {
@@ -27,9 +27,9 @@
         "request",
         "command"
       ],
-      "evaluation_disposition": "candidate_review_only_provenance_pending",
+      "evaluation_disposition": "reviewed_train_only_unassigned_mixed_origin_no_exact_contract_matches",
       "reason": "El CSV fuente conserva su blob Git. La conversión Parquet tiene SHA-256 publicado. La mezcla de autoría asistida y humana sigue sin procedencia verificable por fila.",
-      "proposed_artifact": {
+      "authorized_artifact": {
         "source_id": "es2bash",
         "dataset": "dev2bit/es2bash",
         "source_revision": "7c0103fb59488299a8c3c500e9573fc8820502ec",
@@ -48,9 +48,33 @@
         ],
         "inspect_up_to_rows": 100,
         "scope": "human_review_only",
-        "download_approved": false,
+        "download_approved": true,
         "training_approved": false,
-        "source_limit": "declared mixture of manually authored and model-generated requests; exclude rows from real-sample metrics unless human provenance is verified"
+        "source_limit": "declared mixture of manually authored and model-generated requests; exclude rows from real-sample metrics unless human provenance is verified",
+        "approval_ref": "Autorización de Victor limitada al Parquet fijado en 89b7507, revisión local de hasta 100 solicitudes"
+      },
+      "verified_counts": {
+        "train_metadata_rows": 5370,
+        "validation_local": null,
+        "test_local": null
+      },
+      "local_review": {
+        "screened_rows": 100,
+        "dispositions": {
+          "exact": 0,
+          "partial": 7,
+          "incompatible": 50,
+          "out_of_domain": 43
+        },
+        "worksheet_rows": 7,
+        "worksheet_primary_candidates": [
+          "es2bash-train-0002",
+          "es2bash-train-4004",
+          "es2bash-train-5002"
+        ],
+        "rows_approved_for_training": 0,
+        "rows_added_to_evaluation": 0,
+        "manifest": "revision-es2bash/manifiesto-es2bash.json"
       }
     },
     {
@@ -126,7 +150,8 @@
         "audio_volume_mute": 5,
         "audio_volume_other": 1
       },
-      "reason": "El lote A1 original sigue condicionado para OOS. El prefijo no contiene positivos aprobados de volumen o silencio. No se amplió la inspección del archivo."
+      "reason": "El lote A1 original sigue condicionado para OOS. El prefijo no contiene positivos aprobados de volumen o silencio. No se amplió la inspección del archivo.",
+      "next_review_proposal": "revision-es2bash/propuesta-massive-volumen.json"
     },
     {
       "source_id": "agentnet",

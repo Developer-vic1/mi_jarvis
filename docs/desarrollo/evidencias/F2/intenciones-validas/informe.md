@@ -1,6 +1,6 @@
 # Investigación de intenciones válidas para F2-E
 
-La [revisión posterior de MangoNLTBash](revision-mango/informe.md) documenta el único archivo autorizado y sus 100 filas inspeccionadas. Este informe conserva el punto de partida anterior a la adquisición.
+La [revisión posterior de MangoNLTBash](revision-mango/informe.md) documenta el primer archivo autorizado y sus 100 filas inspeccionadas. La [revisión dirigida de es2bash](revision-es2bash/informe.md) documenta el segundo lote y la propuesta de MASSIVE para volumen. Este informe conserva el punto de partida anterior a la adquisición.
 
 La rama `feature/nlu-in-domain-data` salió de `feature/nlu-own-model` en `4d76ce0`, descendiente de la referencia `6e95bd9`. Se consultaron las seis fuentes y se contrastaron con los 19 contratos F1. El trabajo de esta rama se limita a procedencia, metadatos y un plan de revisión. **Se adquirieron 0 bytes de corpus adicionales, se aprobaron 0 registros dentro del dominio y no hay corpus positivo listo para entrenar.** Se mantienen la meta de 1.250 ejemplos genuinos y las 160 semillas pendientes, sin usar los borradores sintéticos para completar la cuota.
 

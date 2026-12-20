@@ -26,6 +26,9 @@ def main() -> int:
     mango = work.add_parser("review-mango", help="Revisa hasta 100 instrucciones del Parquet Mango fijado")
     mango.add_argument("--root", type=Path, required=True)
     mango.add_argument("--receipt", required=True)
+    es2bash = work.add_parser("review-es2bash", help="Revisa solo las solicitudes autorizadas del Parquet es2bash")
+    es2bash.add_argument("--root", type=Path, required=True)
+    es2bash.add_argument("--receipt", required=True)
     for command in (prepare_oos, record_oos):
         command.add_argument("--root", type=Path, required=True)
         command.add_argument("--receipt", required=True)
@@ -62,6 +65,11 @@ def main() -> int:
             output = prepare_sheet(args.root, args.receipt)
         elif args.command == "review-mango":
             from .mango_review import prepare_review
+
+            output, sheet = prepare_review(args.root, args.receipt)
+            output["local_review_sheet"] = sheet.name
+        elif args.command == "review-es2bash":
+            from .es2bash_review import prepare_review
 
             output, sheet = prepare_review(args.root, args.receipt)
             output["local_review_sheet"] = sheet.name
