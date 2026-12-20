@@ -1,0 +1,61 @@
+{
+  "fase": "F2-E",
+  "estado": "BLOQUEADA",
+  "rama": "feature/nlu-own-model",
+  "candidato_verificado": "099684e88baa8dfc5636a5741ab358392f8aec8a",
+  "base_revision_previa": "75aeff8",
+  "base_f1": "081a055",
+  "suite_candidata": {
+    "tests": 769,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 4,
+    "passed": 765,
+    "seconds": 72.106
+  },
+  "suite_seguridad": {
+    "tests": 90,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 90,
+    "seconds": 5.906
+  },
+  "pruebas_f2": 48,
+  "aceptacion_criterios_calidad": "confirmados_por_Victor",
+  "criterios": "ml/experiments/f2/evaluation-policy.v1.json",
+  "matriz_estados": {
+    "APROBADA": 10,
+    "BLOQUEADA": 1,
+    "PARCIAL": 14,
+    "PENDIENTE": 3
+  },
+  "holdout_congelado": false,
+  "lotes_autorizados_para_entrenar": 0,
+  "modelos_entrenados": 0,
+  "efectos_reales_del_laboratorio": 0,
+  "A1": {
+    "descargado_bytes": 786173,
+    "filas_abiertas_para_revision": 300,
+    "filas_unicas": 293,
+    "filas_aprobadas_para_entrenar": 0,
+    "uso": "revision_exclusivamente"
+  },
+  "semillas": {
+    "borradores": 160,
+    "revisiones_humanas_independientes": 0,
+    "filas_aprobadas_para_entrenar": 0
+  },
+  "F1_W": "BLOQUEADA",
+  "pendientes_win": [
+    "F1-27",
+    "F1-28",
+    "F1-32"
+  ],
+  "kali": "PENDIENTE",
+  "limites": [
+    "Se conserva el fallo histórico SEC05 en el informe de interoperabilidad anterior. La nueva comprobación sobre los mismos fixtures pasa con el contrato F0.",
+    "La suite del candidato tiene cuatro omisiones heredadas: OpenWakeWord diferido y tres escenarios Linux.",
+    "La aprobación de entrenamiento y revisión humana del lote derivado sigue pendiente."
+  ]
+}

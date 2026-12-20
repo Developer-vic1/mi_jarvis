@@ -20,6 +20,14 @@ De las 293 filas únicas, 280 quedaron fuera de la taxonomía F1, 7 describieron
 
 PyArrow **26.0.1** funcionó en Python **3.14.11**, Windows AMD64, dentro de la venv F2-E. Verifiqué los **29.757.743 bytes** de la rueda contra SHA-256 492dc499097968e51cac46e03e0054c68dd3c5f39d75098343f5ad05ec79f7df. La instalación usó la rueda local con `--no-index --no-deps`. El Python global y el entorno del candidato estable no recibieron paquetes. El Parquet y la rueda quedan fuera de Git. [Ruedas oficiales de PyArrow](https://pypi.org/project/pyarrow/26.0.1/)
 
+Para reproducir la instalación, use Python 3.14 AMD64 y la rueda ya verificada. Configure `PYTHONPATH` con el catálogo local del commit fijado para el segundo comando.
+
+```powershell
+python -m venv "<venv-f2>"
+& "<venv-f2>/Scripts/python.exe" -m pip --isolated install --no-index --no-deps --require-hashes --find-links "<ruedas>" -r ml/experiments/f2/requirements-a1-win-cp314.txt
+& "<venv-f2>/Scripts/python.exe" -m ml.experiments.f2 inspect-a1 --root "<learning>" --receipt approval-a1-review-v1.json
+```
+
 Se revisaron las 160 semillas sintéticas. El borrador incluye 35 propuestas de clase de herramienta y 38 menciones con offsets verificables. Los 30 textos sin etiquetas conservan ese rol y las 30 propuestas de tareas conservan su referencia al catálogo. Las 160 quedan pendientes de revisión humana, sin asignación a splits y con cero filas habilitadas para entrenamiento. [Borrador por registro](semillas-propuestas.v1.jsonl) · [Recuentos y huellas](semillas-resumen.json)
 
 ## Evaluación y siguiente decisión
@@ -27,6 +35,8 @@ Se revisaron las 160 semillas sintéticas. El borrador incluye 35 propuestas de 
 Los umbrales confirmados quedan versionados. El control de cobertura conserva 10 grupos independientes por intención en validación, 15 en prueba y 50 grupos fuera de dominio en prueba. Ningún holdout quedó congelado porque todavía no existe un corpus apto.
 
 B1 y B2 tienen comprobaciones numéricas con fixtures. B3 tiene preparación de vocabulario y BIO a partir de train y una arquitectura BiGRU de inicialización propia preparada para PyTorch. Torch no está instalado. No se verificó forward/backward, CUDA ni rendimiento neuronal. Para la unión con el catálogo, SEC04 devuelve NO_CONTEXT cuando no existe solicitud y SEC05 devuelve EXPIRED una vez, invalida la confirmación y después devuelve NO_CONTEXT. El caso histórico y su evidencia se conservan. La regresión nueva usa el contrato F0 actual y prueba cero efectos.
+
+La suite del candidato `099684e` produjo **765 aprobadas, 4 omitidas y 0 fallos**. Las 48 pruebas F2 pasaron. La ejecución focalizada F2/F0 dio 90 aprobadas. Las omisiones son las cuatro ya documentadas, tres de Linux y OpenWakeWord diferido. [JUnit completo](windows.junit.xml) · [JUnit F2 y F0](f2-f0-seguridad.junit.xml)
 
 El siguiente permiso pedido para A1 se limita a **hasta 280 candidatos OOS de las 300 filas revisadas**, tras revisión humana, exclusión de duplicados y manifiesto de datos definitivo. El conjunto propuesto no contiene ejemplos con los que entrenar herramientas F1 como clases positivas. Se requiere un corpus local anotado, con autorización separada, para completar B1, B2 y B3 y medir aceptación. F1-27, F1-28, F1-32 y Kali permanecen pendientes.
 
