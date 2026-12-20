@@ -1,0 +1,112 @@
+{
+  "schema_version": 1,
+  "state": "metadata_review_only",
+  "base_f2_reference": "6e95bd9797b0c21bc399e006a8c6126c8e0250db",
+  "branch_base": "4d76ce05c615a414634708274c70c3b33300ec66",
+  "target_real_in_domain": 1250,
+  "new_corpus_bytes_downloaded": 0,
+  "new_records_examined": 0,
+  "in_domain_records_approved": 0,
+  "sources": [
+    {
+      "source_id": "es2bash",
+      "url": "https://huggingface.co/datasets/dev2bit/es2bash",
+      "revision": "7c0103fb59488299a8c3c500e9573fc8820502ec",
+      "declared_license": "Apache-2.0",
+      "file": "all.csv",
+      "bytes": 642334,
+      "git_blob": "7a365de4cec65d5b81ab370a96b7d4b3a260e166",
+      "sha256": null,
+      "published_counts": {"train": 5370, "validation": 597, "test": 664},
+      "count_precision": "train approximate, published via dataset card",
+      "fields": ["request", "command"],
+      "evaluation_disposition": "hold",
+      "reason": "Mezcla declarada de texto generado por modelos y solicitudes manuales. Sin procedencia por fila verificada, conteo certificado de origen humano ni SHA-256 publicado del artefacto original."
+    },
+    {
+      "source_id": "mango_nlt_bash",
+      "url": "https://huggingface.co/datasets/jrodriiguezg/MangoNLTBash",
+      "revision": "d803e380a73c0d0187f6ecbf17190eb18277c380",
+      "declared_license": "Apache-2.0",
+      "file": "MangoNLTbash.jsonl",
+      "bytes": 257965,
+      "git_blob": "ce212ac1537e60f2d1cadf824740a9aec3a903eb",
+      "sha256": null,
+      "published_counts": {"train": 2450},
+      "fields": ["instruction", "cmd"],
+      "evaluation_disposition": "candidate_review_only",
+      "reason": "Procedencia de cada frase sin acreditar en la ficha. La conversión Parquet tiene revisión y huella públicas para un lote pequeño de inspección.",
+      "proposed_artifact": {
+        "file": "default/train/0000.parquet",
+        "revision": "2a813cb1ed55c9e5b0e6c41232885454e2a964a3",
+        "url": "https://huggingface.co/datasets/jrodriiguezg/MangoNLTBash/resolve/2a813cb1ed55c9e5b0e6c41232885454e2a964a3/default/train/0000.parquet",
+        "bytes_max": 116640,
+        "sha256": "b4d6949a35f309ced9d2772618c489d20273bf82561720b2e60baaa3db42bf55",
+        "inspect_up_to_rows": 100,
+        "columns_allowed": ["instruction"],
+        "original_split": "train",
+        "approval": "pending",
+        "training_allowed": false
+      }
+    },
+    {
+      "source_id": "massive_es",
+      "url": "https://huggingface.co/datasets/AmazonScience/massive",
+      "revision": "c3c255de64263536129348a165e680d0798c90b3",
+      "declared_license": "CC-BY-4.0",
+      "file": "es-ES/train-00000-of-00001.parquet",
+      "bytes": 786173,
+      "sha256": "d36c8a8e94abcf1c796609ccd0dba8d14c19988167ad829412baeca1b97ecb64",
+      "published_counts": {"train": 11514, "validation": 2033, "test": 2974},
+      "fields_reviewed": ["id", "locale", "partition", "intent", "utt", "annot_utt"],
+      "evaluation_disposition": "existing_a1_review_only_for_positive_use",
+      "previously_inspected_train_prefix": 300,
+      "volume_counts_deduplicated_within_previous_review": {
+        "audio_volume_up": 5,
+        "audio_volume_down": 2,
+        "audio_volume_mute": 5,
+        "audio_volume_other": 1
+      },
+      "reason": "El lote A1 original sigue condicionado para OOS. El prefijo no contiene positivos aprobados de volumen o silencio. No se amplió la inspección del archivo."
+    },
+    {
+      "source_id": "agentnet",
+      "url": "https://huggingface.co/datasets/xlangai/AgentNet",
+      "revision": "d76ee50a63fad81cfdbe576416757d7c2091ed50",
+      "declared_license": "MIT",
+      "metadata_file": "meta_data_merged.jsonl",
+      "bytes": 18840344,
+      "sha256": "9bb101e8373cd8cd1316f29d53c938b378f96aae1f09776a32bcc27454a0184d",
+      "language": "en",
+      "evaluation_disposition": "metadata_reference_only",
+      "reason": "El fichero de metadatos supera el límite de 16 MiB del importador. Haría falta un extracto oficial autorizado sin imágenes, trazas, instrucciones de ejecución ni datos personales. No se adquirió contenido multimedia ni metadatos de filas."
+    },
+    {
+      "source_id": "nl2bash",
+      "url": "https://github.com/TellinaTool/nl2bash",
+      "revision": "d6b9f5bdff45621d190134e31ab63b7bf7002190",
+      "declared_repo_license": "GPL-3.0",
+      "declared_data_bash_license": "MIT",
+      "subset": "data/bash",
+      "file": "data/bash/all.nl",
+      "bytes": 1032340,
+      "git_blob": "b9bf2b8c87834e1e3c290ece5284b31c3616eaa9",
+      "sha256": null,
+      "language": "en",
+      "evaluation_disposition": "reference_only",
+      "reason": "Corpus de descripciones en inglés con pares de comandos y procedencia de varios sitios. Revisar derechos asociados y no mezclar sus splits ni atribuir datos traducidos como lenguaje humano español."
+    },
+    {
+      "source_id": "tldr_pages",
+      "url": "https://github.com/tldr-pages/tldr",
+      "revision": "71af1ff7c6c17a5772814ad16de9275c2111805d",
+      "declared_pages_license": "CC-BY-4.0",
+      "declared_other_files_license": "MIT para los archivos especificados en LICENSE.md",
+      "subset": "pages.es",
+      "git_tree": "fd78c78528bbfffed20c448e0a4671611caa7b94",
+      "sha256": null,
+      "evaluation_disposition": "reference_only",
+      "reason": "Documentación de uso, no solicitudes humanas ni corpus de entrenamiento. Solo vocabulario e información de referencia para revisión."
+    }
+  ]
+}

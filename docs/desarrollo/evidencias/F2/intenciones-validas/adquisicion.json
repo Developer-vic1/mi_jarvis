@@ -1,0 +1,65 @@
+{
+  "schema_version": 1,
+  "approved_downloads": 0,
+  "additional_corpus_bytes": 0,
+  "imported_rows": 0,
+  "rows_accepted": 0,
+  "rows_rejected": 0,
+  "seed_rows_pending_review": 160,
+  "a1_oos_candidates_pending_review": 279,
+  "real_in_domain_target": 1250,
+  "synthetic_counted_toward_target": 0,
+  "proposal": {
+    "source_id": "mango_nlt_bash",
+    "file": "default/train/0000.parquet",
+    "revision": "2a813cb1ed55c9e5b0e6c41232885454e2a964a3",
+    "url": "https://huggingface.co/datasets/jrodriiguezg/MangoNLTBash/resolve/2a813cb1ed55c9e5b0e6c41232885454e2a964a3/default/train/0000.parquet",
+    "bytes_max": 116640,
+    "sha256": "b4d6949a35f309ced9d2772618c489d20273bf82561720b2e60baaa3db42bf55",
+    "inspect_up_to_rows": 100,
+    "columns_allowed": [
+      "instruction"
+    ],
+    "original_split": "train",
+    "approval": "pending",
+    "training_allowed": false
+  },
+  "row_manifest_required_fields": {
+    "identity": [
+      "record_id",
+      "source_record_id",
+      "source_id",
+      "revision",
+      "artifact_sha256",
+      "license",
+      "locale"
+    ],
+    "linguistic": [
+      "text",
+      "original_intent",
+      "proposed_canonical_intent",
+      "slots_with_original_offsets_and_values",
+      "semantic_group_id"
+    ],
+    "partition": [
+      "original_split",
+      "destination_split"
+    ],
+    "review": [
+      "risk",
+      "human_review_status",
+      "reviewer_ref",
+      "decision_reason",
+      "provenance_method",
+      "action_authorized_false"
+    ]
+  },
+  "partitioning": {
+    "reuse_source_splits": true,
+    "test_and_validation_excluded_from_training": true,
+    "train_source_rows_excluded_from_independent_benchmarks": true,
+    "dedup_before_assignment": "exact,near_and_semantic_group_review",
+    "cutoffs": "10 independent validation groups and 15 independent test groups per supported intent; 50 OOS test groups",
+    "freeze_before_final_training": true
+  }
+}
