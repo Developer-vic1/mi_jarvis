@@ -3,9 +3,13 @@
 from __future__ import annotations
 
 from collections import defaultdict
+import json
+from pathlib import Path
 from time import perf_counter
 
 from .contracts import OOS
+
+POLICY_PATH = Path(__file__).with_name("evaluation-policy.v1.json")
 
 
 def coverage(rows, labels):
@@ -14,6 +18,23 @@ def coverage(rows, labels):
         if row.role in {"labeled", "evaluation"}:
             groups[row.intent].add(row.group_id)
     return {name: len(groups[name]) for name in sorted(set(labels) | {OOS})}
+
+
+def require_experiment_coverage(validation, holdout, labels):
+    """Enforce the predeclared group minima without fitting or predicting on holdout rows."""
+    if validation.name != "validation" or holdout.name != "test":
+        raise ValueError("incorrect_evaluation_splits")
+    policy = json.loads(POLICY_PATH.read_text(encoding="utf-8"))["minimum_independent_groups"]
+    classes = set(labels) - {OOS}
+    if not classes:
+        raise ValueError("empty_evaluation_taxonomy")
+    val = coverage(validation.records, classes)
+    test = coverage(holdout.records, classes)
+    if (min(val[label] for label in classes) < policy["validation_per_intent"]
+            or min(test[label] for label in classes) < policy["test_per_intent"]
+            or test[OOS] < policy["test_out_of_scope"]):
+        raise ValueError("insufficient_independent_evaluation_groups")
+    return {"validation": val, "test": test}
 
 
 def _prf(tp, fp, fn):

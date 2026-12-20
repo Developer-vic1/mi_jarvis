@@ -6,7 +6,8 @@ from ml.experiments.f2.artifacts import pack_linear, unpack_linear
 from ml.experiments.f2.baselines import fit_linear, fit_vectors
 from ml.experiments.f2.contracts import OOS
 from ml.experiments.f2.corpus import ApprovedSplit, DatasetRow
-from ml.experiments.f2.evaluation import measure, retrieval_metrics
+from ml.experiments.f2.evaluation import measure, require_experiment_coverage, retrieval_metrics
+from ml.experiments.f2.neural import UNK, prepare_neural_input
 from ml.experiments.f2.rules import baseline
 from ml.experiments.f2.taxonomy import DRAFT_MAPPING, draft_mappings, mappings
 
@@ -66,3 +67,22 @@ def test_f2_17_f2_18_normalization_and_frozen_relevance():
     scores = retrieval_metrics([["irrelevante", "b"], []], [{"b"}, set()])
     assert scores == {"recall_at_5": 1.0, "mrr": .5, "judged_queries": 1, "no_result_queries": 1,
                       "no_result_false_response_rate": 0.0}
+
+
+def test_f2_10_f2_19_b3_vocabulary_is_train_only_and_tiny_holdout_cannot_pass():
+    from dataclasses import replace
+
+    train = fake_rows("train", ["alfa", "beta", "gamma"])
+    validation = fake_rows("validation", ["valúnico", "valcaso", "válido"])
+    annotated = replace(train.records[0], text="abre lápiz azul",
+                        slots=(("app_id", 5, 15, "text", "lápiz azul"),))
+    net = prepare_neural_input(replace(train, records=(annotated, *train.records[1:])), validation)
+    assert "valúnico" not in net.vocabulary
+    result = net.encode(annotated)
+    assert result.spans == ((0, 4), (5, 10), (11, 15))
+    assert result.tags == (0, net.bio["B-app_id"], net.bio["I-app_id"])
+    assert net.encode(validation.records[0]).ids[-1] == UNK
+    with pytest.raises(ValueError, match="b3_slot_not_aligned_or_truncated"):
+        net.encode(replace(annotated, slots=(("app_id", 6, 15, "text", "ápiz azul"),)))
+    with pytest.raises(ValueError, match="insufficient_independent_evaluation_groups"):
+        require_experiment_coverage(validation, fake_rows("test", ["tuno", "tdos", "ttres"]), {"apps.open", "git.log"})

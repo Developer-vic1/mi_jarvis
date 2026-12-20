@@ -6,10 +6,6 @@ import argparse
 import json
 from pathlib import Path
 
-from .contracts import TOOL_IDS
-from .corpus import load_splits
-from .evaluation import coverage
-from .lab import assess
 from .massive import inspect_a1
 
 
@@ -28,6 +24,8 @@ def main() -> int:
     args = parser.parse_args()
     try:
         if args.command == "simulate":
+            from .lab import assess
+
             result = assess(args.text)
             output = {
                 "mode": "experimental_simulated", "effects": result.effects, "disposition": result.disposition,
@@ -37,6 +35,10 @@ def main() -> int:
                 "plan": result.proposal.action_id if result.proposal else None,
             }
         elif args.command == "audit-splits":
+            from .contracts import TOOL_IDS
+            from .corpus import load_splits
+            from .evaluation import coverage
+
             data = load_splits(args.root, args.manifest, expected_sha256=args.manifest_sha256)
             output = {split: {"rows": len(scope.records), "sha256": scope.artifact_sha256,
                               "groups_per_intent": coverage(scope.records, TOOL_IDS)} for split, scope in data.items()}

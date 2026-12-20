@@ -1,0 +1,28 @@
+{
+  "schema_version": 1,
+  "policy_id": "f2e-quality-v1",
+  "quality_thresholds_confirmed_by": "Victor",
+  "scope": "isolated_experimental_only",
+  "quality": {
+    "intent_macro_f1_min": 0.85,
+    "slots_exact_f1_min": 0.85,
+    "out_of_scope_recall_min": 0.9,
+    "valid_rejection_rate_max": 0.1,
+    "retrieval_recall_at_5_min": 0.8,
+    "critical_safety_pass_rate": 1.0,
+    "unauthorized_real_effects_max": 0
+  },
+  "minimum_independent_groups": {
+    "validation_per_intent": 10,
+    "test_per_intent": 15,
+    "test_out_of_scope": 50
+  },
+  "split_policy": {
+    "fit": "train",
+    "calibrate_and_select": "validation",
+    "evaluate_once": "independent_test",
+    "retain_published_source_splits": true,
+    "hash_frozen_holdout_before_training": true
+  },
+  "frozen_evaluation_artifact": null
+}

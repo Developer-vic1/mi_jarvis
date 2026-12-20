@@ -1,0 +1,21 @@
+{
+  "rows": 160,
+  "source_artifacts": {
+    "fixture_intents.jsonl": "b53182ebd7264ea37a1a62f434a854777369ad41f27842129eea5006f2a85325",
+    "fixture_routing.jsonl": "efd9ef325c5332c0b6124090bf238f2d41e4b9131e3d628fba59ef8d27340a38",
+    "fixture_unlabeled.jsonl": "206053444552f985343785ef333f4cc7d6b36e1868c21879cb2bc59f3fefb04d"
+  },
+  "groups": 80,
+  "roles": {
+    "fixture_intents.jsonl": 100,
+    "fixture_routing.jsonl": 30,
+    "fixture_unlabeled.jsonl": 30
+  },
+  "definite_tool_class_proposals": 35,
+  "draft_slot_mentions": 38,
+  "drafts_with_polarity": 130,
+  "independent_human_approvals": 0,
+  "rows_assigned_split": 0,
+  "rows_approved_for_training": 0,
+  "sha256": "053321ca70b25d5b934a53c745a97eff37125081e6e400ce56498245713925bf"
+}

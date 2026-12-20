@@ -1,5 +1,7 @@
 # F2-E · Núcleo de lenguaje propio
 
+La [revisión de A1](evidencias/F2/revision-a1/informe.md) actualiza el preflight de este documento. Incluye la adquisición aprobada, la instalación de PyArrow en una venv propia y los criterios que Victor confirmó.
+
 El laboratorio vive en `ml/experiments/f2` y se lanza de forma explícita. El proceso normal de JARVIS conserva su cerebro determinista, Godot Neural Core y los permisos de F0/F1. F1-W permanece bloqueada por F1-27, F1-28 y F1-32. El entorno Kali sigue pendiente.
 
 ## Base y límites
