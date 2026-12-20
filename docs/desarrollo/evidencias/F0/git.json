@@ -1,0 +1,11 @@
+{
+  "original_checkout": "feature/data-catalog-hybrid",
+  "original_tree_clean": true,
+  "base": "01b7f2eb3044189649247daa0683fb50c07ff43e",
+  "neural": "563443389417cb982f9c11c4d994434bea3d5194",
+  "data": "468bfdc2080a3d96abea14e7d6856d288c961bab",
+  "main": "f10a4554a8d98762994d2f145117c411edfd3ed1",
+  "stabilization": "af5d8a821b93f8e3bb08fab39ecc30005091e60d",
+  "integration": null,
+  "strategy": "separate worktrees, no integration"
+}

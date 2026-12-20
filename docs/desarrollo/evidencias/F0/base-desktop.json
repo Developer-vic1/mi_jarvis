@@ -1,0 +1,25 @@
+{
+  "checkout": "base",
+  "port_free_before": true,
+  "scope": "real microphone, Python socket/DNS guard, no speech",
+  "window_count": 1,
+  "window_title": "JARVIS (DEBUG)",
+  "client_size": [
+    780,
+    700
+  ],
+  "backend_launcher_pid": 47784,
+  "godot_pid": 37080,
+  "ready_ms": 3207,
+  "ipc_healthy": true,
+  "physical_opens_before_interaction": 1,
+  "close_via_native_window": true,
+  "backend_exit_code": 0,
+  "close_ms": 1782,
+  "descendants_exited": true,
+  "port_free_after": true,
+  "opens": 1,
+  "closes": 1,
+  "remote_requests_denied": 0,
+  "greeting_lines": 0
+}

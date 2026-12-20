@@ -1,0 +1,133 @@
+{
+  "confidence_cases": [
+    {
+      "input": 0,
+      "route": "UNKNOWN",
+      "output": 0.3
+    },
+    {
+      "input": 0.75,
+      "route": "UNKNOWN",
+      "output": 0.3
+    },
+    {
+      "input": 1,
+      "route": "UNKNOWN",
+      "output": 0.3
+    },
+    {
+      "input": 74.99,
+      "route": "UNKNOWN",
+      "output": 0.3
+    },
+    {
+      "input": 75,
+      "route": "TOOL",
+      "output": 0.75
+    },
+    {
+      "input": 100,
+      "route": "TOOL",
+      "output": 1.0
+    },
+    {
+      "input": 101,
+      "route": "TOOL",
+      "output": 1.01
+    },
+    {
+      "input": -1,
+      "route": "UNKNOWN",
+      "output": 0.3
+    },
+    {
+      "input": "nan",
+      "route": "UNKNOWN",
+      "output": 0.3
+    },
+    {
+      "input": "inf",
+      "route": "TOOL",
+      "output": "inf"
+    },
+    {
+      "input": null,
+      "exception": "TypeError"
+    }
+  ],
+  "conversation": {
+    "expired_state": "NO_CONTEXT",
+    "expired_confirmed": false,
+    "concurrent_generic_results": [
+      "CONFIRMED",
+      "NO_CONTEXT"
+    ],
+    "sequential_generic_result": "NO_CONTEXT",
+    "confirmation_context_fields": [
+      "conversation_id",
+      "turn_id",
+      "pending_question",
+      "question_type",
+      "expected_response",
+      "created_at",
+      "expires_at",
+      "origin_intent",
+      "origin_entities",
+      "pending_action",
+      "missing_param",
+      "choices",
+      "attempt_count",
+      "max_attempts"
+    ]
+  },
+  "capability_spy": {
+    "dispatch": {
+      "status": "ok",
+      "reason": "accepted",
+      "launcher_calls": 1
+    },
+    "failed": {
+      "status": "failed",
+      "reason": "simulated",
+      "launcher_calls": 1
+    },
+    "timeout": {
+      "status": "failed",
+      "reason": "simulated",
+      "launcher_calls": 1
+    },
+    "unknown": {
+      "status": "failed",
+      "reason": "capability_not_found"
+    }
+  },
+  "redaction": {
+    "synthetic_marker_in_log": true,
+    "log_captured": true,
+    "marker_recorded_in_evidence": false
+  },
+  "negation_routes": {
+    "shutdown_negative": "BLOCKED",
+    "restart_negative": "BLOCKED",
+    "negative_confirmation": "BLOCKED",
+    "negation_ambiguous": "BLOCKED"
+  },
+  "ood_and_multiple": {
+    "ood": "UNKNOWN",
+    "multiple": "TOOL"
+  },
+  "providers": {
+    "generalist_import_matches": [],
+    "generalist_requirements_matches": [],
+    "text_exit": 0,
+    "text_replies": 1,
+    "local_calculation_observed": true,
+    "silent_before_prompt": true
+  },
+  "gitignore_canaries": {
+    "logs/f0-canary.log": false,
+    ".env": false,
+    "datos/f0-canary.json": false,
+    "modelos/canary.onnx": true
+  }
+}

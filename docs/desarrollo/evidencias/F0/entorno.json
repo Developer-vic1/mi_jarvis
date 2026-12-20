@@ -1,0 +1,32 @@
+{
+  "fecha": "2026-12-20T00:40:44-04:00",
+  "windows": {
+    "edition": "Home",
+    "release": "26H2",
+    "build": "26300.10251",
+    "desktop": "sesión interactiva nativa",
+    "machine": "HP OMEN de trabajo",
+    "admin": false
+  },
+  "linux": {
+    "status": "pendiente_según_decisión_del_usuario",
+    "desktop_gui_tested": false
+  },
+  "python_regression": "3.14.11",
+  "python_physical": "3.13.18",
+  "pyaudio_physical": "0.2.14",
+  "godot": "4.6.3.stable.official.7d41c59c4",
+  "packages_regression": {
+    "pytest": "9.2.0",
+    "psutil": "7.2.2",
+    "PySide6": "6.12.1",
+    "PyQt6": null,
+    "SpeechRecognition": "3.18.0",
+    "openwakeword": null
+  },
+  "qt_regression": "offscreen",
+  "desktop_renderer": "OpenGL Compatibility",
+  "authorization": "Solicitud de F0 y confirmación del usuario para captura silenciosa local en Windows con red bloqueada",
+  "network_guard": "Auditoría CPython para socket y DNS no loopback, sin cambios de firewall del sistema",
+  "fixture_storage": "directorios temporales independientes, sin acceso a memoria personal"
+}

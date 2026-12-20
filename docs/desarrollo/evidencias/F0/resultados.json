@@ -1,0 +1,121 @@
+{
+  "fase": "F0",
+  "estado": "BLOQUEADA",
+  "fase_siguiente": "PENDIENTE",
+  "aceptacion": null,
+  "rama_evidencia": "fix/core-safety",
+  "commits_probados": {
+    "original_checkout": "feature/data-catalog-hybrid",
+    "original_tree_clean": true,
+    "base": "01b7f2eb3044189649247daa0683fb50c07ff43e",
+    "neural": "563443389417cb982f9c11c4d994434bea3d5194",
+    "data": "468bfdc2080a3d96abea14e7d6856d288c961bab",
+    "main": "f10a4554a8d98762994d2f145117c411edfd3ed1",
+    "stabilization": "af5d8a821b93f8e3bb08fab39ecc30005091e60d",
+    "integration": null,
+    "strategy": "separate worktrees, no integration"
+  },
+  "obligatorias": {
+    "APROBADA": 2,
+    "PENDIENTE": 5,
+    "FALLIDA": 15
+  },
+  "exits": {
+    "base": {
+      "checkout": "base",
+      "import_exit": 0,
+      "collect_exit": 0,
+      "pytest_exit": 0
+    },
+    "neural": {
+      "checkout": "neural",
+      "import_exit": 0,
+      "collect_exit": 0,
+      "pytest_exit": 0
+    },
+    "focused": {
+      "base": 0,
+      "neural": 0
+    }
+  },
+  "suite": {
+    "base-windows": {
+      "tests": "622",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "5",
+      "time": "66.100",
+      "passed": 617,
+      "skipped_cases": [
+        {
+          "id": "tests.audio.test_wake_word::test_discover_openwakeword_base_model_real_installation",
+          "reason": "could not import 'openwakeword': No module named 'openwakeword'"
+        },
+        {
+          "id": "tests.test_aplicaciones.TestIndiceApps::test_construir_indice_no_vacio",
+          "reason": "Requiere aplicaciones .desktop de Linux"
+        },
+        {
+          "id": "tests.test_final_producto::test_single_instance_segunda_invocacion_activa_existente",
+          "reason": "Requiere sockets Unix"
+        },
+        {
+          "id": "tests.test_final_producto::test_nucleo_visual_estados_minimos_si_hay_display",
+          "reason": "could not import 'gi': No module named 'gi'"
+        },
+        {
+          "id": "tests.ui.test_settings_window::test_settings_window_100_cycles_stress_test",
+          "reason": "Godot binary no disponible en /usr/local/bin/godot"
+        }
+      ]
+    },
+    "neural-windows": {
+      "tests": "632",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "4",
+      "time": "72.095",
+      "passed": 628,
+      "skipped_cases": [
+        {
+          "id": "tests.audio.test_wake_word::test_discover_openwakeword_base_model_real_installation",
+          "reason": "could not import 'openwakeword': No module named 'openwakeword'"
+        },
+        {
+          "id": "tests.test_aplicaciones.TestIndiceApps::test_construir_indice_no_vacio",
+          "reason": "Requiere aplicaciones .desktop de Linux"
+        },
+        {
+          "id": "tests.test_final_producto::test_single_instance_segunda_invocacion_activa_existente",
+          "reason": "Requiere sockets Unix"
+        },
+        {
+          "id": "tests.test_final_producto::test_nucleo_visual_estados_minimos_si_hay_display",
+          "reason": "could not import 'gi': No module named 'gi'"
+        }
+      ]
+    },
+    "base-targeted": {
+      "tests": "67",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "11.921",
+      "passed": 67,
+      "skipped_cases": []
+    },
+    "neural-targeted": {
+      "tests": "10",
+      "failures": "0",
+      "errors": "0",
+      "skipped": "0",
+      "time": "4.848",
+      "passed": 10,
+      "skipped_cases": []
+    }
+  },
+  "pruebas_opcionales_acordadas": [],
+  "entradas_autostart_retiradas": 0,
+  "descargas_corpus": 0,
+  "fases_adicionales_ejecutadas": []
+}
