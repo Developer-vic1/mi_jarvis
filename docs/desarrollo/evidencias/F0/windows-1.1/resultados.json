@@ -1,0 +1,143 @@
+{
+  "fase": "F0-W",
+  "estado_windows": "APROBADA_CONDICIONAL_WINDOWS",
+  "estado_definitivo": "PENDIENTE_KALI",
+  "aprobacion_F0_W": {
+    "decision": "Acepto F0-W condicionalmente y autorizo iniciar F1-W",
+    "commit": "99214dc7f81cafd3e3b8f6c9b3d9e77a47b57236",
+    "fuente": "respuesta explícita de Victor en la revisión F0-W"
+  },
+  "fase_siguiente": "F1-W_AUTORIZADA",
+  "rama": "fix/core-safety",
+  "commit": "99214dc7f81cafd3e3b8f6c9b3d9e77a47b57236",
+  "develop": "01b7f2eb3044189649247daa0683fb50c07ff43e",
+  "base_reportada": "de1f7fd",
+  "evidencia_previa": "ecf1762",
+  "fecha": "2026-12-20T02:05:26-04:00",
+  "windows": {
+    "edicion": "11 Home",
+    "build": "26300.10251",
+    "admin": false,
+    "interactivo": true
+  },
+  "suite": {
+    "tests": 675,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 4,
+    "passed": 671
+  },
+  "segundos": 58.989,
+  "salidas": {
+    "commit": "99214dc7f81cafd3e3b8f6c9b3d9e77a47b57236",
+    "import_exit": 0,
+    "collect_exit": 0,
+    "pytest_exit": 0
+  },
+  "casos_comunes": {
+    "F0-03": [
+      "test_f0_03_exact_shutdown_confirmation"
+    ],
+    "F0-04": [
+      "test_f0_04_replacement_requires_new_confirmation"
+    ],
+    "F0-05": [
+      "test_f0_05_cancellation_revokes_exact_token"
+    ],
+    "F0-06": [
+      "test_f0_06_negative_commands_do_not_dispatch[no apagues el sistema]",
+      "test_f0_06_negative_commands_do_not_dispatch[no reinicies el sistema]",
+      "test_f0_06_negative_commands_do_not_dispatch[no confirmo]",
+      "test_f0_06_ambiguous_negation_requests_clarification"
+    ],
+    "F0-07": [
+      "test_f0_07_late_yes_does_not_restore_a_denied_operation"
+    ],
+    "F0-08": [
+      "test_f0_08_expired_confirmation_is_distinct"
+    ],
+    "F0-09": [
+      "test_f0_09_confirmation_bound_to_actor_and_session"
+    ],
+    "F0-10": [
+      "test_f0_10_tool_args_and_target_are_bound[tool-LINUX_REINICIAR]",
+      "test_f0_10_tool_args_and_target_are_bound[args-value1]",
+      "test_f0_10_tool_args_and_target_are_bound[target-other-fixture]"
+    ],
+    "F0-11": [
+      "test_f0_11_concurrent_and_replayed_decisions_are_consumed_once",
+      "test_f0_11_effect_boundary_refuses_to_reuse_authorization"
+    ],
+    "F0-12": [
+      "test_f0_12_router_and_fallback_require_same_policy",
+      "test_f0_12_multiturn_revalidates_after_filling_a_slot"
+    ],
+    "F0-13": [
+      "test_f0_13_missing_ipc_actor_denies_effects",
+      "test_f0_13_invalid_ipc_arguments[agent_decide-payload0]",
+      "test_f0_13_invalid_ipc_arguments[agent_decide-payload1]",
+      "test_f0_13_invalid_ipc_arguments[invoke_capability-payload2]"
+    ],
+    "F0-14": [
+      "test_f0_14_invalid_confidence_abstains[-1]",
+      "test_f0_14_invalid_confidence_abstains[101]",
+      "test_f0_14_invalid_confidence_abstains[None]",
+      "test_f0_14_invalid_confidence_abstains[nan]",
+      "test_f0_14_invalid_confidence_abstains[inf]",
+      "test_f0_14_invalid_confidence_abstains[True]",
+      "test_f0_14_invalid_confidence_abstains[100]",
+      "test_f0_14_invalid_confidence_abstains[100000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000000]",
+      "test_f0_14_percentage_source_and_threshold[74.99-UNKNOWN-None]",
+      "test_f0_14_percentage_source_and_threshold[75-TOOL-0.75]",
+      "test_f0_14_percentage_source_and_threshold[100-TOOL-1]"
+    ],
+    "F0-15": [
+      "test_f0_15_ambiguous_or_out_of_domain_does_not_dispatch[apaga el sistema y reinicia el equipo]",
+      "test_f0_15_ambiguous_or_out_of_domain_does_not_dispatch[qu\\xe9 pasar\\xeda si reinicias el equipo]",
+      "test_f0_15_ambiguous_or_out_of_domain_does_not_dispatch[zuntrix nebulosa ficci\\xf3n]"
+    ],
+    "F0-16": [
+      "test_f0_16_dispatch_and_verified_result_are_distinct[True-None-True-succeeded]",
+      "test_f0_16_dispatch_and_verified_result_are_distinct[False-None-True-failed]",
+      "test_f0_16_dispatch_and_verified_result_are_distinct[None-None-True-accepted]",
+      "test_f0_16_dispatch_and_verified_result_are_distinct[None-error3-True-timeout]",
+      "test_f0_16_dispatch_and_verified_result_are_distinct[None-error4-True-failed]",
+      "test_f0_16_dispatch_and_verified_result_are_distinct[None-None-False-denied]"
+    ],
+    "F0-17": [
+      "test_f0_17_ipc_uses_public_events_and_redacts_local_records"
+    ]
+  },
+  "omisiones": [
+    {
+      "case": "test_discover_openwakeword_base_model_real_installation",
+      "motivo": "could not import 'openwakeword': No module named 'openwakeword'",
+      "alcance": "F4 voz; diferimiento autorizado antes de la regresión del candidato"
+    },
+    {
+      "case": "test_construir_indice_no_vacio",
+      "motivo": "Requiere aplicaciones .desktop de Linux",
+      "alcance": "Kali; índice XDG de aplicaciones .desktop"
+    },
+    {
+      "case": "test_single_instance_segunda_invocacion_activa_existente",
+      "motivo": "Requiere sockets Unix",
+      "alcance": "Kali; socket AF_UNIX de GTK legado"
+    },
+    {
+      "case": "test_nucleo_visual_estados_minimos_si_hay_display",
+      "motivo": "could not import 'gi': No module named 'gi'",
+      "alcance": "Kali; GTK/PyGObject legado en escritorio"
+    }
+  ],
+  "aprobados_comun_y_windows": 22,
+  "pendientes_kali": [
+    "F0-02",
+    "F0-18",
+    "F0-19",
+    "F0-20",
+    "F0-21",
+    "F0-22"
+  ],
+  "integracion_develop": null
+}

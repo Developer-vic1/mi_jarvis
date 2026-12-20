@@ -1,0 +1,40 @@
+{
+  "checkout": "base",
+  "port_free_before": true,
+  "scope": "native close with inert pending effect",
+  "window_count": 1,
+  "window_title": "JARVIS (DEBUG)",
+  "client_size": [
+    560,
+    680
+  ],
+  "backend_launcher_pid": 8404,
+  "godot_pid": 4996,
+  "ready_ms": 1745,
+  "ipc_healthy": true,
+  "physical_opens_before_interaction": 0,
+  "pending_before_close": true,
+  "second_launch_exit_code": 0,
+  "second_launch_detected_existing": true,
+  "primary_window_retained": true,
+  "close_via_native_window": true,
+  "backend_exit_code": 0,
+  "close_ms": 1552,
+  "descendants_exited": true,
+  "port_free_after": true,
+  "observations": [
+    {
+      "event": "confirmation_pending",
+      "effect_count": 0
+    },
+    {
+      "event": "closed_session",
+      "session_active": false,
+      "prior_request_status": "denied",
+      "effect_count": 0
+    }
+  ],
+  "remote_requests_denied": 0,
+  "greeting_lines": 0,
+  "commit": "99214dc7f81cafd3e3b8f6c9b3d9e77a47b57236"
+}

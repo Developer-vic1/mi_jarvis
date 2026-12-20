@@ -1,0 +1,8 @@
+{
+  "provider_import_matches": 0,
+  "provider_dependency_matches": 0,
+  "versioned_model_weights": false,
+  "text_exit": 0,
+  "silent_initial_prompt": true,
+  "local_math": true
+}
