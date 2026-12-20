@@ -1,0 +1,305 @@
+# Borradores sintéticos asistidos. Cada línea requiere revisión humana.
+[apps.list]
+Enumera las aplicaciones del catálogo autorizado.
+Quiero ver el inventario local de aplicaciones.
+Dime qué programas están disponibles en JARVIS.
+¿Qué aplicaciones figuran en el catálogo de este equipo?
+Filtra el inventario de aplicaciones por editor.
+Muestra la lista de programas instalados que reconoce el asistente.
+Consulta el catálogo de aplicaciones disponibles.
+Enséñame las entradas habilitadas del inventario de programas.
+¿Cuáles son los nombres que acepta el iniciador de aplicaciones?
+Busca cuaderno en el catálogo, sin abrirlo.
+Lista las opciones de aplicaciones para una sesión nueva.
+Dame los identificadores de las aplicaciones registradas.
+¿Hay algún editor entre los programas registrados?
+Revisa qué programas aparecen en el inventario local.
+Presenta las aplicaciones que figuran como disponibles.
+[apps.open]
+Abre el editor azul del inventario.
+Inicia el cuaderno naranja registrado.
+Lanza la aplicación editor azul.
+Quiero empezar a trabajar en el cuaderno naranja.
+Ejecuta la apertura del editor azul.
+Pon en marcha el cuaderno naranja.
+Arranca el editor azul para tomar apuntes.
+Abre una instancia del cuaderno naranja.
+Inicia el programa editor azul desde el catálogo.
+Quiero abrir cuaderno naranja ahora.
+Ponme el editor azul en marcha.
+Despliega cuaderno naranja como una aplicación nueva.
+Inicia una sesión del editor azul.
+Abre cuaderno naranja para comenzar el ejercicio.
+Arranca la aplicación que aparece como editor azul.
+[system.info]
+Dime el porcentaje de uso de CPU.
+Consulta cuánta memoria RAM está disponible.
+¿Cuántos bytes quedan en el disco del sistema?
+Indica el nombre y la versión del sistema operativo.
+Muestra cuántos procesos registra el sistema.
+Necesito saber la carga del procesador.
+Comprueba la RAM libre y la capacidad total.
+Consulta el espacio disponible del almacenamiento local.
+¿Cuál es la edición de Windows de este equipo?
+Dame el resumen de CPU y memoria.
+Lee el total de procesos activos.
+Dime cuánto almacenamiento está en uso.
+Devuelve las métricas de memoria, disco y CPU.
+Identifica la versión del sistema operativo instalado.
+Quiero una medición actual del procesador y el disco.
+[files.list]
+Enumera los archivos en carpeta solar.
+¿Qué entradas hay en carpeta lunar?
+Lista los nombres del directorio raíz de carpeta solar.
+Consulta el índice de archivos de carpeta lunar.
+Muestra el contenido como listado de nombres en carpeta solar.
+Necesito ver los elementos de carpeta lunar.
+Dime qué hay debajo de carpeta solar sin leer documentos.
+Haz un inventario de entradas en carpeta lunar.
+Devuelve los nombres visibles de carpeta solar.
+¿Qué documentos aparecen al listar carpeta lunar?
+Presenta la lista de elementos de carpeta solar.
+Pasa revista a las entradas en carpeta lunar.
+Consulta los nombres de archivo de carpeta solar.
+Necesito el listado de la raíz de carpeta lunar.
+Enumera las entradas accesibles en carpeta solar.
+[files.read]
+Lee notas.txt dentro de carpeta solar.
+Muéstrame el texto de borrador.txt en carpeta solar.
+Consulta el contenido de copia.txt desde carpeta lunar.
+¿Qué dice el archivo notas.txt de carpeta solar?
+Recupera el texto de borrador.txt de carpeta solar.
+Lee íntegramente copia.txt en carpeta lunar.
+Quiero ver lo escrito en notas.txt, dentro de carpeta solar.
+Vuelca en la respuesta el contenido de borrador.txt de carpeta solar.
+Consulta el texto guardado en copia.txt, carpeta lunar.
+Abre para lectura notas.txt en carpeta solar.
+Dime qué contiene borrador.txt de carpeta solar.
+Muestra las líneas de copia.txt en carpeta lunar.
+Necesito revisar el texto de notas.txt en carpeta solar.
+Extrae el contenido de borrador.txt en carpeta solar.
+Devuelve el texto literal de copia.txt de carpeta lunar.
+[files.create]
+Crea borrador.txt en carpeta solar con texto ficticio.
+Guarda como notas.txt en carpeta solar el contenido texto ficticio.
+Genera copia.txt en carpeta lunar y escribe texto ficticio.
+Haz un archivo nuevo notas.txt en carpeta solar, que diga texto ficticio.
+Escribe texto ficticio en un nuevo borrador.txt de carpeta solar.
+Prepara en carpeta lunar el archivo copia.txt con el valor texto ficticio.
+Necesito crear notas.txt en carpeta solar y que contenga texto ficticio.
+Agrega borrador.txt a carpeta solar con el contenido texto ficticio.
+Almacena texto ficticio como copia.txt nueva en carpeta lunar.
+Crea en carpeta solar un notas.txt que diga texto ficticio.
+Incorpora un borrador.txt nuevo en carpeta solar con la frase texto ficticio.
+Emite un archivo de texto nuevo copia.txt en carpeta lunar con texto ficticio.
+Coloca en carpeta solar un notas.txt nuevo con texto ficticio.
+Añade a carpeta solar el archivo borrador.txt y coloca texto ficticio.
+Escribe como documento nuevo copia.txt en carpeta lunar el texto ficticio.
+[files.copy]
+Copia notas.txt de carpeta solar a carpeta lunar con nombre copia.txt.
+Duplica borrador.txt de carpeta solar en carpeta lunar como copia.txt.
+Conserva notas.txt en carpeta solar y deja una copia llamada copia.txt en carpeta lunar.
+Quiero reproducir borrador.txt de carpeta solar como copia.txt en carpeta lunar.
+Haz un duplicado de notas.txt de carpeta solar llamado copia.txt en carpeta lunar.
+Pasa una copia de borrador.txt desde carpeta solar hasta copia.txt en carpeta lunar.
+Deja en carpeta lunar una copia de notas.txt de carpeta solar, con nombre copia.txt.
+Genera copia.txt en carpeta lunar duplicando borrador.txt de carpeta solar.
+Necesito una copia en carpeta lunar de notas.txt de carpeta solar y que se llame copia.txt.
+Duplica el archivo de origen borrador.txt en carpeta solar hacia copia.txt en carpeta lunar.
+Replica notas.txt de carpeta solar en el destino copia.txt de carpeta lunar.
+Crea una copia de borrador.txt de carpeta solar bajo el nombre copia.txt en carpeta lunar.
+Usa notas.txt de carpeta solar como origen para copia.txt, en carpeta lunar.
+Escribe copia.txt en carpeta lunar como duplicado de borrador.txt de carpeta solar.
+En carpeta lunar guarda copia.txt a partir de notas.txt de carpeta solar, conservando el origen.
+[git.status]
+Consulta el estado de Git en repo cometa.
+¿Hay archivos modificados en repo cometa?
+Indica si el árbol de trabajo de repo cometa está limpio.
+Muestra la rama actual de repo cometa.
+Revisa si quedan cambios pendientes en repo cometa.
+Dime en qué estado dejó Git el repo cometa.
+¿Está separado el HEAD de repo cometa?
+Quiero un resumen del estado del repo cometa.
+Comprueba qué archivos siguen sin rastrear en repo cometa.
+Dame la rama y estado local del repo cometa.
+Consulta si los cambios de repo cometa están preparados.
+Enumera el estado de los archivos de repo cometa.
+¿Cuál es la situación del árbol de trabajo de repo cometa?
+Revisa si repo cometa tiene modificaciones locales.
+Devuelve el resultado de estado Git para repo cometa.
+[git.log]
+Muéstrame el historial de commits de repo cometa.
+Enumera las últimas cinco confirmaciones de Git en repo cometa.
+Dame el registro de cambios confirmados en repo cometa.
+¿Cuáles son los últimos tres commits de repo cometa?
+Consulta la historia de revisiones Git de repo cometa.
+Quiero ver el commit más reciente de repo cometa.
+Lee las entradas de historial de repo cometa.
+Revisa el orden de los commits recientes en repo cometa.
+Muéstrame los últimos diez cambios versionados de repo cometa.
+Dame los identificadores del historial de repo cometa.
+Consulta quince entradas del log de repo cometa.
+¿Qué revisiones aparecen primero en el historial de repo cometa?
+Presenta la secuencia de commits de repo cometa.
+Trae el historial registrado de repo cometa.
+Dime las dos últimas revisiones confirmadas del repo cometa.
+[git.diff]
+Muestra el diff del árbol de trabajo de repo cometa.
+Consulta qué líneas cambiaron en repo cometa.
+Revisa la diferencia de lo preparado en repo cometa.
+¿Cuáles son las diferencias locales de repo cometa?
+Quiero ver el parche pendiente de repo cometa.
+Compara el contenido modificado de repo cometa.
+Devuelve las líneas añadidas y eliminadas en repo cometa.
+Lee el diff de los cambios incluidos en el índice de repo cometa.
+Dame la comparación Git de los cambios locales del repo cometa.
+Revisa el diff de las modificaciones sin preparar en repo cometa.
+Muestra el parche de las modificaciones preparadas de repo cometa.
+¿Qué enseña la diferencia de Git en el directorio de trabajo de repo cometa?
+Detalla los cambios respecto al índice de repo cometa.
+Compara los archivos preparados con la base de repo cometa.
+Consulta el diff local del proyecto repo cometa.
+[audio.get]
+¿A cuánto está el volumen de salida?
+Lee el nivel de audio de los altavoces.
+Dime el porcentaje actual de volumen del dispositivo de salida.
+Consulta si la salida está silenciada.
+Muestra el volumen actual de reproducción.
+¿Qué nivel tiene el audio de salida?
+Comprueba el estado de silencio y volumen de los altavoces.
+Quiero saber la intensidad de reproducción del equipo.
+Indica el valor configurado de volumen de salida.
+Dame la lectura actual del nivel de sonido.
+Consulta el estado del audio reproducido.
+¿Están mudos los altavoces?
+Lee la configuración actual del volumen de salida predeterminada.
+Dime si el dispositivo de salida quedó silenciado.
+Muestra el porcentaje y estado de silencio de reproducción.
+[audio.set_volume]
+Ajusta la salida de audio al 35 por ciento.
+Pon el volumen de los altavoces en 48.
+Fija el nivel de reproducción en 62 por ciento.
+Deja el audio de salida al 25 %.
+Configura el volumen de salida con valor 70.
+Baja el volumen hasta quedar al 18 por ciento.
+Sube el nivel de los altavoces al 84 %.
+Establece el volumen de reproducción en 56.
+Quiero que el sonido de salida quede al 40 %.
+Lleva el audio de salida al 29 por ciento.
+Fija los altavoces en un 90 por ciento.
+Pon la reproducción al 50 %, por favor.
+Ajusta el volumen al 12 por ciento exacto.
+Deja el nivel de salida en 66.
+Cambia el porcentaje de volumen de salida a 74.
+[audio.set_mute]
+Silencia la salida de audio.
+Quita el silencio de los altavoces.
+Apaga el sonido de reproducción sin cambiar el nivel.
+Activa el sonido de la salida otra vez.
+Pon la salida de audio en modo silencio.
+Desactiva el mute de los altavoces.
+Deja muda la salida del sistema.
+Restablece el sonido del dispositivo de salida.
+Silencia los altavoces por ahora.
+Habilita el audio de salida que estaba silenciado.
+Activa la opción de silencio de reproducción.
+Quita el modo mudo de la salida predeterminada.
+Deshabilita el audio de reproducción mediante silencio.
+Desmarca el silencio de los altavoces.
+Pon mute en el dispositivo de salida.
+[windows.list]
+Enumera las ventanas visibles de esta sesión.
+Muéstrame qué ventanas hay abiertas.
+Lista las ventanas en el escritorio actual.
+Dime qué ventanas tiene la sesión gráfica.
+Dame el inventario de ventanas visibles.
+Consulta las ventanas que reconoce JARVIS.
+Necesito una lista de las ventanas abiertas.
+Presenta todos los nombres de ventana disponibles.
+¿Cuáles ventanas figuran en la sesión?
+Devuelve los identificadores de las ventanas visibles.
+Haz un listado de las ventanas del escritorio.
+Muestra las primeras ocho ventanas disponibles.
+Revisa el inventario de ventanas del usuario de esta sesión.
+Consulta las entradas visibles del catálogo de ventanas.
+Dime qué elementos aparecen al listar las ventanas.
+[windows.active]
+¿Qué ventana tiene el foco?
+Dime cuál es la ventana activa.
+Consulta la ventana que está en primer plano.
+Identifica la ventana que recibe el teclado ahora.
+¿En qué ventana estoy trabajando?
+Muestra el identificador de la ventana activa.
+Lee cuál fue la ventana enfocada en este momento.
+Necesito el nombre de la ventana con foco.
+Comprueba qué ventana está seleccionada.
+Indica cuál es la ventana al frente.
+Trae en la respuesta la ventana actual.
+Dime qué ventana está registrada como activa.
+Reporta la ventana de primer plano.
+¿Cuál de las ventanas abiertas recibe el foco ahora?
+Consulta qué ventana está enfocada en esta sesión.
+[windows.focus]
+Trae ventana luna al primer plano.
+Enfoca ventana luna de la sesión.
+Activa ventana luna para seguir ahí.
+Pon el foco sobre ventana luna.
+Quiero pasar a la ventana registrada como ventana luna.
+Lleva la atención del escritorio a ventana luna.
+Cambia la ventana activa a ventana luna.
+Haz que ventana luna reciba el foco.
+Selecciona ventana luna como la ventana activa.
+Vuelve al espacio de trabajo de ventana luna.
+Sitúa ventana luna delante de las demás.
+Pasa el foco de la ventana actual a ventana luna.
+Necesito que ventana luna quede enfocada ahora.
+Coloca ventana luna en primer plano de esta sesión.
+Desvía el foco del escritorio a ventana luna.
+[power.probe]
+Consulta si el sistema permite el apagado.
+¿Está disponible la operación de reinicio?
+Comprueba los permisos de energía del sistema.
+Dime si tengo permiso de apagado en esta sesión.
+Quiero saber si está habilitado reiniciar Windows.
+Lee si el adaptador admite operaciones de energía.
+Verifica si el permiso de apagado está concedido.
+Consulta la disponibilidad del control de energía.
+¿La autorización de apagado está vigente?
+Comprueba si el equipo tiene apagado habilitado para esta sesión.
+Dame el estado de los permisos de reinicio.
+¿La política del sistema permite iniciar un apagado?
+Indica si está disponible la función de energía.
+Revisa si hay límites al solicitar un reinicio.
+Consulta la disponibilidad de apagar o reiniciar, sin hacerlo.
+[power.request_shutdown]
+Solicita el apagado de Windows.
+Pide apagar el equipo al terminar.
+Quiero apagar la computadora.
+Inicia la solicitud de apagado del sistema.
+Pide el apagado de esta sesión de Windows.
+Apaga el equipo cuando se autorice la solicitud.
+Presenta una petición para apagar la máquina.
+Solicita apagar la computadora con el control de energía.
+Quiero que Windows termine y se apague.
+Abre una solicitud para apagar el sistema operativo.
+Pide que se apague la estación de trabajo.
+Inicia el trámite de apagado de la computadora.
+Envía una solicitud de apagar el equipo.
+Solicita el apagado del equipo local.
+Quiero terminar la jornada apagando el equipo.
+[power.request_restart]
+Solicita reiniciar Windows.
+Pide un reinicio del equipo.
+Quiero reiniciar el sistema operativo.
+Inicia una solicitud de reinicio.
+Pide que la computadora arranque de nuevo.
+Solicita un reinicio para volver a iniciar Windows.
+Presenta una petición de reiniciar esta máquina.
+Quiero que el equipo vuelva a arrancar.
+Solicita reiniciar la estación de trabajo.
+Pide volver a iniciar el sistema.
+Envía una solicitud de reinicio al control de energía.
+Tramita una petición para reiniciar la computadora.
+Inicia el trámite de reinicio del equipo local.
+Quiero que Windows se reinicie ahora.
+Abre una solicitud para reiniciar el equipo.

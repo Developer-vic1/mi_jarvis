@@ -10,6 +10,8 @@ from types import MappingProxyType
 from typing import Mapping
 
 from .contracts import MODES, OOS, POLARITIES, TOOL_IDS, identifier
+from .massive import REVISION as A1_REVISION
+from .oos_review import require_oos_record
 from .rules import normalize
 from .taxonomy import mappings, require_consistent_label
 
@@ -122,7 +124,8 @@ def validate_record(record: dict) -> dict:
         raise ValueError("invalid_f2_labels")
     if polarity is not None and _POLARITIES[polarity] != sample["negation"]:
         raise ValueError("contradictory_polarity")
-    if _MODES[mode] != sample["context"]["mode"]:
+    legacy_mode = "out_of_scope" if mode == "conversation" and sample["out_of_scope"] is True else _MODES[mode]
+    if legacy_mode != sample["context"]["mode"]:
         raise ValueError("contradictory_dialog_mode")
     if disposition == "propose" and (polarity != "positive" or mode not in {"request", "query"}
                                      or sample["out_of_scope"] or sample["intent"] is None
@@ -192,13 +195,22 @@ def load_splits(root: Path, manifest_name: str, *, expected_sha256: str) -> Mapp
         raise ValueError("manifest_hash_mismatch")
     manifest = mapping(decode(raw_manifest))
     if (not {"schema_version", "criteria_ref", "splits"} <= manifest.keys()
-            or manifest.keys() - {"schema_version", "criteria_ref", "splits", "massive_mapping"}
+            or manifest.keys() - {"schema_version", "criteria_ref", "splits", "massive_mapping", "massive_oos_review"}
             or manifest["schema_version"] != 2):
         raise ValueError("invalid_f2_manifest")
     if not identifier(manifest["criteria_ref"]) or set(manifest["splits"]) != set(_PURPOSE):
         raise ValueError("missing_frozen_criteria_or_split")
     sources = load_catalog().acquisition
     table = None
+    a1_ledger = None
+    if "massive_oos_review" in manifest:
+        declared = mapping(manifest["massive_oos_review"])
+        if declared.keys() != {"artifact", "sha256"}:
+            raise ValueError("invalid_a1_review_manifest")
+        approved_raw = bounded_bytes(_safe_artifact(workspace, "manifests", declared["artifact"]), 1_000_000)
+        if digest(approved_raw) != declared["sha256"]:
+            raise ValueError("a1_review_manifest_hash_mismatch")
+        a1_ledger = mapping(decode(approved_raw))
     if "massive_mapping" in manifest:
         declared = mapping(manifest["massive_mapping"])
         if declared.keys() != {"artifact", "sha256"}:
@@ -243,9 +255,12 @@ def load_splits(root: Path, manifest_name: str, *, expected_sha256: str) -> Mapp
             if sample["source_id"] == _LOCAL_SOURCE and sample["consent"]["kind"] != "explicit_nonpersonal":
                 raise ValueError("local_nonpersonal_consent_required")
             if sample["source_id"] == "massive_es":
-                if table is None:
+                if sample["revision"] == A1_REVISION:
+                    require_oos_record(a1_ledger, record, name)
+                elif table is None:
                     raise ValueError("massive_mapping_approval_required")
-                require_consistent_label(record, table)
+                else:
+                    require_consistent_label(record, table)
             global_guard.add(sample)
             near_guard.add(sample["text"], name)
             if "paired_text" in sample:

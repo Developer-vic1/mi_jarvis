@@ -36,9 +36,9 @@ def _authorized_receipt(value: dict) -> str:
     return value["approval_ref"]
 
 
-def inspect_a1(root: Path, receipt: str) -> dict:
+def read_review_prefix(root: Path, receipt: str):
     from cognitive_core.data.formats import bounded_bytes, decode, mapping
-    from cognitive_core.data.workspace import Workspace, digest, json_bytes, write_new
+    from cognitive_core.data.workspace import Workspace, digest
 
     if Path(receipt).name != receipt or not receipt.endswith(".json"):
         raise ValueError("invalid_receipt_name")
@@ -70,13 +70,20 @@ def inspect_a1(root: Path, receipt: str) -> dict:
             raise ValueError("a1_unexpected_rows")
         batches = parquet.iter_batches(batch_size=20, columns=_PROJECTION, use_threads=False)
         sample = list(islice((row for batch in batches for row in batch.to_pylist()), MAX_REVIEW_ROWS))
-        reviewed = _screen(sample)
-        details = _audit_annotations(sample)
         row_groups = parquet.num_row_groups
+    return workspace, digest(approval_raw), sample, expected, row_groups
+
+
+def inspect_a1(root: Path, receipt: str) -> dict:
+    from cognitive_core.data.workspace import json_bytes, write_new
+
+    workspace, approval_hash, sample, expected, row_groups = read_review_prefix(root, receipt)
+    reviewed = _screen(sample)
+    details = _audit_annotations(sample)
     result = {
         "source_id": SOURCE_ID, "revision": REVISION, "url": URL, "artifact": FILENAME, "sha256": SHA256,
-        "artifact_bytes": len(raw), "approved_max_bytes": MAX_BYTES, "role": "review_only",
-        "approval_sha256": digest(approval_raw), "license": "CC-BY-4.0",
+        "artifact_bytes": MAX_BYTES, "approved_max_bytes": MAX_BYTES, "role": "review_only",
+        "approval_sha256": approval_hash, "license": "CC-BY-4.0",
         "attribution": "Amazon Science, MASSIVE, FitzGerald et al.",
         "license_url": "https://creativecommons.org/licenses/by/4.0/",
         "parquet_metadata_rows": {"train": expected}, "row_groups": row_groups, "review": reviewed,
@@ -87,7 +94,7 @@ def inspect_a1(root: Path, receipt: str) -> dict:
         "privacy_status": "screening_and_assisted_local_review_pending_human_approval",
         "validation_downloaded": False, "test_downloaded": False,
     }
-    write_new(workspace.folder("review") / f"massive-a1-audit-v2-{digest(approval_raw)[:16]}.json", json_bytes(result))
+    write_new(workspace.folder("review") / f"massive-a1-audit-v2-{approval_hash[:16]}.json", json_bytes(result))
     return result
 
 

@@ -21,6 +21,15 @@ def main() -> int:
     review = work.add_parser("inspect-a1", help="Inspecciona un Parquet de MASSIVE previamente autorizado")
     review.add_argument("--root", type=Path, required=True)
     review.add_argument("--receipt", required=True)
+    prepare_oos = work.add_parser("prepare-a1-oos", help="Prepara una hoja local de revisión humana de A1")
+    record_oos = work.add_parser("record-a1-oos", help="Valida y registra las decisiones humanas sobre A1")
+    for command in (prepare_oos, record_oos):
+        command.add_argument("--root", type=Path, required=True)
+        command.add_argument("--receipt", required=True)
+    record_oos.add_argument("--decisions", required=True)
+    record_oos.add_argument("--reviewer", required=True)
+    record_oos.add_argument("--review-ref", required=True)
+    record_oos.add_argument("--conditional-approval-ref", required=True)
     args = parser.parse_args()
     try:
         if args.command == "simulate":
@@ -42,8 +51,17 @@ def main() -> int:
             data = load_splits(args.root, args.manifest, expected_sha256=args.manifest_sha256)
             output = {split: {"rows": len(scope.records), "sha256": scope.artifact_sha256,
                               "groups_per_intent": coverage(scope.records, TOOL_IDS)} for split, scope in data.items()}
-        else:
+        elif args.command == "inspect-a1":
             output = inspect_a1(args.root, args.receipt)
+        elif args.command == "prepare-a1-oos":
+            from .oos_review import prepare_sheet
+
+            output = prepare_sheet(args.root, args.receipt)
+        else:
+            from .oos_review import record_review
+
+            output = record_review(args.root, args.receipt, args.decisions, reviewer=args.reviewer,
+                                   review_ref=args.review_ref, conditional_approval_ref=args.conditional_approval_ref)
     except (OSError, ValueError, ImportError) as error:
         # Dependency and OS errors can contain private paths. Contract codes are
         # reported only if they are sanitized identifiers.
