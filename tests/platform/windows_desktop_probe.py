@@ -43,6 +43,43 @@ def configure(user):
     user.DestroyWindow.restype = wt.BOOL
 
 
+def select_fixture(user, hwnd):
+    """Give the test process foreground eligibility through its own fixture."""
+    user.SetWindowPos.argtypes = [wt.HWND, wt.HWND, c.c_int, c.c_int, c.c_int, c.c_int, wt.UINT]
+    user.GetWindowRect.argtypes = [wt.HWND, c.POINTER(wt.RECT)]
+    user.WindowFromPoint.argtypes = [wt.POINT]
+    user.WindowFromPoint.restype = wt.HWND
+    user.GetCursorPos.argtypes = [c.POINTER(wt.POINT)]
+    user.SetCursorPos.argtypes = [c.c_int, c.c_int]
+    user.mouse_event.argtypes = [wt.DWORD, wt.DWORD, wt.DWORD, wt.DWORD, c.c_void_p]
+    user.PeekMessageW.argtypes = [c.POINTER(wt.MSG), wt.HWND, wt.UINT, wt.UINT, wt.UINT]
+    user.DispatchMessageW.argtypes = [c.POINTER(wt.MSG)]
+    rect, cursor = wt.RECT(), wt.POINT()
+    if not user.GetWindowRect(hwnd, c.byref(rect)) or not user.GetCursorPos(c.byref(cursor)):
+        return False
+    flags = 0x0013  # Keep position and size, and do not activate as a side effect.
+    if not user.SetWindowPos(hwnd, wt.HWND(-1), 0, 0, 0, 0, flags):
+        return False
+    try:
+        point = wt.POINT(rect.left + 110, rect.top + 105)
+        if user.WindowFromPoint(point) != hwnd:
+            return False
+        user.SetCursorPos(point.x, point.y)
+        user.mouse_event(2, 0, 0, 0, None)
+        user.mouse_event(4, 0, 0, 0, None)
+
+        def foreground():
+            message = wt.MSG()
+            while user.PeekMessageW(c.byref(message), hwnd, 0, 0, 1):
+                user.DispatchMessageW(c.byref(message))
+            return user.GetForegroundWindow() == hwnd
+
+        return bool(until(foreground))
+    finally:
+        user.SetCursorPos(cursor.x, cursor.y)
+        user.SetWindowPos(hwnd, wt.HWND(-2), 0, 0, 0, 0, flags)
+
+
 def launch(runtime):
     backend = runtime.backend
     user = backend.desktop.user
@@ -96,7 +133,7 @@ def windows(runtime):
         for pos in (140, 540):
             hwnd = user.CreateWindowExW(
                 0, "STATIC", "MI_JARVIS · ventana de prueba",
-                0x10CF0000, pos, 180, 360, 220, None, None, process.GetModuleHandleW(None), None,
+                0x10CF0100, pos, 180, 360, 220, None, None, process.GetModuleHandleW(None), None,
             )
             if hwnd:
                 handles.append(hwnd)
@@ -106,6 +143,9 @@ def windows(runtime):
         }
         if len(observed) != 2:
             return {"status": "not_available", "fixture_windows_listed": len(observed)}
+        if user.GetForegroundWindow() not in handles and not select_fixture(user, handles[0]):
+            return {"status": "not_available", "fixture_windows_listed": len(observed),
+                    "reason": "fixture_foreground_not_granted"}
         before = user.GetForegroundWindow()
         target = next(key for key, hwnd in observed.items() if hwnd != before)
         result = run(runtime, "windows.focus", window_id=target)
