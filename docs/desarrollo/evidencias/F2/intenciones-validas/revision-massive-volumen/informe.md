@@ -38,3 +38,21 @@ Se detectaron **6 repeticiones exactas**, retenidas aparte sin doble crédito, y
 Las diez filas conservaron su partición original train y su destino unassigned. Se produjo una segunda hoja local con el nuevo desglose, sin sobrescribir las decisiones originales. La [matriz individual](../cobertura.csv) conserva los 19 contratos, los recuentos históricos y las nuevas columnas de referencias, compatibilidad y aclaración. Siguen haciendo falta ejemplos humanos propios para los 19, en particular consultas claras de volumen, reactivar salida, listados sencillos y lecturas con raíz identificable. Los recuentos de la matriz son de referencias semánticas y no acreditan criterios de aceptación.
 
 [Propuesta de contrato de datos y criterio de adquisición](contrato-revision-semantica.md). **F2-E continúa bloqueada.** Las dos hojas requieren revisión humana. No se cambió F0, los contratos F1, el cargador de entrenamiento ni la evaluación. No se ejecutaron herramientas ni se entrenaron B1, B2 o B3.
+
+## Reproducción y regresión
+
+La venv F2-E reutiliza PyArrow 26.0.1 y el catálogo de datos fijado. La revisión requiere el recibo local y las referencias de las hojas previas verificadas por SHA-256. La repetición produjo los mismos resultados y las mismas huellas de ambas hojas.
+
+```powershell
+& "<venv-f2>/Scripts/python.exe" -m ml.experiments.f2 review-massive-volume --root "<learning>" --receipt massive-volume-review-3bdb10c.json
+python -m pytest -q tests/f2/test_semantic_dataset_review.py
+python -m pytest -q -rs -k "not test_f2_11_f2_12_f2_14_numerical_smoke_ephemeral and not test_f2_17_f2_18_normalization_and_frozen_relevance"
+```
+
+Con Godot 4.6.3 y datos de regresión aislados, Windows registró **6 pruebas focalizadas aprobadas** y **792 aprobadas en la regresión, sin fallos**.
+
+**Omitidas por el entorno (4).** OpenWakeWord diferido a voz y tres casos Linux que requieren aplicaciones .desktop, sockets Unix o GTK/PyGObject.
+
+**Excluidas deliberadamente (2).** Las dos pruebas numéricas enumeradas en el comando ajustan B1 o B2 con fixtures. Siguen en el repositorio y se excluyeron de esta ejecución bajo el alcance autorizado.
+
+[JUnit de revisión](volume.junit.xml) · [JUnit Windows](windows.junit.xml) · [Resultado y omisiones por prueba](pruebas.json)

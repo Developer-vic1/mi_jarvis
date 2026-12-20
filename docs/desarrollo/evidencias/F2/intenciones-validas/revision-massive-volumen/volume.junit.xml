@@ -1,0 +1,11 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="6" time="0.272" timestamp="2026-12-20T19:51:49.973058-04:00">
+    <testcase classname="tests.f2.test_semantic_dataset_review" name="test_review_permission_is_read_only_and_local" time="0.004" />
+    <testcase classname="tests.f2.test_semantic_dataset_review" name="test_artifact_must_verify_before_parsing" time="0.058" />
+    <testcase classname="tests.f2.test_semantic_dataset_review" name="test_metadata_selection_caps_each_category_and_never_selects_held_out" time="0.003" />
+    <testcase classname="tests.f2.test_semantic_dataset_review" name="test_relative_absolute_clarification_and_negation_are_distinct" time="0.001" />
+    <testcase classname="tests.f2.test_semantic_dataset_review" name="test_file_semantics_are_independent_of_root_and_platform_permissions" time="0.002" />
+    <testcase classname="tests.f2.test_semantic_dataset_review" name="test_review_holds_duplicates_and_oos_collisions_without_leaking_text" time="0.007" />
+  </testsuite>
+</testsuites>
