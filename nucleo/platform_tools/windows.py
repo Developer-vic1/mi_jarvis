@@ -14,7 +14,7 @@ from pathlib import Path
 import psutil
 
 from .filesystem import WindowsFiles
-from .git_read import GitReader
+from .git_read import GitReader, trusted_git
 from .registry import ToolError
 from .windows_audio import OutputAudio
 
@@ -34,11 +34,22 @@ class WindowsDesktop:
         self.user.GetWindowThreadProcessId.argtypes = [wt.HWND, c.POINTER(wt.DWORD)]
         self.user.GetWindowThreadProcessId.restype = wt.DWORD
         self.user.GetForegroundWindow.restype = wt.HWND
+        self.user.OpenInputDesktop.argtypes = [wt.DWORD, wt.BOOL, wt.DWORD]
+        self.user.OpenInputDesktop.restype = wt.HANDLE
+        self.user.CloseDesktop.argtypes = [wt.HANDLE]
+        self.user.CloseDesktop.restype = wt.BOOL
         for name in ("IsWindow", "IsWindowVisible", "SetForegroundWindow"):
             method = getattr(self.user, name)
             method.argtypes = [wt.HWND]
             method.restype = wt.BOOL
         self._windows: dict[str, tuple] = {}
+
+    def available(self) -> bool:
+        desktop = self.user.OpenInputDesktop(0, False, 0x0001)
+        if not desktop:
+            return False
+        self.user.CloseDesktop(desktop)
+        return True
 
     def _identity(self, hwnd):
         if not hwnd or not self.user.IsWindowVisible(hwnd):
@@ -183,6 +194,25 @@ class WindowsBackend:
             return "not_available", "no_repository_granted"
         if spec.grant == "power_request" and not self.power_enabled:
             return "not_available", "power_grant_missing"
+        if spec.grant in {"file_write", "file_copy"} and not any(root.write for root in self.roots.values()):
+            return "not_available", "no_writable_root_granted"
+        if spec.grant == "power_request" and not self.power.available():
+            return "not_available", "privilege_not_enabled"
+        area = spec.tool_id.split(".", 1)[0]
+        try:
+            if area == "apps" and not self._apps():
+                return "not_available", "application_inventory_unavailable"
+            if area == "windows" and not self.desktop.available():
+                return "not_available", "interactive_desktop_unavailable"
+            if area == "git":
+                trusted_git()
+            if area == "audio":
+                with self.audio.endpoint():
+                    pass
+        except ToolError as exc:
+            return "not_available", exc.code
+        except OSError:
+            return "not_available", f"{area}_backend_unavailable"
         return "supported", "windows_adapter"
 
     @staticmethod

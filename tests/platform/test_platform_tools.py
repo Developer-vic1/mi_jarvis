@@ -5,6 +5,7 @@ import os
 import shutil
 import subprocess
 from dataclasses import replace
+from contextlib import contextmanager
 from pathlib import Path
 from threading import Event
 from unittest.mock import Mock
@@ -59,6 +60,30 @@ def test_f1_02_auth_and_revocation_use_same_runtime_decision():
     backend.perform.assert_not_called()
 
 
+@pytest.mark.parametrize("channel", ["desktop_text", "voice"])
+def test_f1_02_multiturn_uses_registry_before_legacy_plugin(channel, monkeypatch):
+    from nucleo.cerebro import Cerebro
+
+    plugin_lookup = Mock()
+    monkeypatch.setattr("nucleo.cerebro.plugins.obtener_plugin", plugin_lookup)
+    monkeypatch.setattr("nucleo.cerebro.resolver_alias", Mock(return_value=None))
+    assistant = Cerebro(salida=Mock(), platform_channel=channel)
+    assistant._activar_sesion_silenciosa()
+    spy = SpyWindows()
+    spy.perform.return_value = ("succeeded", "fixture", {"app_id": "notepad", "observed": True})
+    assistant._platform_runtime = ToolRuntime(assistant.conversacion.session, spy)
+
+    assistant.conversacion.registrar_pregunta(
+        "ABRIR_APP", "app", "¿Qué aplicación?", {}, question_type="APP", route_text="abre",
+    )
+    assert "Resultado verificado" in assistant.procesar("bloc de notas")
+    assert spy.perform.call_args.args[:2] == ("apps.open", {"app_id": "notepad"})
+    assert "denegada" in assistant.procesar("herramienta apps.open {}").lower()
+    assistant.procesar("no abras bloc de notas")
+    spy.perform.assert_called_once()
+    plugin_lookup.assert_not_called()
+
+
 @windows
 def test_f1_03_windows_and_unimplemented_backends_are_distinct():
     native = ToolRuntime(ToolSession("fixture"), WindowsBackend())
@@ -70,6 +95,25 @@ def test_f1_03_windows_and_unimplemented_backends_are_distinct():
     assert all(entry["status"] == "unsupported" for entry in foreign.catalog())
     with pytest.raises(ToolError, match="platform_backend_unavailable"):
         foreign.prepare("apps.list", {}, "local_text")
+
+
+@windows
+def test_f1_03_missing_desktop_audio_and_git_are_reported(tmp_path, monkeypatch):
+    backend = WindowsBackend(repos={"fixture": Grant(tmp_path)})
+    monkeypatch.setattr(backend.desktop, "available", lambda: False)
+
+    @contextmanager
+    def disconnected_output():
+        raise ToolError("output_endpoint_unavailable", "not_available")
+        yield
+
+    monkeypatch.setattr(backend.audio, "endpoint", disconnected_output)
+    monkeypatch.setattr("nucleo.platform_tools.windows.trusted_git", Mock(side_effect=OSError))
+    catalog = {row["tool_id"]: (row["status"], row["reason"])
+               for row in ToolRuntime(ToolSession("fixture"), backend).catalog()}
+    assert catalog["windows.list"] == ("not_available", "interactive_desktop_unavailable")
+    assert catalog["audio.get"] == ("not_available", "output_endpoint_unavailable")
+    assert catalog["git.status"] == ("not_available", "git_backend_unavailable")
 
 
 def test_f1_04_timeout_is_uncertain_and_never_retried():
@@ -297,6 +341,22 @@ def test_f1_24_invalid_window_id_no_focus():
 
 
 @windows
+def test_f1_24_foreground_denial_has_no_success(monkeypatch):
+    backend = WindowsBackend()
+    identity = (11, 12, 13.0, "fixture.exe")
+    window_id = backend.desktop._remember(identity)["window_id"]
+    user = Mock()
+    user.GetForegroundWindow.return_value = 10
+    user.SetForegroundWindow.return_value = False
+    monkeypatch.setattr(backend.desktop, "user", user)
+    monkeypatch.setattr(backend.desktop, "_identity", Mock(return_value=identity))
+    runtime = ToolRuntime(ToolSession("fixture"), backend)
+    result = call(runtime, "windows.focus", window_id=window_id)
+    assert (result.status, result.code, result.data) == ("denied", "focus_not_granted", {})
+    user.SetForegroundWindow.assert_called_once_with(11)
+
+
+@windows
 def test_f1_25_power_permissions_confirmation_and_one_effect():
     power = Mock()
     power.available.return_value = True
@@ -311,6 +371,24 @@ def test_f1_25_power_permissions_confirmation_and_one_effect():
     assert runtime.run(request, permit).status == "accepted"
     assert runtime.run(request, permit).status == "denied"
     power.request.assert_called_once_with(True)
+
+
+@pytest.mark.parametrize("reason", ["expired", "other_session", "cancelled"])
+def test_f1_25_ineligible_confirmation_never_calls_backend(reason):
+    session = ToolSession("local_user")
+    backend = SpyWindows()
+    runtime = ToolRuntime(session, backend)
+    request = runtime.prepare("power.request_shutdown", {}, "local_text")
+    owner = ToolSession("other_user") if reason == "other_session" else session
+    expiry = request.created_at - 1 if reason == "expired" else request.created_at + 10
+    permit = Confirmation.issue(owner, request.tool_id, request.bound_args, expiry)
+    if reason != "expired":
+        assert permit.approve(owner, permit.token, request.tool_id, request.bound_args)
+    if reason == "cancelled":
+        permit.revoke()
+    report = runtime.run(request, permit)
+    assert report.status == ("expired" if reason == "expired" else "denied")
+    backend.perform.assert_not_called()
 
 
 @windows

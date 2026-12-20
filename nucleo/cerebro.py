@@ -233,12 +233,12 @@ class Cerebro:
         self._salida(message)
         return message
 
-    def _platform_input(self, texto: str, *, route=None) -> str | None:
+    def _platform_input(self, texto: str, *, legacy_intent: str | None = None, entities=None) -> str | None:
         from nucleo.platform_tools.local import legacy_proposal, make_runtime, proposal, summary
         from nucleo.platform_tools.registry import ToolError
 
         try:
-            proposed = proposal(texto) if route is None else legacy_proposal(route.intent, route.entities)
+            proposed = proposal(texto) if legacy_intent is None else legacy_proposal(legacy_intent, entities)
             if proposed is None:
                 return None
             self.conversacion.cancelar()
@@ -446,12 +446,15 @@ class Cerebro:
         from macros.gestor_macros import es_macro
 
         session = self.conversacion.session
-        plugin = plugins.obtener_plugin(intencion) if routed else None
         if not (routed and session.active and valid_arguments(intencion, entidades)):
             outcome = ToolResult("denied", "invalid_tool_request")
         elif intencion in DISALLOWED or es_macro(intencion):
             outcome = ToolResult("denied", "tool_not_authorized")
-        elif not plugin:
+        elif self._platform_channel and (
+            platform_result := self._platform_input(texto_crudo, legacy_intent=intencion, entities=entidades)
+        ) is not None:
+            return platform_result
+        elif not (plugin := plugins.obtener_plugin(intencion)):
             outcome = ToolResult("denied", "tool_not_registered")
         else:
             context = dict(self._contexto)
@@ -650,10 +653,6 @@ class Cerebro:
                 bus.emitir(Eventos.ESCUCHANDO)
                 return respuesta
 
-            if self._platform_channel:
-                platform_result = self._platform_input(texto_crudo, route=route_res)
-                if platform_result is not None:
-                    return platform_result
             return self._ejecutar_intencion_directa(
                 route_res.intent, route_res.entities, texto_crudo, routed=True,
             )
