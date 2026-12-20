@@ -10,7 +10,7 @@ from pathlib import Path
 
 ROOT = Path(__file__).resolve().parents[1]
 LAUNCHER = ROOT / "scripts" / "run_godot_ui.py"
-ICON = ROOT / "interface" / "godot" / "resources" / "icons" / "jarvis.svg"
+ICON = ROOT / "interface" / "godot" / "resources" / "icons" / "jarvis-neural.png"
 
 
 def write_launcher(bin_dir: Path, *, python_bin: Path | None = None) -> Path:
