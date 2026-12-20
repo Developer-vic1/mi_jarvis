@@ -70,14 +70,17 @@ class RingBufferSttSource:
         timeout: float = TIMEOUT_ESCUCHA,
         phrase_time_limit: float = PHRASE_TIME_LIMIT,
         language: str = IDIOMA_STR,
+        stop_event=None,
     ) -> str | None:
         """Capture one utterance and transcribe it with the current STT provider."""
         try:
-            capture = self.capture_phrase(timeout=timeout, phrase_time_limit=phrase_time_limit)
+            capture = self.capture_phrase(timeout=timeout, phrase_time_limit=phrase_time_limit, stop_event=stop_event)
         except SttCaptureTimeout:
             logger.debug("Timeout: no se detectó habla en RingBuffer STT.")
             return None
 
+        if stop_event is not None and stop_event.is_set():
+            return None
         try:
             text = self.recognizer.recognize_google(capture.audio_data, language=language)
         except sr.UnknownValueError:
@@ -85,11 +88,10 @@ class RingBufferSttSource:
             return None
         except sr.RequestError as exc:
             logger.error("Error en Google Speech API: %s", exc)
-            from nucleo.voz import hablar
-
-            hablar("Tengo problemas de conexión con el servicio de reconocimiento.")
             return None
 
+        if stop_event is not None and stop_event.is_set():
+            return None
         text = text.strip().lower()
         if text:
             logger.info("Texto reconocido desde RingBuffer: '%s'", text)
@@ -101,6 +103,7 @@ class RingBufferSttSource:
         *,
         timeout: float = TIMEOUT_ESCUCHA,
         phrase_time_limit: float = PHRASE_TIME_LIMIT,
+        stop_event=None,
     ) -> SttCaptureResult:
         """Capture a speech phrase from RingBuffer using VAD boundaries."""
         engine = self._engine()
@@ -125,6 +128,8 @@ class RingBufferSttSource:
 
         try:
             while time.monotonic() < deadline:
+                if stop_event is not None and stop_event.is_set():
+                    raise SttCaptureTimeout("stt_capture_cancelled")
                 frame = rb.get(consumer, timeout=0.05)
                 if frame is None:
                     continue
@@ -185,9 +190,10 @@ class RingBufferSttSource:
 _default_source: RingBufferSttSource | None = None
 
 
-def escuchar_desde_audio_engine() -> str | None:
+def escuchar_desde_audio_engine(*, stop_event=None) -> str | None:
     """Functional API used by the productive listener."""
     global _default_source
     if _default_source is None:
         _default_source = RingBufferSttSource()
-    return _default_source.listen_and_transcribe()
+        _default_source.recognizer.operation_timeout = 3
+    return _default_source.listen_and_transcribe(stop_event=stop_event)

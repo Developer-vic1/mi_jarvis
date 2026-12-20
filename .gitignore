@@ -17,3 +17,18 @@ __pycache__/
 *.gguf
 *.npz
 *.npy
+
+# Configuración local de asistentes y editores
+.codex
+.claude
+.cursor
+.windsurf
+.agents
+.github/copilot-instructions.md
+AGENTS.local.md
+CLAUDE.local.md
+
+# Artefactos locales generados al importar Godot
+/interface/godot/.godot/
+/interface/godot/**/*.import
+/interface/godot/**/*.uid

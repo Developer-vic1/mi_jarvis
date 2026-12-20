@@ -161,35 +161,6 @@ def test_qml_widget_and_command_center_load_offscreen(qt_app, tmp_path, monkeypa
             bridge.shutdown()
 
 
-def test_autostart_linux_install_status_remove(tmp_path, monkeypatch):
-    from nucleo.ui.autostart import AutostartManager
-
-    monkeypatch.setattr(platform, "system", lambda: "Linux")
-    monkeypatch.setenv("HOME", str(tmp_path / "home"))
-    manager = AutostartManager(project_root=tmp_path / "repo", python_executable=Path("/usr/bin/python3"))
-
-    status = manager.install()
-    assert status.supported is True
-    assert status.installed is True
-    assert status.path and status.path.name == "jarvis-widget.desktop"
-    assert "run_jarvis_widget.py" in status.path.read_text(encoding="utf-8")
-    assert manager.remove().installed is False
-
-
-def test_autostart_windows_target(tmp_path, monkeypatch):
-    from nucleo.ui.autostart import AutostartManager
-
-    monkeypatch.setattr(platform, "system", lambda: "Windows")
-    monkeypatch.setenv("APPDATA", str(tmp_path / "AppData" / "Roaming"))
-    manager = AutostartManager(project_root=tmp_path / "repo", python_executable=Path("C:/Python/python.exe"))
-
-    status = manager.install()
-    assert status.supported is True
-    assert status.installed is True
-    assert status.path and status.path.name == "jarvis-widget.cmd"
-    assert "run_jarvis_widget.py" in status.path.read_text(encoding="utf-8")
-
-
 def test_qt_ui_no_second_microphone_or_training_api(qt_app, tmp_path, monkeypatch):
     from eventos.bus import EventBus
     from nucleo.paths import JarvisPaths

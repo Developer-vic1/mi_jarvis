@@ -1,30 +1,17 @@
-"""
-main.py — Punto de entrada principal de Jarvis.
-
-Configura el sistema de logging, verifica instancia única,
-inicializa el cerebro y ejecuta la interfaz GTK o consola.
-
-Flujo GTK:
-    1. Verificar instancia única (evitar duplicados)
-    2. Configurar logging
-    3. Inicializar cerebro (plugins, índice de apps)
-    4. Iniciar monitor de audio
-    5. Saludo inicial (en thread separado para no bloquear GTK)
-    6. Lanzar AppJarvis (bucle GTK)
-    7. Al salir: liberar lock de instancia única
-"""
+"""Entradas manuales de escritorio y consola para JARVIS."""
 
 import argparse
 import logging
 import logging.handlers
 import os
 import sys
-import threading
+from contextlib import ExitStack
 
 # Asegurar que el directorio raíz del proyecto está en el PATH
 sys.path.insert(0, os.path.dirname(os.path.abspath(__file__)))
 
 from config import LOG_PATH, LOG_MAX_BYTES, LOG_BACKUP_COUNT, MODO_DEBUG
+from nucleo.paths import paths
 
 
 def configurar_logging() -> None:
@@ -33,13 +20,14 @@ def configurar_logging() -> None:
 
     Escribe en archivo rotativo (jarvis.log) y en consola si está en modo debug.
     """
-    os.makedirs(os.path.dirname(LOG_PATH), exist_ok=True)
+    log_path = paths.logs_dir / "jarvis.log" if os.getenv("JARVIS_DATA_DIR") else LOG_PATH
+    os.makedirs(os.path.dirname(log_path), exist_ok=True)
 
     nivel = logging.DEBUG if MODO_DEBUG else logging.INFO
 
     # Handler de archivo rotativo
     file_handler = logging.handlers.RotatingFileHandler(
-        LOG_PATH,
+        log_path,
         maxBytes=LOG_MAX_BYTES,
         backupCount=LOG_BACKUP_COUNT,
         encoding="utf-8",
@@ -121,44 +109,22 @@ def iniciar_jarvis_app(modo_demo: bool = False) -> int:
         return 0
 
     # ── Inicializar núcleo ────────────────────────────────────────────────────
-    from nucleo.cerebro import inicializar
-    from nucleo.listener_voz import listener_voz
-    from nucleo.monitor_audio import monitor_audio
-    from nucleo.voz import hablar, frase_aleatoria, detener_tts
 
-    inicializar()
-    monitor_audio.iniciar()
-    from nucleo.cerebro import procesar_comando
-    listener_voz.iniciar(procesar_comando)
-
-    # ── Crear y ejecutar la aplicación GTK ────────────────────────────────────
-    app = AppJarvis(modo_demo=modo_demo)
-    _app_ref.append(app)
-
-    # Saludo inicial dinámico con clima en hilo separado (NO bloquear GTK)
-    def saludo_inicial() -> None:
-        import time
-        from servicios.clima import obtener_clima_actual
-        from nucleo.voz import generar_saludo_dinamico
-        time.sleep(1.0)  # Esperar a que aparezca la ventana GTK
-        clima = obtener_clima_actual(timeout=1.8)
-        saludo = generar_saludo_dinamico(clima)
-        hablar(saludo)
-
-    threading.Thread(target=saludo_inicial, daemon=True, name="SaludoJarvis").start()
-
-    try:
-        exit_code = app.run(sys.argv)
-        return exit_code
-    except KeyboardInterrupt:
-        logger.info("Jarvis detenido por KeyboardInterrupt.")
-        return 0
-    finally:
-        listener_voz.detener()
-        monitor_audio.detener()
-        detener_tts()
-        liberar_instancia()
-        logger.info("Jarvis terminado.")
+    with ExitStack() as cleanup:
+        cleanup.callback(liberar_instancia)
+        app = AppJarvis(modo_demo=modo_demo)
+        _app_ref.append(app)
+        if not modo_demo:
+            from scripts.run_godot_ui import start_python_runtime
+            try:
+                runtime = start_python_runtime()
+                cleanup.callback(runtime.stop)
+            except RuntimeError as exc:
+                logger.warning("Audio no disponible: %s", exc)
+        try:
+            return app.run([sys.argv[0]])
+        except KeyboardInterrupt:
+            return 0
 
 
 def iniciar_jarvis_console() -> None:
@@ -170,81 +136,72 @@ def iniciar_jarvis_console() -> None:
 
     _imprimir_banner()
 
-    from nucleo.cerebro import inicializar, procesar_comando, sesion_activa, verificar_timeout, obtener_estado
-    from nucleo.cerebro import EstadoJarvis
-    from nucleo.voz import hablar, frase_aleatoria
+    from nucleo.cerebro import inicializar, procesar_comando, verificar_timeout
+    from nucleo.escucha import escuchar_microfono, recalibrar_microfono
+    from nucleo.voz import detener_tts, esperar_fin_habla
 
     inicializar()
-    hablar(frase_aleatoria("saludo"))
-
-    from nucleo.escucha import escuchar_microfono, recalibrar_microfono
-
-    logger.info("Jarvis activo. Esperando wake word.")
-
-    ciclos_sin_habla = 0
-    MAX_CICLOS_SIN_HABLA_RECALIBRAR = 20
-
-    while True:
-        try:
-            if obtener_estado() != EstadoJarvis.REPOSO:
-                if verificar_timeout():
-                    print("\n[⏱️  Sesión expirada. Volviendo a modo reposo.]")
-                    hablar(frase_aleatoria("reposo"))
-
-            estado_actual = obtener_estado()
-            if estado_actual == EstadoJarvis.REPOSO:
-                print("\n[😴 Modo reposo — Di 'Jarvis' para activarme]", end="", flush=True)
-            elif estado_actual == EstadoJarvis.ESPERANDO_CONFIRMACION:
-                print("\n[❓ Esperando confirmación... ]", end="", flush=True)
-
+    sin_habla = 0
+    try:
+        while True:
+            verificar_timeout()
             texto = escuchar_microfono()
-
-            if not texto:
-                ciclos_sin_habla += 1
-                if ciclos_sin_habla >= MAX_CICLOS_SIN_HABLA_RECALIBRAR:
+            if texto:
+                sin_habla = 0
+                procesar_comando(texto)
+                esperar_fin_habla(timeout=5)
+            else:
+                sin_habla += 1
+                if sin_habla == 20:
                     recalibrar_microfono()
-                    ciclos_sin_habla = 0
-                continue
+                    sin_habla = 0
+    except KeyboardInterrupt:
+        return
+    finally:
+        detener_tts()
 
-            ciclos_sin_habla = 0
-            print(f"\n[👤 Usuario]: '{texto}'")
-            logger.info("Usuario dijo: '%s'", texto)
-            procesar_comando(texto)
 
-        except KeyboardInterrupt:
-            print("\n\n[⚡ Interrupción manual]")
-            hablar("Sistema interrumpido. Hasta luego.")
-            logger.info("Jarvis detenido por KeyboardInterrupt.")
-            break
+def iniciar_jarvis_texto() -> None:
+    """Usa el mismo núcleo con teclado y salida de texto."""
+    configurar_logging()
+    from nucleo.cerebro import Cerebro
 
-        except Exception as e:
-            logger.error("Error en bucle principal: %s", e, exc_info=True)
-            print(f"\n[⚠️  Error en bucle principal: {e}")
-            continue
+    cerebro = Cerebro(salida=lambda texto: None)
+    cerebro.inicializar()
+    try:
+        while True:
+            texto = input("Tú> ").strip()
+            if texto.casefold() in {"salir", "/salir"}:
+                break
+            if texto:
+                if not cerebro.sesion_activa:
+                    cerebro._activar_sesion_silenciosa()
+                respuesta = cerebro.procesar(texto)
+                if respuesta:
+                    print(f"JARVIS> {respuesta}")
+    except (EOFError, KeyboardInterrupt):
+        return
 
 
 def parsear_argumentos() -> argparse.Namespace:
-    parser = argparse.ArgumentParser(
-        description="Inicia Jarvis como asistente de escritorio GTK o en modo consola.",
-        formatter_class=argparse.RawDescriptionHelpFormatter,
-        epilog="""
-Ejemplos:
-  ./venv/bin/python main.py              # Interfaz GTK (modo normal)
-  ./venv/bin/python main.py --console    # Modo consola (fallback sin GTK)
-  ./venv/bin/python main.py --demo       # Interfaz GTK en modo demostración
-        """
-    )
-    parser.add_argument("--console", action="store_true",
-                        help="Ejecutar Jarvis en modo consola clásico (sin GTK).")
-    parser.add_argument("--demo", action="store_true",
-                        help="Iniciar la interfaz GTK en modo demostración visual.")
+    parser = argparse.ArgumentParser(description="Abre JARVIS manualmente.")
+    modos = parser.add_mutually_exclusive_group()
+    modos.add_argument("--console", action="store_true", help="Consola de voz heredada.")
+    modos.add_argument("--text", action="store_true", help="Consola de texto sin micrófono.")
+    modos.add_argument("--gtk", action="store_true", help="Interfaz GTK4 heredada en Linux.")
+    parser.add_argument("--demo", action="store_true", help="Demostración gráfica sin micrófono.")
     return parser.parse_args()
 
 
 if __name__ == "__main__":
     args = parsear_argumentos()
-    if args.console:
+    if args.text:
+        iniciar_jarvis_texto()
+    elif args.console:
         iniciar_jarvis_console()
+    elif args.gtk:
+        sys.exit(iniciar_jarvis_app(modo_demo=args.demo))
     else:
-        exit_code = iniciar_jarvis_app(modo_demo=args.demo)
-        sys.exit(exit_code)
+        from scripts.run_godot_ui import main
+
+        sys.exit(main(["--demo", "--ui-only"] if args.demo else []))

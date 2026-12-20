@@ -282,16 +282,15 @@ def test_install_script_writes_local_launcher_and_desktop_entry(tmp_path):
     assert spec and spec.loader
     spec.loader.exec_module(module)
 
-    result = module.install(enable_autostart=True, home=tmp_path)
+    result = module.install(home=tmp_path)
 
     launcher = Path(result["launcher"])
     desktop = Path(result["desktop"])
-    autostart = Path(result["autostart"])
     assert launcher.name == "jarvis"
     assert launcher.exists()
     assert desktop.read_text(encoding="utf-8").splitlines()[2] == "Name=JARVIS"
     assert "run_godot_ui.py" in launcher.read_text(encoding="utf-8")
-    assert autostart.exists()
+    assert not (tmp_path / ".config" / "autostart").exists()
 
 
 

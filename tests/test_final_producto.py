@@ -1,4 +1,5 @@
 import os
+import socket
 import threading
 import time
 from pathlib import Path
@@ -49,6 +50,7 @@ def test_paleta_expone_estructura_semantica_y_emite_cambio():
         bus.limpiar()
 
 
+@pytest.mark.skipif(not hasattr(socket, "AF_UNIX"), reason="Requiere sockets Unix")
 def test_single_instance_segunda_invocacion_activa_existente(tmp_path, monkeypatch):
     import nucleo.single_instance as single_instance_mod
 
@@ -110,22 +112,6 @@ def test_cerrar_aplicacion_informa_si_no_esta_abierta(mock_proceso, mock_buscar)
 
     assert ok is False
     assert "No encontr" in msg
-
-
-def test_launcher_y_autostart_apuntan_al_launcher_correcto():
-    proyecto = Path(__file__).resolve().parents[1]
-    launcher = proyecto / "jarvis_launcher.sh"
-    desktop = proyecto / "jarvis.desktop"
-    autostart = Path.home() / ".config" / "autostart" / "jarvis.desktop"
-
-    assert launcher.exists()
-    assert os.access(launcher, os.X_OK)
-    assert "venv/bin/python" in launcher.read_text(encoding="utf-8")
-    assert "main.py" in launcher.read_text(encoding="utf-8")
-
-    expected_exec = "Exec=/home/victor/mi_jarvis/jarvis_launcher.sh"
-    assert expected_exec in desktop.read_text(encoding="utf-8")
-    assert expected_exec in autostart.read_text(encoding="utf-8")
 
 
 def test_nucleo_visual_estados_minimos_si_hay_display():

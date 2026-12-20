@@ -101,27 +101,6 @@ class ResponseComposer:
             raw_data=text,
         )
 
-    def compose_llm(self, text: str) -> ComposedResponse:
-        """Compone la respuesta conversacional generada por el LLM."""
-        speech = self._clean_for_tts(text)
-        return ComposedResponse(
-            speech_text=speech,
-            display_text=text,
-            route_type=RouteType.CONVERSATION,
-            variant_id="llm_response",
-            raw_data=text,
-        )
-
-    def compose_tool(self, message: str, intent: str = "", success: bool = True, is_critical: bool = False) -> ComposedResponse:
-        """Compone la respuesta tras la ejecución de una herramienta o plugin."""
-        return ComposedResponse(
-            speech_text=self._clean_for_tts(message),
-            display_text=message,
-            route_type=RouteType.TOOL,
-            variant_id="tool_response",
-            raw_data={"intent": intent, "success": success, "critical": is_critical},
-        )
-
     def _select_variant(self, variants: List[Tuple[str, str]]) -> Tuple[str, str]:
         """Selecciona una variante estilística evitando repetir las usadas recientemente."""
         available = [v for v in variants if v[0] not in self._recent_variant_ids]

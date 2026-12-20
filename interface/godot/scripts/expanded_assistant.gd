@@ -180,7 +180,7 @@ func _build_ui() -> void:
     close.tooltip_text = "Cerrar JARVIS"
     close.focus_mode = Control.FOCUS_NONE
     close.custom_minimum_size = Vector2(34, 30)
-    close.pressed.connect(func(): command_requested.emit("hide_widget", {}))
+    close.pressed.connect(func(): command_requested.emit("exit_jarvis", {}))
     header.add_child(close)
 
     columns = HBoxContainer.new()
@@ -378,13 +378,8 @@ func _render_appearance() -> void:
 
 func _render_general() -> void:
     _add_group("GENERAL")
-    _add_toggle("Iniciar con el sistema", "autostart", bool(_settings.get("autostart", false)))
-    _add_toggle("Mostrar JARVIS al iniciar", "show_widget_on_start", bool(_settings.get("show_widget_on_start", true)))
     _add_info("Modo inicial", String(_settings.get("initial_mode", "COMPACT")))
     _add_toggle("Siempre visible", "always_on_top", bool(_settings.get("always_on_top", false)))
-    _add_toggle("Continuar activo al cerrar", "continue_active_on_close", bool(_settings.get("continue_active_on_close", true)))
-    _add_toggle("Minimizar al cerrar", "minimize_on_close", bool(_settings.get("minimize_on_close", true)))
-    _add_toggle("Notificaciones", "notifications_enabled", bool(_settings.get("notifications_enabled", true)))
     _add_info("Privacidad", "Godot no abre micrófono ni accede a datasets")
     _add_info("Registros", "Gestionados por el núcleo")
     _add_info("Avanzado", "Qt/QML permanece como fallback legacy")

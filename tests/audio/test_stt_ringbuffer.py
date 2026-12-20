@@ -138,7 +138,8 @@ def test_productive_listener_defaults_to_ringbuffer_stt(monkeypatch):
 
     values = iter(["abre firefox", None])
 
-    def fake_stt():
+    def fake_stt(*, stop_event):
+        assert stop_event is listener._stop_event
         calls["stt"] += 1
         value = next(values)
         if value is None:

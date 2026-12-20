@@ -19,14 +19,14 @@ QML_DIR = Path(__file__).resolve().parent / "qml"
 
 
 class JarvisQtApplication:
-    def __init__(self, surface: str = "widget", *, demo: bool = False, screenshot: Optional[Path] = None, duration_ms: Optional[int] = None) -> None:
+    def __init__(self, surface: str = "command_center", *, demo: bool = False, screenshot: Optional[Path] = None, duration_ms: Optional[int] = None) -> None:
         self.surface = surface
         self.demo = demo
         self.screenshot = screenshot
         self.duration_ms = duration_ms
         self.app = QApplication.instance() or QApplication(sys.argv)
         self.app.setApplicationName("JARVIS")
-        self.app.setQuitOnLastWindowClosed(surface != "widget")
+        self.app.setQuitOnLastWindowClosed(True)
         self.bridge = UiBridge(demo=demo)
         self.bridge.commandCenterRequested.connect(self._open_command_center)
         self.engine = QQmlApplicationEngine()
@@ -44,6 +44,7 @@ class JarvisQtApplication:
         self.engine.setInitialProperties({"bridge": self.bridge})
         self.engine.load(QUrl.fromLocalFile(str(qml)))
         if not self.engine.rootObjects():
+            self.bridge.shutdown()
             return 2
         window = self.engine.rootObjects()[0]
         self._bind_bridge(window)
@@ -58,6 +59,8 @@ class JarvisQtApplication:
             return int(self.app.exec())
         finally:
             self._save_widget_geometry(window)
+            if self.tray:
+                self.tray.hide()
             self.bridge.shutdown()
 
 

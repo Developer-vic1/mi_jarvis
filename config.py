@@ -47,7 +47,7 @@ UMBRAL_INTENCION = 65            # score mínimo para aceptar intención
 # ─────────────────────────────────────────────────────────────────────────────
 # APLICACIONES
 # ─────────────────────────────────────────────────────────────────────────────
-APPS_INDEX_PATH = os.path.join(DATOS_DIR, "apps_index.json")
+APPS_INDEX_PATH = os.path.join(os.getenv("JARVIS_DATA_DIR") or DATOS_DIR, "apps_index.json")
 APPS_INDEX_MAX_AGE_HOURS = 24    # regenerar índice si tiene más de N horas
 APPS_DESKTOP_DIRS = [
     "/usr/share/applications/",

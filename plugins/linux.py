@@ -102,15 +102,13 @@ class PluginLinux(plugins.BasePlugin):
     # ── Energía ───────────────────────────────────────────────────────────────
 
     def _apagar(self, entidades: dict, contexto: dict) -> str:
-        if not contexto.get("_confirmado_apagar"):
-            contexto["_confirmado_apagar"] = True
+        if not entidades.get("_confirmado"):
             return "¿Está seguro de que desea apagar el sistema, señor? Di 'sí' para confirmar o 'no' para cancelar."
         ok, _ = _ejecutar(["shutdown", "now"])
         return "Apagando el sistema. Hasta luego, señor." if ok else "No pude apagar el sistema."
 
     def _reiniciar(self, entidades: dict, contexto: dict) -> str:
-        if not contexto.get("_confirmado_reiniciar"):
-            contexto["_confirmado_reiniciar"] = True
+        if not entidades.get("_confirmado"):
             return "¿Está seguro de que desea reiniciar el sistema, señor? Di 'sí' para confirmar o 'no' para cancelar."
         ok, _ = _ejecutar(["reboot"])
         return "Reiniciando el sistema, señor." if ok else "No pude reiniciar. Puede requerir permisos de administrador."

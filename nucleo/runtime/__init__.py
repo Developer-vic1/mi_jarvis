@@ -19,8 +19,6 @@ from nucleo.runtime.hardware_detector import HardwareDetector, hardware_detector
 from nucleo.runtime.resource_manager import ResourceManager, resource_manager
 from nucleo.runtime.inference_planner import InferencePlanner, inference_planner
 from nucleo.runtime.model_scheduler import ModelScheduler, model_scheduler
-from nucleo.runtime.model_registry import ModelRegistry, model_registry
-from nucleo.runtime.portable_runtime import PortableRuntimeManager, portable_runtime_manager
 
 __all__ = [
     "ResourceSnapshot",
@@ -40,8 +38,4 @@ __all__ = [
     "inference_planner",
     "ModelScheduler",
     "model_scheduler",
-    "ModelRegistry",
-    "model_registry",
-    "PortableRuntimeManager",
-    "portable_runtime_manager",
 ]

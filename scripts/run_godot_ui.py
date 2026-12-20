@@ -14,6 +14,7 @@ import subprocess
 import sys
 import time
 from datetime import datetime, timezone
+from contextlib import ExitStack
 from dataclasses import dataclass
 from pathlib import Path
 from typing import Any
@@ -37,25 +38,23 @@ class RuntimeHandle:
     wake_runtime: Any = None
     wake_callback: Any = None
 
+
     def stop(self) -> None:
-        if self.listener:
-            self.listener.detener()
-        if self.monitor:
-            self.monitor.detener()
-        if self.detener_tts:
-            self.detener_tts()
-        if self.wake_runtime:
-            self.wake_runtime.stop()
-        if self.wake_callback:
-            from eventos.bus import bus
-            bus.desuscribir("wake.detected", self.wake_callback)
-        if self.audio_engine and self.audio_engine_started_here:
-            self.audio_engine.stop()
-        try:
-            from nucleo.runtime import portable_runtime_manager
-            portable_runtime_manager.stop_llm()
-        except Exception:
-            pass
+        from eventos.bus import bus
+
+        with ExitStack() as cleanup:
+            if self.detener_tts:
+                cleanup.callback(self.detener_tts)
+            if self.audio_engine and self.audio_engine_started_here:
+                cleanup.callback(self.audio_engine.stop)
+            if self.monitor:
+                cleanup.callback(self.monitor.detener)
+            if self.listener:
+                cleanup.callback(self.listener.detener)
+            if self.wake_runtime:
+                cleanup.callback(self.wake_runtime.stop)
+            if self.wake_callback:
+                cleanup.callback(bus.desuscribir, "wake.detected", self.wake_callback)
 
 
 def start_python_runtime() -> RuntimeHandle:
@@ -70,35 +69,37 @@ def start_python_runtime() -> RuntimeHandle:
 
     inicializar()
 
-    # Iniciar runtime LLM en background sin bloquear Audio/Godot
-    def _iniciar_llm_background():
-        try:
-            from nucleo.runtime import portable_runtime_manager
-            portable_runtime_manager.start_llm(model_id="qwen3-4b-q4km", startup_timeout_sec=15.0)
-        except Exception as exc:
-            import logging
-            logging.getLogger("jarvis.runtime").warning("Arranque de LLM en segundo plano falló: %s", exc)
+    runtime = RuntimeHandle(
+        listener=listener_voz, monitor=monitor_audio,
+        detener_tts=detener_tts, audio_engine=audio_engine,
+    )
+    try:
+        _start_audio_runtime(runtime, procesar_comando, sesion_activa)
+    except BaseException:
+        runtime.stop()
+        raise
+    runtime.started = True
+    return runtime
 
-    import threading
-    llm_startup_thread = threading.Thread(target=_iniciar_llm_background, name="LLMBackgroundStartup", daemon=True)
-    llm_startup_thread.start()
 
-    engine_started_here = False
+def _start_audio_runtime(runtime: RuntimeHandle, procesar_comando, sesion_activa) -> None:
+    audio_engine = runtime.audio_engine
     if not audio_engine.is_running:
         if not audio_engine.start():
             raise RuntimeError(f"AudioEngine no pudo iniciar: {audio_engine.last_capture_error or audio_engine.sample_rate_negotiation}")
-        engine_started_here = True
-    monitor_audio.iniciar()
+        runtime.audio_engine_started_here = True
+    runtime.monitor.iniciar()
 
-    wake_runtime = None
     try:
         from nucleo.audio.wake_word.runtime import WakeWordRuntime
         wake_runtime = WakeWordRuntime(audio_engine=audio_engine)
-        if not wake_runtime.start(start_engine=False, require_vad_speech=True):
-            wake_runtime = None
+        runtime.wake_runtime = wake_runtime
+        wake_runtime.start(start_engine=False, require_vad_speech=True)
     except Exception as exc:
         print(f"Wake word runtime no disponible: {exc}")
-        wake_runtime = None
+        if runtime.wake_runtime:
+            runtime.wake_runtime.stop()
+            runtime.wake_runtime = None
 
     from eventos.bus import bus
     last_wake = {"t": 0.0}
@@ -110,8 +111,18 @@ def start_python_runtime() -> RuntimeHandle:
         procesar_comando("jarvis")
 
     bus.suscribir("wake.detected", _on_wake_detected)
-    listener_voz.iniciar(procesar_comando)
-    return RuntimeHandle(True, listener_voz, monitor_audio, detener_tts, audio_engine, engine_started_here, wake_runtime, _on_wake_detected)
+    runtime.wake_callback = _on_wake_detected
+    runtime.listener.iniciar(procesar_comando)
+
+
+def _stop_renderer(proc: subprocess.Popen) -> None:
+    if proc.poll() is None:
+        proc.terminate()
+        try:
+            proc.wait(timeout=3)
+        except subprocess.TimeoutExpired:
+            proc.kill()
+            proc.wait()
 
 
 def send_control_command(command: str, payload: dict[str, Any] | None = None, *, host: str = DEFAULT_HOST, port: int = DEFAULT_PORT) -> dict[str, Any] | None:
@@ -344,7 +355,7 @@ def _control_command_from_args(args: argparse.Namespace) -> tuple[str, dict[str,
     return None
 
 
-def main() -> int:
+def main(argv: list[str] | None = None) -> int:
     parser = argparse.ArgumentParser(description="Start JARVIS with the Godot primary renderer")
     parser.add_argument("--port", type=int, default=DEFAULT_PORT)
     parser.add_argument("--host", default=DEFAULT_HOST)
@@ -354,7 +365,7 @@ def main() -> int:
     parser.add_argument("--ui-only", action="store_true", help="Do not start the Python voice runtime")
     parser.add_argument("--legacy-stt", action="store_true", help="Use legacy sr.Microphone STT explicitly instead of AudioEngine/RingBuffer STT")
     parser.add_argument("--no-launch", action="store_true", help="Only start the IPC server")
-    parser.add_argument("--mode", choices=["COLLAPSED", "COMPACT", "EXPANDED"], default="COMPACT")
+    parser.add_argument("--mode", choices=["COLLAPSED", "COMPACT", "EXPANDED"], default="EXPANDED")
     parser.add_argument("--show", action="store_true", help="Show an already running widget")
     parser.add_argument("--hide", action="store_true", help="Hide an already running widget")
     parser.add_argument("--settings", action="store_true", help="Open settings on an already running widget")
@@ -371,7 +382,7 @@ def main() -> int:
     parser.add_argument("--renderer-memory-limit-mb", type=int, default=1200, help="Kill Godot renderer if RSS exceeds this budget")
     parser.add_argument("--runtime-diagnostics", action="store_true", help="Record IPC/runtime memory counters while running")
     parser.add_argument("--runtime-diagnostic-interval", type=float, default=5.0)
-    args = parser.parse_args()
+    args = parser.parse_args(argv)
 
     if args.diagnostic_tts_visual:
         return run_diagnostic_tts_visual(args)
@@ -397,13 +408,6 @@ def main() -> int:
     last_runtime_diag = 0.0
     runtime_diag_path = ROOT / "artifacts" / "diagnostics" / "godot_runtime_real.csv"
     try:
-        if not args.ui_only:
-            if args.legacy_stt:
-                os.environ["JARVIS_LEGACY_STT"] = "1"
-            else:
-                os.environ.pop("JARVIS_LEGACY_STT", None)
-            runtime = start_python_runtime()
-            print("JARVIS backend Python iniciado.")
         host, port = server.start()
         print(f"JARVIS IPC escuchando en {host}:{port}")
         if not args.no_launch:
@@ -411,6 +415,15 @@ def main() -> int:
             cmd = launcher.command(port=port, demo=args.demo, mode=args.mode)
             proc = subprocess.Popen(cmd)
             print("JARVIS renderer iniciado:", " ".join(cmd))
+        if not (args.ui_only or args.demo):
+            if args.legacy_stt:
+                os.environ["JARVIS_LEGACY_STT"] = "1"
+            else:
+                os.environ.pop("JARVIS_LEGACY_STT", None)
+            try:
+                runtime = start_python_runtime()
+            except (ImportError, RuntimeError) as exc:
+                print(f"Audio no disponible: {exc}", file=sys.stderr)
         while proc is None or proc.poll() is None:
             if args.runtime_diagnostics and proc is not None and time.monotonic() - last_runtime_diag >= max(0.5, args.runtime_diagnostic_interval):
                 last_runtime_diag = time.monotonic()
@@ -421,16 +434,14 @@ def main() -> int:
                     dump = _write_watchdog_dump(proc, stat, server, runtime, "renderer_memory_limit")
                     print(f"JARVIS renderer detenido por watchdog de memoria: {int(stat['rss_kib'] / 1024)} MB")
                     print(f"diagnostic_dump: {dump}")
-                    proc.terminate()
-                    try:
-                        proc.wait(timeout=3)
-                    except subprocess.TimeoutExpired:
-                        proc.kill()
                     return 137
             time.sleep(0.25)
         return int(proc.returncode or 0)
     except OSError as exc:
-        if "Address already in use" in str(exc):
+        if isinstance(exc, FileNotFoundError) and not args.no_launch and proc is None:
+            print("No se encontró Godot. Prueba python main.py --text para la consola.", file=sys.stderr)
+            return 1
+        if exc.errno in {98, 10048} or getattr(exc, "winerror", None) == 10048:
             try:
                 send_control_command("show_widget", {}, host=args.host, port=args.port)
                 print("JARVIS ya estaba ejecutandose. Mostrando instancia existente.")
@@ -442,14 +453,11 @@ def main() -> int:
         print("Deteniendo JARVIS.")
         return 130
     finally:
-        if proc and proc.poll() is None:
-            proc.terminate()
-            try:
-                proc.wait(timeout=3)
-            except subprocess.TimeoutExpired:
-                proc.kill()
-        server.stop()
-        runtime.stop()
+        with ExitStack() as cleanup:
+            cleanup.callback(runtime.stop)
+            cleanup.callback(server.stop)
+            if proc:
+                cleanup.callback(_stop_renderer, proc)
 
 
 if __name__ == "__main__":

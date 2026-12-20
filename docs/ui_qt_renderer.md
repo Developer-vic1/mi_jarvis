@@ -8,7 +8,7 @@ Bloque JARVIS Immersive UI: renderer real con PySide6/Qt Quick.
 
 ## Superficies
 
-- `scripts/run_jarvis_widget.py`: widget de escritorio con modos collapsed/compact/expanded, transparencia y tray cuando el sistema lo soporta.
+- `scripts/run_jarvis_widget.py --widget`: widget de escritorio con modos collapsed/compact/expanded, transparencia y tray cuando el sistema lo soporta.
 - `scripts/run_jarvis_ui.py`: Command Center con paginas Home, Chat, Voice, Memory, Graph, System y Settings.
 
 Ambas superficies comparten `nucleo.ui.qt_bridge.UiBridge`, que a su vez consume `ImmersiveUiService`. La UI no abre microfono, no llama APIs de training, no cambia modelos activos y no modifica thresholds.
@@ -19,7 +19,7 @@ Ambas superficies comparten `nucleo.ui.qt_bridge.UiBridge`, que a su vez consume
 
 ## Autostart
 
-`scripts/install_jarvis_autostart.py status|install|remove` gestiona autostart de usuario:
+`scripts/install_jarvis_autostart.py status|remove` inspecciona o retira el arranque heredado del usuario.
 
 - Linux: `~/.config/autostart/jarvis-widget.desktop`
 - Windows: `%APPDATA%\Microsoft\Windows\Start Menu\Programs\Startup\jarvis-widget.cmd`

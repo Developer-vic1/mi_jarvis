@@ -53,22 +53,22 @@ def test_cerebro_timeout_inactividad(monkeypatch):
     assert cerebro.estado == EstadoJarvis.REPOSO
 
 
-def test_cerebro_flujo_confirmacion_si_no():
-    cerebro = Cerebro()
+def test_cerebro_flujo_confirmacion_si_no(tmp_path):
+    archivo = tmp_path / "prueba.txt"
+    archivo.touch()
+    cerebro = Cerebro(salida=lambda _: None)
     cerebro._activar_sesion()
-    cerebro._confirmacion_pendiente = {"accion": "eliminar", "ruta": "/tmp/test.txt"}
-    cerebro._estado = EstadoJarvis.ESPERANDO_CONFIRMACION
+    cerebro._contexto["ubicacion_actual"] = str(tmp_path)
 
-    with patch("plugins.archivos.PluginArchivos.confirmar_eliminar", return_value="Archivo eliminado."):
-        res = cerebro.procesar("sí por favor")
-        assert res == "Archivo eliminado."
-        assert cerebro.estado == EstadoJarvis.ESCUCHANDO
+    with patch("plugins.archivos._buscar_local", return_value=str(archivo)):
+        assert "confirmar" in cerebro.procesar("elimina prueba.txt").lower()
+        assert "cancelada" in cerebro.procesar("no, cancela").lower()
+        cerebro.procesar("sí por favor")
+        assert archivo.exists()
 
-    # Prueba respuesta No
-    cerebro._confirmacion_pendiente = {"accion": "eliminar", "ruta": "/tmp/test2.txt"}
-    cerebro._estado = EstadoJarvis.ESPERANDO_CONFIRMACION
-    res_no = cerebro.procesar("no, cancela")
-    assert "cancelada" in res_no.lower()
+        assert "confirmar" in cerebro.procesar("elimina prueba.txt").lower()
+        assert "eliminado" in cerebro.procesar("sí por favor").lower()
+        assert not archivo.exists()
 
 
 def test_eventbus_resiliencia_ante_excepciones_de_listeners():

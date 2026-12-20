@@ -132,30 +132,6 @@ class ConfiguracionJarvisWindow(Gtk.Window):
         lbl_hdr.set_halign(Gtk.Align.START)
         box.append(lbl_hdr)
 
-        # Autostart Linux
-        box_auto = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
-        lbl_auto = Gtk.Label(label="Iniciar automáticamente al encender Linux:")
-        lbl_auto.set_hexpand(True)
-        lbl_auto.set_halign(Gtk.Align.START)
-        sw_auto = Gtk.Switch()
-        desktop_file = os.path.expanduser("~/.config/autostart/jarvis.desktop")
-        sw_auto.set_active(os.path.exists(desktop_file))
-        sw_auto.connect("state-set", self._on_autostart_toggled)
-        box_auto.append(lbl_auto)
-        box_auto.append(sw_auto)
-        box.append(box_auto)
-
-        # Saludo Inicial
-        box_saludo = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
-        lbl_saludo = Gtk.Label(label="Activar saludo dinámico con clima al iniciar:")
-        lbl_saludo.set_hexpand(True)
-        lbl_saludo.set_halign(Gtk.Align.START)
-        sw_saludo = Gtk.Switch()
-        sw_saludo.set_active(True)
-        box_saludo.append(lbl_saludo)
-        box_saludo.append(sw_saludo)
-        box.append(box_saludo)
-
         # Confirmación para oraciones compuestas
         box_comp = Gtk.Box(orientation=Gtk.Orientation.HORIZONTAL, spacing=10)
         lbl_comp = Gtk.Label(label="Pedir confirmación en comandos compuestos o múltiples:")
@@ -351,29 +327,6 @@ class ConfiguracionJarvisWindow(Gtk.Window):
             logger.info("Recalibración ejecutada desde interfaz.")
         except Exception as e:
             logger.error("Error al recalibrar: %s", e)
-
-    def _on_autostart_toggled(self, sw, state) -> bool:
-        desktop_file = os.path.expanduser("~/.config/autostart/jarvis.desktop")
-        if state:
-            os.makedirs(os.path.dirname(desktop_file), exist_ok=True)
-            launcher = os.path.join(
-                os.path.dirname(os.path.dirname(os.path.abspath(__file__))),
-                "jarvis_launcher.sh"
-            )
-            content = f"""[Desktop Entry]
-Type=Application
-Name=JARVIS
-Exec={launcher}
-Hidden=false
-NoDisplay=false
-X-GNOME-Autostart-enabled=true
-"""
-            with open(desktop_file, "w", encoding="utf-8") as f:
-                f.write(content)
-        else:
-            if os.path.exists(desktop_file):
-                os.remove(desktop_file)
-        return False
 
     def _on_ejecutar_diagnostico_clicked(self, btn) -> None:
         try:

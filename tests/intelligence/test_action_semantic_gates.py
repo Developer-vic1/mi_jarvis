@@ -79,7 +79,7 @@ def test_explicit_action_verbs_trigger_tools():
 
 
 def test_pon_un_ejemplo_is_conversational_not_tool():
-    """'pon un ejemplo' debe ser conversacional hacia LLM, no una acción de sistema."""
+    """'pon un ejemplo' debe ser conversacional, no una acción de sistema."""
     res = intelligence_router.route("pon un ejemplo de recursividad")
     assert res.route_type == RouteType.CONVERSATION
     assert res.intent != "ABRIR_APP"

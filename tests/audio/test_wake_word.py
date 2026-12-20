@@ -292,6 +292,7 @@ class FakeEngine:
 
 
 def test_discover_openwakeword_base_model_real_installation():
+    pytest.importorskip("openwakeword")
     from nucleo.audio.wake_word import discover_openwakeword_base_model
 
     path, name = discover_openwakeword_base_model()

@@ -21,7 +21,7 @@ const MODE_COMPACT   := 1
 const MODE_EXPANDED  := 2
 
 var _mode_id          := MODE_COMPACT   # modo activo actual
-var _requested_mode_id := MODE_COMPACT  # modo pedido en CLI / config (convertido UNA vez)
+var _requested_mode_id := MODE_EXPANDED  # modo solicitado al abrir
 
 # ── Geometría por modo ─────────────────────────────────────────────────────────
 var _last_compact_size     := Vector2i(360, 720)
@@ -56,7 +56,7 @@ func _ready() -> void:
 	get_tree().root.transparent_bg = transparent_window
 	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_TRANSPARENT, transparent_window)
 	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, true)
-	_restore_window()   # carga posición, tamaño y _requested_mode_id desde cfg
+	_restore_window()   # carga geometría guardada
 	_build_runtime()
 	_build_surfaces()
 	# Aplicar modo pedido (solo si difiere del default)
@@ -94,11 +94,7 @@ func _process(delta: float) -> void:
 
 func _notification(what: int) -> void:
 	if what == NOTIFICATION_WM_CLOSE_REQUEST:
-		_save_window()
-		if widget and bool(state_controller.settings.get("continue_active_on_close", true)):
-			_hide_window()
-		else:
-			get_tree().quit()
+		_close_jarvis()
 	elif what == NOTIFICATION_RESIZED:
 		# Agrupar notificaciones de resize con debounce
 		_resize_pending = true
@@ -215,16 +211,16 @@ func _build_surfaces() -> void:
 
 	widget.settings_requested.connect(func(): _open_settings_window())
 	widget.expand_requested.connect(func(): _set_mode(MODE_EXPANDED))
-	widget.close_requested.connect(func(): _close_or_hide())
+	widget.close_requested.connect(func(): _close_jarvis())
 	widget.talk_requested.connect(func(): backend.send_command("activar_escucha", {"source": "boton_hablar"}))
 	widget.hide_requested.connect(func(): backend.send_command("hide_widget", {}); _hide_window())
 	widget.show_requested.connect(func(): backend.send_command("show_widget", {}); _show_window())
 	widget.restart_requested.connect(func(): backend.send_command("restart_ui", {}))
-	widget.exit_requested.connect(func(): backend.send_command("exit_jarvis", {}); get_tree().quit())
+	widget.exit_requested.connect(_close_jarvis)
 	widget.set_setting_requested.connect(func(key: String, value): backend.send_command("set_setting", {"key": key, "value": value}))
 
 	expanded.collapse_requested.connect(func(): _set_mode(MODE_COMPACT))
-	expanded.command_requested.connect(func(command: String, payload: Dictionary): backend.send_command(command, payload))
+	expanded.command_requested.connect(_on_expanded_command)
 
 	_on_status_changed(state_controller.snapshot())
 	_on_audio_changed(0.0)
@@ -319,6 +315,12 @@ func _open_settings_window() -> void:
 	if _settings_window:
 		_settings_window.open_settings()
 
+func _on_expanded_command(command: String, payload: Dictionary) -> void:
+	if command == "exit_jarvis":
+		_close_jarvis()
+	else:
+		backend.send_command(command, payload)
+
 func _on_ui_command(command: String, _payload: Dictionary) -> void:
 	match command:
 		"open_settings":
@@ -332,7 +334,7 @@ func _on_ui_command(command: String, _payload: Dictionary) -> void:
 		"show_widget":
 			_show_window()
 		"exit_jarvis":
-			get_tree().quit()
+			_close_jarvis()
 
 # ── Cambio de modo ────────────────────────────────────────────────────────────
 # next_id: MODE_COLLAPSED / MODE_COMPACT / MODE_EXPANDED
@@ -442,13 +444,10 @@ func _layout_surfaces() -> void:
 				expanded.apply_responsive_layout(win_size)
 
 # ── Ventana ───────────────────────────────────────────────────────────────────
-func _close_or_hide() -> void:
-	if bool(state_controller.settings.get("continue_active_on_close", true)):
-		backend.send_command("hide_widget", {})
-		_hide_window()
-	else:
-		backend.send_command("exit_jarvis", {})
-		get_tree().quit()
+func _close_jarvis() -> void:
+	_save_window()
+	get_tree().quit()
+
 
 func _hide_window() -> void:
 	Engine.max_fps = 1
@@ -460,7 +459,6 @@ func _hide_window() -> void:
 
 func _show_window() -> void:
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
-	DisplayServer.window_request_attention()
 	_apply_frame_budget(state_controller.state)
 	if widget and widget.neural_field:
 		widget.neural_field.set_render_enabled(true)
@@ -539,8 +537,6 @@ func _restore_window() -> void:
 		var w    := int(cfg.get_value("window", "width",  360))
 		var h    := int(cfg.get_value("window", "height", 720))
 		var mode := String(cfg.get_value("window", "mode", "COMPACT")).to_upper()
-		# Convertir string guardado → entero UNA SOLA VEZ
-		_requested_mode_id = _mode_str_to_id(mode)
 		# Guardar tamaños históricos
 		if mode == "COMPACT":
 			_last_compact_size = Vector2i(w, h)

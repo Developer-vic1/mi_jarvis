@@ -1,5 +1,9 @@
 # JARVIS Godot UI Architecture
 
+El arranque normal abre el panel expandido de forma manual. Cerrar la ventana
+termina el renderer y el runtime Python. La vista compacta se puede solicitar
+con `--mode COMPACT`.
+
 Visible product name: **JARVIS**. Internal references may say Godot renderer only to distinguish it from legacy Qt/QML code.
 
 ## Renderer Policy

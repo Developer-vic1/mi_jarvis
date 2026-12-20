@@ -62,12 +62,12 @@ class GodotUiSettings:
     reduced_motion: bool = False
     widget_opacity: float = 0.88
     widget_size: str = "COMPACT"
-    initial_mode: str = "COMPACT"
+    initial_mode: str = "EXPANDED"
     always_on_top: bool = False
-    show_widget_on_start: bool = True
-    continue_active_on_close: bool = True
-    minimize_on_close: bool = True
-    notifications_enabled: bool = True
+    show_widget_on_start: bool = False
+    continue_active_on_close: bool = False
+    minimize_on_close: bool = False
+    notifications_enabled: bool = False
     autostart: bool = False
     language: str = "es"
     favorite_capabilities: list[str] = field(
@@ -82,6 +82,14 @@ class GodotUiSettings:
 
     def as_dict(self) -> dict[str, Any]:
         return asdict(self)
+
+
+# Compatibility for older settings snapshots. These controls cannot re-enable
+# startup or conclude a session by hiding the app.
+DISABLED_SETTINGS = {
+    "autostart", "show_widget_on_start", "continue_active_on_close",
+    "minimize_on_close", "notifications_enabled",
+}
 
 
 class GodotSettingsStore:
@@ -118,6 +126,8 @@ class GodotSettingsStore:
         return self._validate(current)
 
     def _validate(self, settings: GodotUiSettings) -> GodotUiSettings:
+        for key in DISABLED_SETTINGS:
+            setattr(settings, key, False)
         settings.sensitivity = _clamp_float(settings.sensitivity, 0.0, 1.0)
         settings.voice_volume = _clamp_float(settings.voice_volume, 0.0, 1.0)
         settings.voice_speed = _clamp_float(settings.voice_speed, 0.5, 1.8)
@@ -149,7 +159,7 @@ class GodotSettingsStore:
             settings.widget_size = "COMPACT"
         settings.initial_mode = str(settings.initial_mode).upper()
         if settings.initial_mode not in WINDOW_MODES:
-            settings.initial_mode = "COMPACT"
+            settings.initial_mode = "EXPANDED"
         settings.language = str(settings.language or "es")[:8]
         settings.favorite_capabilities = [str(item) for item in settings.favorite_capabilities[:8]]
         settings.user_tags = [str(item) for item in settings.user_tags[:24]]

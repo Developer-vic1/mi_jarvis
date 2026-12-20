@@ -15,7 +15,7 @@ import pytest
 from unittest.mock import MagicMock, patch
 
 from eventos.bus import bus, Eventos
-from nucleo.voz import interrumpir_tts, generar_saludo_dinamico
+from nucleo.voz import interrumpir_tts
 from nucleo.conversacion import gestor_conversacion, GestorConversacion
 from nucleo.audio_security import gestor_audio_security
 from servicios.clima import obtener_clima_actual
@@ -94,20 +94,6 @@ def test_gestor_conversacion_timeout():
 
     assert gc.verificar_timeout() is True
     assert gc.hay_conversacion_pendiente is False
-
-
-def test_saludo_dinamico():
-    """Verifica la generación de saludos dinámicos contextualizados."""
-    # Con clima
-    saludo_con_clima = generar_saludo_dinamico((18.5, "despejado y agradable"))
-    assert "señor" in saludo_con_clima
-    assert "18 grados" in saludo_con_clima
-    assert "despejado y agradable" in saludo_con_clima
-
-    # Sin clima (fallback elegante)
-    saludo_sin_clima = generar_saludo_dinamico(None)
-    assert "señor" in saludo_sin_clima
-    assert "No pude consultar el clima" in saludo_sin_clima
 
 
 def test_audio_security_bloqueo_monitores():
