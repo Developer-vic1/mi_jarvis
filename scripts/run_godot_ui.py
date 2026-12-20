@@ -422,6 +422,7 @@ def main(argv: list[str] | None = None) -> int:
     agent_token = secrets.token_hex(32)
     server = GodotIpcServer(
         host=args.host, port=args.port, agent_token=agent_token, agent_voice=not args.ui_only,
+        platform_controls=True,
     )
     proc = None
     last_runtime_diag = 0.0

@@ -169,7 +169,7 @@ def iniciar_jarvis_texto() -> None:
 
     from nucleo.conversacion import GestorConversacion
 
-    cerebro = Cerebro(salida=lambda texto: None, conversacion=GestorConversacion())
+    cerebro = Cerebro(salida=lambda texto: None, conversacion=GestorConversacion(), platform_channel="local_text")
     cerebro.inicializar()
     try:
         while True:
@@ -195,13 +195,28 @@ def parsear_argumentos() -> argparse.Namespace:
     modos.add_argument("--console", action="store_true", help="Consola de voz heredada.")
     modos.add_argument("--text", action="store_true", help="Consola de texto sin micrófono.")
     modos.add_argument("--gtk", action="store_true", help="Interfaz GTK4 heredada en Linux.")
-    parser.add_argument("--demo", action="store_true", help="Demostración gráfica sin micrófono.")
+    modos.add_argument("--demo", action="store_true", help="Demostración gráfica sin micrófono.")
+    modos.add_argument("--grant-root", nargs=2, metavar=("ID", "DIRECTORIO"), help="Concede lectura de una carpeta local.")
+    modos.add_argument("--grant-root-write", nargs=2, metavar=("ID", "DIRECTORIO"),
+                        help="Concede lectura y creación sin sobrescribir dentro de una carpeta local.")
+    modos.add_argument("--grant-repo", nargs=2, metavar=("ID", "REPOSITORIO"),
+                        help="Concede inspección Git local de un repositorio.")
     return parser.parse_args()
 
 
 if __name__ == "__main__":
     args = parsear_argumentos()
-    if args.text:
+    if selected := args.grant_root or args.grant_root_write or args.grant_repo:
+        from nucleo.platform_tools.local import record_grant
+        from nucleo.platform_tools.registry import ToolError
+
+        try:
+            record_grant("repos" if args.grant_repo else "roots", *selected, write=bool(args.grant_root_write))
+        except (OSError, ValueError, ToolError):
+            print("No se pudo guardar la concesión local.", file=sys.stderr)
+            sys.exit(2)
+        print(f"Concesión local registrada: {selected[0]}.")
+    elif args.text:
         iniciar_jarvis_texto()
     elif args.console:
         iniciar_jarvis_console()

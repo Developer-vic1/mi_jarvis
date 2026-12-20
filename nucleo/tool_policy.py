@@ -137,20 +137,15 @@ def execute(
     target: str | None = None,
 ) -> ToolResult:
     """Linearize admission before invoking an existing adapter exactly once."""
-    if not session or not session.active or not routed or not registered or tool in DISALLOWED:
-        return ToolResult("denied", "tool_not_authorized")
-    if not valid_arguments(tool, args, capability=capability):
-        return ToolResult("denied", "invalid_tool_arguments")
-    if not session.begin():
-        return ToolResult("denied", "session_closed")
+    bound_args = args if target is None or not isinstance(args, dict) else args | {"_target": target}
     needs_confirmation = sensitive or tool in SENSITIVE or confirmation is not None
-    if needs_confirmation:
-        if confirmation is None:
-            return ToolResult("needs_confirmation", "confirmation_required")
-        bound_args = args if target is None else args | {"_target": target}
-        status = confirmation.claim(session, tool, bound_args)
-        if status != "authorized":
-            return ToolResult(status, "invalid_or_expired_confirmation")
+    denial = admit(
+        session, tool, bound_args, routed=routed and registered and tool not in DISALLOWED,
+        valid=valid_arguments(tool, args, capability=capability),
+        sensitive=needs_confirmation, confirmation=confirmation,
+    )
+    if denial:
+        return denial
     context = _confirmed_tool.set(tool if needs_confirmation else None)
     try:
         result = invoke()
@@ -161,3 +156,22 @@ def execute(
     finally:
         _confirmed_tool.reset(context)
     return result if isinstance(result, ToolResult) else ToolResult("reported", "legacy_response", result)
+
+
+def admit(
+    session: ToolSession | None, tool: str, args: dict, *, routed: bool, valid: bool,
+    sensitive: bool, confirmation: Confirmation | None = None,
+) -> ToolResult | None:
+    """Shared last authorization decision for legacy and registered adapters."""
+    if session is None or not routed or not session.begin():
+        return ToolResult("denied", "tool_not_authorized")
+    if not valid:
+        return ToolResult("denied", "invalid_tool_arguments")
+    if not (sensitive or confirmation is not None):
+        return None
+    if confirmation is None:
+        return ToolResult("needs_confirmation", "confirmation_required")
+    status = confirmation.claim(session, tool, args)
+    if status != "authorized":
+        return ToolResult(status, "invalid_or_expired_confirmation")
+    return None

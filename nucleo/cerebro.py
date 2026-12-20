@@ -70,10 +70,16 @@ class Cerebro:
     Motor central de Jarvis con gestión de estado conversacional multi-turno.
     """
 
-    def __init__(self, salida=None, *, conversacion: GestorConversacion | None = None, botones=False) -> None:
+    def __init__(
+        self, salida=None, *, conversacion: GestorConversacion | None = None, botones=False,
+        platform_channel: str | None = None,
+    ) -> None:
         self.conversacion = GestorConversacion() if conversacion is None else conversacion
         self._botones = botones
         self._entrada = RLock()
+        self._platform_channel = platform_channel
+        self._platform_runtime = None
+        self._platform_pending = None
         self._salida = salida if salida is not None else lambda texto: hablar(texto)
         self._estado = EstadoJarvis.REPOSO
         self._ultima_actividad = 0.0
@@ -206,6 +212,14 @@ class Cerebro:
         if res.estado == "CONFIRMED" and res.context:
             ctx = res.context
             args = {key: value for key, value in res.entidades.items() if key != "_confirmado"}
+            if self._platform_pending and res.intencion == self._platform_pending.tool_id:
+                request = self._platform_pending
+                self._platform_pending = None
+                if args == request.bound_args:
+                    return self._present_platform(self._platform_runtime.run(request, ctx.confirmation))
+                respuesta = "La decisión no corresponde a los argumentos de la solicitud."
+                self._salida(respuesta)
+                return respuesta
             return self._ejecutar_intencion_directa(
                 res.intencion, args, "", routed=True, confirmation=ctx.confirmation, target=ctx.target,
             )
@@ -218,6 +232,48 @@ class Cerebro:
         self._estado = EstadoJarvis.ESCUCHANDO
         self._salida(message)
         return message
+
+    def _platform_input(self, texto: str, *, route=None) -> str | None:
+        from nucleo.platform_tools.local import legacy_proposal, make_runtime, proposal, summary
+        from nucleo.platform_tools.registry import ToolError
+
+        try:
+            proposed = proposal(texto) if route is None else legacy_proposal(route.intent, route.entities)
+            if proposed is None:
+                return None
+            self.conversacion.cancelar()
+            self._platform_pending = None
+            if self._platform_runtime is None:
+                self._platform_runtime = make_runtime(self.conversacion.session)
+            request = self._platform_runtime.prepare(proposed.key, proposed.args, self._platform_channel)
+            report = self._platform_runtime.run(request)
+        except ToolError as error:
+            self.conversacion.cancelar()
+            self._platform_pending = None
+            heading = "Capacidad no disponible" if error.status in {"unsupported", "not_available"} else "Solicitud denegada"
+            respuesta = f"{heading}. {error.code}."
+            self._salida(respuesta)
+            return respuesta
+        if report.status == "needs_confirmation":
+            self._platform_pending = request
+            pregunta = f"¿Confirmas esta operación? {summary(request.tool_id)}."
+            self.conversacion.registrar_solicitud_confirmacion(
+                request.tool_id, request.tool_id, pregunta, request.bound_args,
+            )
+            bus.emitir("tool.finished", report.public_event())
+            self._estado = EstadoJarvis.ESPERANDO_CONFIRMACION
+            self._salida(pregunta)
+            return pregunta
+        return self._present_platform(report)
+
+    def _present_platform(self, report) -> str:
+        from nucleo.platform_tools.local import describe
+
+        respuesta = describe(report)
+        bus.emitir("tool.finished", report.public_event())
+        self._estado = EstadoJarvis.ESCUCHANDO
+        self._salida(respuesta)
+        return respuesta
 
     def procesar(self, texto_crudo: str) -> Optional[str]:
         with self._entrada:
@@ -247,6 +303,8 @@ class Cerebro:
             texto_crudo = comando_restante
 
         texto_norm = texto_crudo.lower().strip()
+        if self._platform_channel and texto_norm.startswith("herramienta "):
+            return self._platform_input(texto_crudo)
         from nucleo.intelligence import intelligence_router
 
         negado = intelligence_router.is_negated(texto_crudo)
@@ -259,6 +317,11 @@ class Cerebro:
             self._estado = EstadoJarvis.ESCUCHANDO
             self._salida(respuesta)
             return respuesta
+
+        if self._platform_channel:
+            platform_result = self._platform_input(texto_crudo)
+            if platform_result is not None:
+                return platform_result
 
         # ── 2. Cancelación explícita durante conversación activa ──────────────
         if any(c == texto_norm or texto_norm.startswith(c + " ") for c in ["cancelar", "cancela", "olvidate", "olvidalo", "olvídate", "olvídalo", "dejalo", "déjalo", "no importa"]):
@@ -587,6 +650,10 @@ class Cerebro:
                 bus.emitir(Eventos.ESCUCHANDO)
                 return respuesta
 
+            if self._platform_channel:
+                platform_result = self._platform_input(texto_crudo, route=route_res)
+                if platform_result is not None:
+                    return platform_result
             return self._ejecutar_intencion_directa(
                 route_res.intent, route_res.entities, texto_crudo, routed=True,
             )
@@ -631,7 +698,7 @@ class Cerebro:
 # INSTANCIA SINGLETON Y API FUNCIONAL
 # ─────────────────────────────────────────────────────────────────────────────
 
-_cerebro = Cerebro(conversacion=gestor_conversacion, botones=True)
+_cerebro = Cerebro(conversacion=gestor_conversacion, botones=True, platform_channel="voice")
 
 
 def inicializar() -> None:

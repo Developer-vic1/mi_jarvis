@@ -206,6 +206,15 @@ func _apply_capability_result(payload: Dictionary) -> void:
         "timeout":
             set_state("ERROR")
             action_text = "Tiempo de espera agotado"
+        "not_available", "unsupported":
+            set_state("IDLE")
+            action_text = "Capacidad no disponible"
+        "needs_confirmation":
+            set_state("AWAITING_REPLY")
+            action_text = "Se requiere confirmación"
+        "cancelled", "expired":
+            set_state("IDLE")
+            action_text = "Solicitud cerrada"
         "failed":
             set_state("ERROR")
             action_text = "No pude completar la acción"

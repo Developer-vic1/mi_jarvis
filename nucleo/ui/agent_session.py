@@ -24,9 +24,10 @@ ROUTES = {
 
 
 class AgentSession:
-    def __init__(self, publish: Callable[[dict], None], *, voice_enabled: bool = True):
+    def __init__(self, publish: Callable[[dict], None], *, voice_enabled: bool = True, platform_controls: bool = False):
         self.publish = publish
         self.voice_enabled = voice_enabled
+        self.platform_controls = platform_controls
         self._voice_allowed = voice_enabled
         self._lock = threading.RLock()
         self._worker: threading.Thread | None = None
@@ -161,6 +162,7 @@ class AgentSession:
                 if self._brain is None:
                     self._brain = Cerebro(
                         salida=self._speak, conversacion=GestorConversacion(self._session), botones=True,
+                        platform_channel="desktop_text" if self.platform_controls else None,
                     )
                     self._brain.inicializar()
                 brain = self._brain

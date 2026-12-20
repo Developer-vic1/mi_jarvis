@@ -285,9 +285,18 @@ def event_to_messages(event_name: str, data: Optional[dict[str, Any]] = None) ->
         messages.append(GodotIpcMessage("tool_started", {}))
     elif event_name == "tool.finished":
         status = payload.get("status")
-        if status not in ("accepted", "reported", "succeeded", "failed", "denied", "timeout", "expired"):
+        if status not in ("accepted", "reported", "succeeded", "failed", "denied", "timeout", "expired",
+                          "not_available", "unsupported", "needs_confirmation", "cancelled"):
             status = "reported"
-        messages.append(GodotIpcMessage("tool_finished", {"status": status}))
+        public = {"status": status}
+        for key, pattern in (
+            ("request_id", r"[0-9a-f]{32}"), ("correlation_id", r"[0-9a-f]{24}"),
+            ("tool_id", r"[a-z_.]{1,48}"), ("verification", r"[a-z_]{1,24}"),
+        ):
+            value = payload.get(key)
+            if isinstance(value, str) and re.fullmatch(pattern, value):
+                public[key] = value
+        messages.append(GodotIpcMessage("tool_finished", public))
     elif event_name.startswith("memory."):
         messages.append(GodotIpcMessage("memory_activity", {}))
     if _is_public_activity(event_name):
@@ -364,6 +373,7 @@ class GodotIpcServer:
         agent_token: str | None = None,
         agent_voice: bool = True,
         agent_mode: bool = True,
+        platform_controls: bool = False,
     ) -> None:
         if host not in {"127.0.0.1", "localhost"}:
             raise ValueError("godot_ipc_must_bind_localhost")
@@ -379,13 +389,16 @@ class GodotIpcServer:
         self.settings_store = settings_store or GodotSettingsStore()
         self.capability_executor = capability_executor or SafeCapabilityExecutor(event_bus=event_bus)
         self._agent_token = agent_token
+        self._platform_controls = platform_controls
         self._agent_client: _GodotIpcHandler | None = None
         self._agent = None
         self._renderer_session = None
         if agent_token is not None and agent_mode:
             from nucleo.ui.agent_session import AgentSession
 
-            self._agent = AgentSession(self._publish_agent, voice_enabled=agent_voice)
+            self._agent = AgentSession(
+                self._publish_agent, voice_enabled=agent_voice, platform_controls=platform_controls,
+            )
         self.activity_tracker = ActivityStateTracker()
         self._last_activity_broadcast = 0.0
         self._last_high_rate_broadcast: dict[str, float] = {}
@@ -539,6 +552,12 @@ class GodotIpcServer:
             self._handle_set_setting(message.payload)
         elif message.type == "invoke_capability":
             capability_id = str(message.payload.get("capability_id", ""))
+            if self._platform_controls and self._agent:
+                if not capability_id.startswith("OPEN_APP:"):
+                    raise GodotIpcProtocolError("capability_not_available")
+                args = json.dumps({"app_id": capability_id.removeprefix("OPEN_APP:")})
+                self._agent.submit("agent_input", {"text": "herramienta apps.open " + args})
+                return
             session = self._agent.tool_session if self._agent else self._renderer_session
             result = self.capability_executor.execute(capability_id, message.payload, session=session)
             self.broadcast(GodotIpcMessage("capability_result", result))
@@ -565,7 +584,7 @@ class GodotIpcServer:
     def broadcast_status_bundle(self) -> None:
         self.broadcast(GodotIpcMessage("status_snapshot", self.status_snapshot()))
         self.broadcast(GodotIpcMessage("settings_snapshot", self.settings_store.load().as_dict()))
-        self.broadcast(GodotIpcMessage("command_catalog", {"capabilities": [self._public_capability(record) for record in self.capability_executor.catalog()]}))
+        self.broadcast(GodotIpcMessage("command_catalog", {"capabilities": self._catalog()}))
         self.broadcast(GodotIpcMessage("activity_state", self.activity_tracker.state.as_dict()))
 
     def send_status_bundle(self, handler: _GodotIpcHandler) -> None:
@@ -573,7 +592,7 @@ class GodotIpcServer:
         if handler is not self._agent_client:
             return
         self._send_to_handler(handler, GodotIpcMessage("settings_snapshot", self.settings_store.load().as_dict()))
-        self._send_to_handler(handler, GodotIpcMessage("command_catalog", {"capabilities": [self._public_capability(record) for record in self.capability_executor.catalog()]}))
+        self._send_to_handler(handler, GodotIpcMessage("command_catalog", {"capabilities": self._catalog()}))
         self._send_to_handler(handler, GodotIpcMessage("activity_state", self.activity_tracker.state.as_dict()))
 
     @staticmethod
@@ -581,6 +600,18 @@ class GodotIpcServer:
         data = record.as_dict()
         data.pop("command", None)
         return data
+
+    def _catalog(self) -> list[dict]:
+        if not self._platform_controls:
+            return [self._public_capability(record) for record in self.capability_executor.catalog()]
+        import platform
+        from nucleo.platform_tools.windows import WindowsBackend
+
+        if platform.system() != "Windows":
+            return []
+        return [{"id": f"OPEN_APP:{key}", "label": label, "category": "apps", "status": "available",
+                 "action": "OPEN_APP", "safe": True, "requires_confirmation": False, "aliases": [label]}
+                for key, (label, _) in WindowsBackend._apps().items()]
 
     def status_snapshot(self) -> dict[str, Any]:
         settings = self.settings_store.load()
