@@ -1,0 +1,110 @@
+{
+  "rows_inspected": 300,
+  "pending_human_review": 279,
+  "excluded_before_human_review": {
+    "source_label_partial": 6,
+    "exact_duplicate": 7,
+    "source_label_reject": 7,
+    "near_duplicate": 1
+  },
+  "suggested_categories": {
+    "unsupported_request": 254,
+    "ambiguous_request": 7,
+    "non_actionable": 18
+  },
+  "approved_for_training": 0,
+  "excluded_rows": [
+    {
+      "candidate_id": "a1-003",
+      "reason": "source_label_partial"
+    },
+    {
+      "candidate_id": "a1-004",
+      "reason": "source_label_partial"
+    },
+    {
+      "candidate_id": "a1-005",
+      "reason": "source_label_partial"
+    },
+    {
+      "candidate_id": "a1-006",
+      "reason": "source_label_partial"
+    },
+    {
+      "candidate_id": "a1-091",
+      "reason": "exact_duplicate"
+    },
+    {
+      "candidate_id": "a1-102",
+      "reason": "source_label_partial"
+    },
+    {
+      "candidate_id": "a1-125",
+      "reason": "source_label_reject"
+    },
+    {
+      "candidate_id": "a1-127",
+      "reason": "exact_duplicate"
+    },
+    {
+      "candidate_id": "a1-129",
+      "reason": "exact_duplicate"
+    },
+    {
+      "candidate_id": "a1-177",
+      "reason": "source_label_reject"
+    },
+    {
+      "candidate_id": "a1-178",
+      "reason": "source_label_reject"
+    },
+    {
+      "candidate_id": "a1-185",
+      "reason": "exact_duplicate"
+    },
+    {
+      "candidate_id": "a1-215",
+      "reason": "source_label_partial"
+    },
+    {
+      "candidate_id": "a1-222",
+      "reason": "source_label_reject"
+    },
+    {
+      "candidate_id": "a1-223",
+      "reason": "exact_duplicate"
+    },
+    {
+      "candidate_id": "a1-271",
+      "reason": "near_duplicate"
+    },
+    {
+      "candidate_id": "a1-280",
+      "reason": "exact_duplicate"
+    },
+    {
+      "candidate_id": "a1-291",
+      "reason": "source_label_reject"
+    },
+    {
+      "candidate_id": "a1-292",
+      "reason": "source_label_reject"
+    },
+    {
+      "candidate_id": "a1-293",
+      "reason": "source_label_reject"
+    },
+    {
+      "candidate_id": "a1-296",
+      "reason": "exact_duplicate"
+    }
+  ],
+  "name": "a1-oos-v2-bbc6a48049f5",
+  "source_id": "massive_es",
+  "revision": "c3c255de64263536129348a165e680d0798c90b3",
+  "license": "CC-BY-4.0",
+  "raw_sha256": "d36c8a8e94abcf1c796609ccd0dba8d14c19988167ad829412baeca1b97ecb64",
+  "acquisition_receipt_sha256": "bbc6a48049f5b1bc8815946ee8107f7ddaa32941e23c871c3097a9767661f5ab",
+  "review_sheet_sha256": "fe6a6a1257ae89329a7cf89baa1ae1f32fad41937359aa6196cd20c972e1fd64",
+  "data_scope": "original_train_only"
+}

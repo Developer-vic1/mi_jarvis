@@ -1,0 +1,81 @@
+{
+  "fase": "F2-E",
+  "estado": "BLOQUEADA",
+  "base": "6e95bd9",
+  "candidato": "8ebf5460b1d52fcb9da05d4df22441da9608c0db",
+  "tests": {
+    "tests": 772,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 4,
+    "passed": 768,
+    "f2": 51
+  },
+  "rows_authorized_for_training": 0,
+  "steps_of_model_training": 0,
+  "effects_of_experimental_lab": 0,
+  "A1": {
+    "training_cap_after_human_review": 280,
+    "rows_pending_human_review": 279,
+    "excluded": 21,
+    "reviewer_status": "Victor devolverá la hoja",
+    "training_labels_available": 0
+  },
+  "drafts": {
+    "positive_drafts": 285,
+    "positive_classes": {
+      "apps.list": 15,
+      "apps.open": 15,
+      "audio.get": 15,
+      "audio.set_mute": 15,
+      "audio.set_volume": 15,
+      "files.copy": 15,
+      "files.create": 15,
+      "files.list": 15,
+      "files.read": 15,
+      "git.diff": 15,
+      "git.log": 15,
+      "git.status": 15,
+      "power.probe": 15,
+      "power.request_restart": 15,
+      "power.request_shutdown": 15,
+      "system.info": 15,
+      "windows.active": 15,
+      "windows.focus": 15,
+      "windows.list": 15
+    },
+    "positive_jsonl_sha256": "e535a23489bc382fa6c2d89a1c6fbb5a54d4a02b4c3fb1dcc9d9b1026781d64c",
+    "positive_review_sheet_sha256": "6a951b79bbf53caec407135c7a0f134a9591e7ccfd69433683f2fbd18db34d3c",
+    "evaluation_drafts": 76,
+    "evaluation_categories": {
+      "unsupported_request": 56,
+      "ambiguous_request": 10,
+      "non_actionable": 10
+    },
+    "evaluation_jsonl_sha256": "7516d16ef716b90bcb00a48adb791e479cbd6f56c0cb295aa9598c2c13d2391a",
+    "evaluation_review_sheet_sha256": "15f41a912daf0e182ed1bec110e65d3bd900650490e27d65bc49f910d6d74f0b",
+    "holdout_overlap_exact": 0,
+    "holdout_near_matches_trigram_threshold_085": 0,
+    "candidate_comparison_inputs": {
+      "initial_seed_texts": 160,
+      "a1_oos_candidates": 279,
+      "positive_drafts": 285
+    },
+    "holdout_finalized": false,
+    "human_approved": 0,
+    "training_rows": 0
+  },
+  "cuda": {
+    "compatibility_minimal": "passed_ieee_aten",
+    "cudnn_cpu_gpu_parity": "failed_at_unchanged_tolerance",
+    "gpu": "RTX 5060 Laptop GPU",
+    "torch": "2.11.0+cu128"
+  },
+  "pendientes_F1": [
+    "F1-27",
+    "F1-28",
+    "F1-32",
+    "Kali"
+  ],
+  "F3": "sin iniciar"
+}
