@@ -1,0 +1,37 @@
+{
+  "accepted_for_review": 160,
+  "candidate_role_counts": {
+    "labeled": 130,
+    "unlabeled": 30
+  },
+  "catalog_archive_sha256": "f41b6b34032713e407d2685dc40a6f909be9b9991f37968e50da2c5b2fa3ec9e",
+  "external_bytes_downloaded": 0,
+  "groups": 80,
+  "inputs": {
+    "fixture_intents.jsonl": {
+      "bytes": 55076,
+      "rows": 100,
+      "sha256": "b53182ebd7264ea37a1a62f434a854777369ad41f27842129eea5006f2a85325"
+    },
+    "fixture_routing.jsonl": {
+      "bytes": 17926,
+      "rows": 30,
+      "sha256": "efd9ef325c5332c0b6124090bf238f2d41e4b9131e3d628fba59ef8d27340a38"
+    },
+    "fixture_unlabeled.jsonl": {
+      "bytes": 12639,
+      "rows": 30,
+      "sha256": "206053444552f985343785ef333f4cc7d6b36e1868c21879cb2bc59f3fefb04d"
+    }
+  },
+  "mode": "local_seed_review",
+  "output_bytes": 135231,
+  "output_sha256": "95d0ebc9a5672b693e9478acccfcc3d8e16859e5fc47bb9b9a583d3d7b6e35ab",
+  "rejected": 0,
+  "rows_read": 160,
+  "schema_version": 1,
+  "split_counts": {
+    "unassigned": 160
+  },
+  "training_eligible": 0
+}

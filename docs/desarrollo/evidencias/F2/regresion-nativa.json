@@ -1,0 +1,133 @@
+{
+  "base": "081a05577fcf7367316df44106a38140116d82de",
+  "godot": {
+    "port_free_before": true,
+    "scope": "real microphone, Python socket/DNS guard, no speech",
+    "window_count": 1,
+    "window_title": "JARVIS (DEBUG)",
+    "client_size": [
+      560,
+      680
+    ],
+    "ready_ms": 2714,
+    "ipc_healthy": true,
+    "physical_opens_before_interaction": 0,
+    "native_icon": {
+      "16": {
+        "has_window_icon": true,
+        "windows_loaded_ico": true,
+        "pixel_match": true,
+        "matching_pixels": 256,
+        "pixels": 256,
+        "ico_source_size": 16
+      },
+      "32": {
+        "has_window_icon": true,
+        "windows_loaded_ico": true,
+        "pixel_match": true,
+        "matching_pixels": 1024,
+        "pixels": 1024,
+        "ico_source_size": 256
+      }
+    },
+    "typed_input_sent": true,
+    "observed_real_tool": {
+      "tool_id": "system.info",
+      "status": "succeeded",
+      "verification": "verified",
+      "request_correlated": true,
+      "result_correlated": true
+    },
+    "physical_opens_after_text": 0,
+    "manual_input_open_observed": true,
+    "manual_stop_release_observed": true,
+    "reopen_before_close_observed": true,
+    "close_via_native_window": true,
+    "backend_exit_code": 0,
+    "close_ms": 1179,
+    "descendants_exited": true,
+    "port_free_after": true,
+    "opens": 2,
+    "closes": 2,
+    "remote_requests_denied": 0,
+    "greeting_lines": 0
+  },
+  "cierre_con_espia": {
+    "port_free_before": true,
+    "scope": "native close with inert pending effect",
+    "window_count": 1,
+    "window_title": "JARVIS (DEBUG)",
+    "client_size": [
+      560,
+      680
+    ],
+    "ready_ms": 2914,
+    "ipc_healthy": true,
+    "physical_opens_before_interaction": 0,
+    "pending_before_close": true,
+    "second_launch_exit_code": 0,
+    "second_launch_detected_existing": true,
+    "primary_window_retained": true,
+    "close_via_native_window": true,
+    "backend_exit_code": 0,
+    "close_ms": 1617,
+    "descendants_exited": true,
+    "port_free_after": true,
+    "observations": [
+      {
+        "event": "confirmation_pending",
+        "effect_count": 0
+      },
+      {
+        "event": "closed_session",
+        "session_active": false,
+        "prior_request_status": "denied",
+        "effect_count": 0
+      }
+    ],
+    "remote_requests_denied": 0,
+    "greeting_lines": 0
+  },
+  "plataforma": {
+    "applications": {
+      "status": "succeeded",
+      "app": "character_map",
+      "visible_owned_window": true,
+      "one_dispatched_process": true,
+      "closed_by_fixture": true
+    },
+    "windows": {
+      "status": "succeeded",
+      "fixture_windows_listed": 2,
+      "foreground_changed": true,
+      "active_id_matches": true
+    },
+    "audio": {
+      "get_status": "succeeded",
+      "volume_status": "succeeded",
+      "mute_status": "succeeded",
+      "volume_readback_matches": true,
+      "mute_readback_matches": true,
+      "volume_restored": true,
+      "mute_restored": true
+    },
+    "power_probe": {
+      "status": "succeeded",
+      "available": false,
+      "reason": "power_grant_missing",
+      "os_privilege_enabled": false,
+      "physical_operation_executed": false
+    }
+  },
+  "inicio_solo_lectura": {
+    "keys": 6,
+    "folders": 2,
+    "registry_matches": 0,
+    "startup_matches": 0,
+    "task_matches": 0,
+    "service_matches": 0,
+    "mutations": 0
+  },
+  "power_fisico": false,
+  "kali": false
+}

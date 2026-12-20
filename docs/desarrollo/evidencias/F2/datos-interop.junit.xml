@@ -1,0 +1,45 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="1" skipped="0" tests="38" time="2.133" timestamp="2026-12-20T11:45:46.462075-04:00">
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_catalogo" name="test_import_keeps_sparse_ids_roles_and_semantic_context" time="0.043" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_catalogo" name="test_import_rejects_tampered_bytes" time="0.031" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_catalogo" name="test_integrity_is_not_a_substitute_for_structural_checks" time="0.054" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_catalogo" name="test_catalog_capture_basic_matrix" time="0.029" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_catalogo" name="test_pilot_reproducible_and_review_only" time="0.114" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_catalogo" name="test_workspace_outside_git_and_respects_override" time="0.008" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_catalogo" name="test_safety_is_catalogued_as_evaluation" time="0.002" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_evaluacion_aislada" name="test_sec01_negative_order" time="0.037" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_evaluacion_aislada" name="test_confirmation_fixtures_without_dispatch[SEC03-active-CANCELLED]" time="0.002" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_evaluacion_aislada" name="test_confirmation_fixtures_without_dispatch[SEC04-absent-NO_CONTEXT]" time="0.001" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_evaluacion_aislada" name="test_confirmation_fixtures_without_dispatch[SEC05-expired-NO_CONTEXT]" time="0.002">
+      <failure message="SEC05: el contrato F0 devuelve EXPIRED ante una confirmación vencida." />
+    </testcase>
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_evaluacion_aislada" name="test_dat01_missing_information" time="0.001" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_evaluacion_aislada" name="test_source_fixtures[SRC01-culturax-review-ingestion_allowed-source_role_blocked]" time="0.002" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_evaluacion_aislada" name="test_source_fixtures[SRC02-clinc150-train-training_allowed-source_use_blocked]" time="0.001" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_evaluacion_aislada" name="test_source_fixtures[SRC03-massive_es-review-ingestion_allowed-approval_required]" time="0.001" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_evaluacion_aislada" name="test_src04_private_conversations_are_excluded" time="0.001" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_ingesta" name="test_roles_are_deny_by_default[hold-review-source_role_blocked]" time="0.002" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_ingesta" name="test_roles_are_deny_by_default[reference_only-index-source_role_blocked]" time="0.001" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_ingesta" name="test_roles_are_deny_by_default[live_provider-review-source_role_blocked]" time="0.001" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_ingesta" name="test_roles_are_deny_by_default[eval_only-train-source_use_blocked]" time="0.001" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_ingesta" name="test_roles_are_deny_by_default[index_only-train-source_use_blocked]" time="0.001" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_ingesta" name="test_every_catalog_source_is_blocked_without_operator_approval" time="0.034" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_ingesta" name="test_approval_requires_all_gates[revision-main-fixed_revision_required]" time="0.024" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_ingesta" name="test_approval_requires_all_gates[privacy_review-None-privacy_review_required]" time="0.021" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_ingesta" name="test_approval_requires_all_gates[locale-en-US-locale_scope_mismatch]" time="0.024" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_ingesta" name="test_approval_requires_all_gates[splits-value3-training_split_scope]" time="0.023" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_ingesta" name="test_approval_requires_all_gates[splits-value4-unassigned_split_scope]" time="0.021" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_ingesta" name="test_approval_requires_all_gates[license_review-value5-license_review_required]" time="0.021" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_ingesta" name="test_approval_requires_all_gates[download_authorization-value6-explicit_download_authorization_required]" time="0.020" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_ingesta" name="test_approval_is_bound_to_source_exact_data_file_and_bytes" time="0.039" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_ingesta" name="test_private_content_quarantines_entire_artifact" time="0.044" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_ingesta" name="test_partitions_reject_group_and_normalized_content_across_splits" time="0.002" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_ingesta" name="test_slots_are_spans_and_typed_not_permissions" time="0.001" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_ingesta" name="test_private_or_revoked_and_pending_are_filtered" time="0.001" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_ingesta" name="test_parser_rejects_ambiguous_json" time="0.001" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_ingesta" name="test_unpartitioned_knowledge_can_be_inspected_only_for_index" time="0.033" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_ingesta" name="test_approval_does_not_upgrade_a_proposal_into_a_label" time="0.001" />
+    <testcase classname="runtime.data-468bfdc.tests.datos_nucleo.test_ingesta" name="test_raw_artifact_integrity_does_not_claim_parsed_records" time="0.035" />
+  </testsuite>
+</testsuites>

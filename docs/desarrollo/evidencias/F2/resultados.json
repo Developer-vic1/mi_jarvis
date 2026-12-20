@@ -1,0 +1,108 @@
+{
+  "fase": "F2-E",
+  "estado": "BLOQUEADA",
+  "rama": "feature/nlu-own-model",
+  "base_f1": "081a05577fcf7367316df44106a38140116d82de",
+  "candidato_f2": "764a1d5d2e53aa51d4d1d9ffc2ce1a80013bb68c",
+  "fuente_datos_commit": "468bfdc2080a3d96abea14e7d6856d288c961bab",
+  "inspeccion": "2026-12-20T12:05:01-04:00",
+  "F0_W": "APROBADA_CONDICIONAL_WINDOWS",
+  "F1_W": "BLOQUEADA",
+  "pendientes_windows": [
+    "F1-27",
+    "F1-28",
+    "F1-32"
+  ],
+  "Kali": "PENDIENTE",
+  "f0_f1_criterios_preservados": 54,
+  "f2_criterios": 28,
+  "f2_criterios_por_estado": {
+    "APROBADA": 10,
+    "BLOQUEADA": 1,
+    "PARCIAL": 12,
+    "PENDIENTE": 5
+  },
+  "suite_f1_repetida_preflight": {
+    "tests": 721,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 4,
+    "passed": 717,
+    "seconds": 70.667
+  },
+  "suite_candidato": {
+    "tests": 764,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 4,
+    "passed": 760,
+    "seconds": 63.515
+  },
+  "suite_f2": {
+    "tests": 43,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 43,
+    "seconds": 3.929
+  },
+  "suite_datos_compatibilidad": {
+    "tests": 38,
+    "failures": 1,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 37,
+    "seconds": 2.133
+  },
+  "diferencia_datos_interop": {
+    "caso": "SEC05",
+    "esperado_historico": "NO_CONTEXT",
+    "actual_F0": "EXPIRED",
+    "autorizacion_efectiva": false,
+    "contrato_F0": "tests/test_f0_safety.py"
+  },
+  "hardware_preflight": {
+    "OS": "Windows 11 Home",
+    "CPU": "Intel Core i7-14650HX",
+    "RAM_total_visible_MiB": 32397,
+    "RAM_disponible_MiB": 20148,
+    "volumen_libre_GiB": 732.8,
+    "GPU": "NVIDIA GeForce RTX 5060 Laptop GPU",
+    "VRAM_total_MiB": 8151,
+    "VRAM_disponible_MiB": 6623,
+    "driver": "592.19",
+    "CUDA_entrenamiento": "NO_PROBADA",
+    "python": "3.14.11",
+    "audio_python": "3.13.18",
+    "sklearn": "1.10.0",
+    "numpy": "2.5.5",
+    "scipy": "1.18.1",
+    "torch": null,
+    "pyarrow": null,
+    "godot": "4.6.3",
+    "godot_transiciones": 15
+  },
+  "lote_A1": {
+    "estado": "PENDIENTE_AUTORIZACION",
+    "descarga_bytes": 0,
+    "preflight_sin_permiso_exit": 2,
+    "maximo_bytes_propuesto": 786173,
+    "revision": "c3c255de64263536129348a165e680d0798c90b3",
+    "sha256_publicado": "d36c8a8e94abcf1c796609ccd0dba8d14c19988167ad829412baeca1b97ecb64"
+  },
+  "lotes_train_autorizados": 0,
+  "modelos_candidatos_entrenados": 0,
+  "artefactos_pesos_publicados": 0,
+  "criterios_entrenamiento": "PENDIENTE_CONFIRMAR",
+  "fuentes_normativas_sha256": {
+    "AGENTS.md": "eca387040d58167a527f1a4575200e372ddc87cd705853788d7e2ab77dc846f8",
+    "ESTADO_FASES_MI_JARVIS.json": "e5b96e04bd3fc9d5d2bae165b509d6512bef3dd4c553afb70083085f3d8ec524",
+    "FUENTES_PLATAFORMA.md": "d5737bd4ac2add6a05539eab3b42898ce9c8bfed0296e09eb5fa1e3f18eca873",
+    "MATRIZ_PRUEBAS_F0_F1.csv": "a1ac8d5882a94710f2d3e6761400b8ddf47f4971aee8a05900d4d8946535c381",
+    "MATRIZ_PRUEBAS_F2.csv": "1ad44f9a4c0079fbe299b7d9b7d2b430014cfdd9f6ccfac4153e4a565f838a37",
+    "PLAN_DATOS_Y_MODELO_F2.md": "346cca5e21af371f21f1d0a27b6fe5f9f878a5ceff4219e2044738f4f116af93",
+    "PLAN_LOTES_F2.json": "43c246e0d2debadd610ef236084b41621497a642c5bd521557f7cab75be43c57",
+    "PROMPT_FASE_2_CEREBRO_PROPIO.md": "43f6d86268ee7fff97a5d5e69f2b04811ce6754e31152e409a00a521b18df825",
+    "REGLAS_FASES_MI_JARVIS.md": "9ff6586c1c564375d7f89ea3b6930007e1ec931a8d3523a3071b586a3a02a364"
+  }
+}

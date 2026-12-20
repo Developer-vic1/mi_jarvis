@@ -1,0 +1,86 @@
+[
+  {
+    "file": "docs/desarrollo/evidencias/F0/windows-1.1/auditoria-runtime.json",
+    "git_blob": "e2ddbeb6d663b4d37d571820866f1e418b309de8",
+    "sha256": "5a36ab9d07ec1e795ce1d2f986bbf95d0bdad222c5f2007882419d5dd2c40ef4",
+    "bytes": 188
+  },
+  {
+    "file": "docs/desarrollo/evidencias/F0/windows-1.1/informe.md",
+    "git_blob": "cd2f6738b9b1f8ce470c9e7503814e6c27f4d4f6",
+    "sha256": "d1a2aa7cee2b04252b38eaae9309993852c9e31e4afcf163c180110aa9f1328f",
+    "bytes": 2901
+  },
+  {
+    "file": "docs/desarrollo/evidencias/F0/windows-1.1/inicio-windows.json",
+    "git_blob": "467ff1b996bf29c146d30e14fafcbd0855c69d60",
+    "sha256": "146452d0fee1f3d094c68621bb3fc47e0a5c28215282932a42261a0cddb0f1bc",
+    "bytes": 248
+  },
+  {
+    "file": "docs/desarrollo/evidencias/F0/windows-1.1/instancia-cierre.json",
+    "git_blob": "68da61d98ce73e5b82b3a3eb96c1a6de6c5f33a3",
+    "sha256": "ff23f8d46c9db82abbda8cd8bc5bccc754975c768b087ea75544cf233f25f137",
+    "bytes": 1013
+  },
+  {
+    "file": "docs/desarrollo/evidencias/F0/windows-1.1/matriz.csv",
+    "git_blob": "aeb064aaf2916166f745794c84959017a3d4b1fe",
+    "sha256": "99fe4b2b74f1073192ed3c6c24d8f7ac4c711250490aa7f514a755fe511c31ba",
+    "bytes": 20859
+  },
+  {
+    "file": "docs/desarrollo/evidencias/F0/windows-1.1/preparacion-f1w.md",
+    "git_blob": "2f575852a957e8aac3461b77f88beecde065d639",
+    "sha256": "2824f09430bb69113e4c88e48dba4c21cc080b227b591241260ed7e6988fb511",
+    "bytes": 2829
+  },
+  {
+    "file": "docs/desarrollo/evidencias/F0/windows-1.1/resultados.json",
+    "git_blob": "f6479d36e1733bdd6792da19cc07b01c8b5dbe35",
+    "sha256": "bdf6da5c9ed794724a43b522ec9a4cbe7c712b9396e359a79f6f34626b9a31bd",
+    "bytes": 5887
+  },
+  {
+    "file": "docs/desarrollo/evidencias/F0/windows-1.1/ventana-microfono.json",
+    "git_blob": "64fd3e2cc258e62131b654fc11944876c235331b",
+    "sha256": "4321487bb4031949b3e4b48cf98423c3d27a6a5b1fe295dc85294e31bf9bf6d3",
+    "bytes": 781
+  },
+  {
+    "file": "docs/desarrollo/evidencias/F0/windows-1.1/windows.junit.xml",
+    "git_blob": "2286928e004f9ff0098125006501d3a1741f617c",
+    "sha256": "85b701bc8b2bfa6725b82aa61af4864c6e7ce788ee051fe76b7cf924a17d8f84",
+    "bytes": 86098
+  },
+  {
+    "file": "docs/desarrollo/evidencias/F1/windows-1.1/informe.md",
+    "git_blob": "aec4ecdb5ae33829f309de6b635acd4bc6110e21",
+    "sha256": "4bc57b48a896e10b6b11ad2873af9bcf5e3e3f2067bc27333c5aeb1e095ab40a",
+    "bytes": 9352
+  },
+  {
+    "file": "docs/desarrollo/evidencias/F1/windows-1.1/matriz.csv",
+    "git_blob": "58eddc1b3954d2ecc877c25250029f525b9cb259",
+    "sha256": "e87dd7e39beff3bfb1db09ba05cdff8d96d7e4c25f84b738fcf98bc03fa07e08",
+    "bytes": 27391
+  },
+  {
+    "file": "docs/desarrollo/evidencias/F1/windows-1.1/resultados.json",
+    "git_blob": "7a17287827fc3deac46292d4580c95534ca003a9",
+    "sha256": "2633b9eb9f38c87a444360b481473423338f45048e2307b0e912ff93ab122e16",
+    "bytes": 2722
+  },
+  {
+    "file": "docs/desarrollo/evidencias/F1/windows-1.1/windows-nativo.json",
+    "git_blob": "f68d193ebcba19efe01d3b3f8f551e458a8a0407",
+    "sha256": "29191ce5296b2f65328352cf77dd9fea4a420ae54b239937df35d2068e59df65",
+    "bytes": 3726
+  },
+  {
+    "file": "docs/desarrollo/evidencias/F1/windows-1.1/windows.junit.xml",
+    "git_blob": "c04821bf9f0e0000edeadd46af492fa582e646e5",
+    "sha256": "c4fa1b0277c3d3ba6bdc85c04cb939f8f60ea9ee30f03f9b6b2eef0bae84f12b",
+    "bytes": 96290
+  }
+]
