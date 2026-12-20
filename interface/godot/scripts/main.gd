@@ -7,6 +7,12 @@ const AudioReactiveScript := preload("res://scripts/audio_reactive.gd")
 var backend
 var state_controller
 var audio
+var tts_audio
+var agent
+var _agent_snapshot := {}
+var _agent_rendering := true
+var _agent_profile := "MEDIUM"
+var _demo_reduced := false
 var widget
 var expanded
 var _settings_window
@@ -14,14 +20,17 @@ var screenshot_path := ""
 var demo_mode := false
 var demo_state := ""
 var demo_section := ""
+var _demo_clock := 0.0
+var _demo_last_state := ""
 
 # ── Modo: único estado interno entero ──────────────────────────────────────────
 const MODE_COLLAPSED := 0
 const MODE_COMPACT   := 1
 const MODE_EXPANDED  := 2
+const MODE_AGENT     := 3
 
 var _mode_id          := MODE_COMPACT   # modo activo actual
-var _requested_mode_id := MODE_EXPANDED  # modo solicitado al abrir
+var _requested_mode_id := MODE_AGENT  # modo solicitado al abrir
 
 # ── Geometría por modo ─────────────────────────────────────────────────────────
 var _last_compact_size     := Vector2i(360, 720)
@@ -55,7 +64,8 @@ func _ready() -> void:
 	_parse_args()
 	get_tree().root.transparent_bg = transparent_window
 	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_TRANSPARENT, transparent_window)
-	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, true)
+	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, _requested_mode_id != MODE_AGENT)
+	DisplayServer.window_set_title("MI_JARVIS")
 	_restore_window()   # carga geometría guardada
 	_build_runtime()
 	_build_surfaces()
@@ -75,6 +85,12 @@ func _process(delta: float) -> void:
 		state_controller.clear_if_idle()
 	if diagnostic_metrics:
 		_emit_diagnostic_metrics(delta)
+	if _mode_id == MODE_AGENT:
+		var rendering := DisplayServer.window_get_mode() != DisplayServer.WINDOW_MODE_MINIMIZED
+		if rendering != _agent_rendering:
+			_agent_rendering = rendering
+			agent.neural_field.set_render_enabled(rendering and not disable_neural_render)
+			Engine.max_fps = agent.frame_budget() if rendering else 5
 	if demo_mode:
 		_drive_demo(delta)
 	# Debounce de resize
@@ -104,6 +120,8 @@ func _notification(what: int) -> void:
 		_save_timer = 0.0
 
 func _gui_input(event: InputEvent) -> void:
+	if _mode_id == MODE_AGENT:
+		return
 	if event is InputEventMouseButton and event.button_index == MOUSE_BUTTON_LEFT:
 		# Solo iniciar drag en la cabecera (primeros ~58 px), no sobre botones del header
 		if event.pressed:
@@ -141,6 +159,12 @@ func _parse_args() -> void:
 					# Conversión string CLI → entero UNA SOLA VEZ
 					_requested_mode_id = _mode_str_to_id(args[i + 1])
 					i += 1
+			"--profile":
+				if i + 1 < args.size():
+					_agent_profile = args[i + 1].to_upper()
+					i += 1
+			"--reduced-motion":
+				_demo_reduced = true
 			"--demo":
 				demo_mode = true
 			"--diagnostic-metrics":
@@ -165,6 +189,7 @@ func _parse_args() -> void:
 # ── Runtime: backend, estado, audio ──────────────────────────────────────────
 func _build_runtime() -> void:
 	backend = BackendClientScript.new()
+	backend.offline_demo = demo_mode
 	backend.configure(
 		String(ProjectSettings.get_setting("jarvis/ipc_host", "127.0.0.1")),
 		int(ProjectSettings.get_setting("jarvis/ipc_port", 8765))
@@ -176,10 +201,21 @@ func _build_runtime() -> void:
 
 	audio = AudioReactiveScript.new()
 	add_child(audio)
+	tts_audio = AudioReactiveScript.new()
+	add_child(tts_audio)
+	tts_audio.intensity_changed.connect(func(value: float):
+		if agent and _mode_id == MODE_AGENT:
+			agent.neural_field.set_tts_intensity(value)
+	)
 
 	backend.message_received.connect(_on_backend_message)
 	backend.connected_to_backend.connect(func(): state_controller.connection = "local")
 	backend.disconnected_from_backend.connect(func():
+		_agent_snapshot.clear()
+		audio.reset()
+		tts_audio.reset()
+		if agent:
+			agent.disconnected()
 		state_controller.apply_message({"version": 1, "type": "backend_disconnected", "payload": {}})
 	)
 	state_controller.state_changed.connect(_on_state_changed)
@@ -193,6 +229,15 @@ func _build_runtime() -> void:
 
 # ── Superficies: widget compacto + panel expandido ────────────────────────────
 func _build_surfaces() -> void:
+	var agent_scene := load("res://scenes/AgentView.tscn")
+	agent = agent_scene.instantiate()
+	add_child(agent)
+	agent.set_demo(demo_mode)
+	agent.apply_settings({"neural_density": _agent_profile, "reduced_motion": _demo_reduced})
+	agent.command_requested.connect(func(command: String, payload: Dictionary): backend.send_command(command, payload))
+	agent.settings_requested.connect(_open_settings_window)
+	agent.expanded_requested.connect(func(): _set_mode(MODE_EXPANDED, false))
+
 	var widget_scene := load("res://scenes/JarvisWidget.tscn")
 	widget = widget_scene.instantiate()
 	add_child(widget)
@@ -219,7 +264,7 @@ func _build_surfaces() -> void:
 	widget.exit_requested.connect(_close_jarvis)
 	widget.set_setting_requested.connect(func(key: String, value): backend.send_command("set_setting", {"key": key, "value": value}))
 
-	expanded.collapse_requested.connect(func(): _set_mode(MODE_COMPACT))
+	expanded.collapse_requested.connect(func(): _set_mode(MODE_AGENT if _requested_mode_id == MODE_AGENT else MODE_COMPACT, false))
 	expanded.command_requested.connect(_on_expanded_command)
 
 	_on_status_changed(state_controller.snapshot())
@@ -235,10 +280,16 @@ func _build_surfaces() -> void:
 func _on_backend_message(message: Dictionary) -> void:
 	var msg_type := String(message.get("type", ""))
 	var payload: Dictionary = message.get("payload", {})
+	if msg_type == "agent_snapshot":
+		_apply_agent_snapshot(payload)
+		return
 	if msg_type == "audio_level":
-		audio.set_level(float(payload.get("audio_intensity", 0.0)))
+		if _mode_id != MODE_AGENT or (bool(_agent_snapshot.get("microphone_open", false)) and payload.get("source") == "microphone"):
+			audio.set_level(_normalized_level(payload.get("audio_intensity")))
 	elif msg_type == "tts_level":
-		_tts_level = clamp(float(payload.get("tts_level", 0.0)), 0.0, 1.0)
+		_tts_level = _normalized_level(payload.get("tts_level"))
+		if _agent_snapshot.get("state") == "SPEAKING" and payload.get("source") == "tts":
+			tts_audio.set_level(_tts_level)
 		if widget:
 			widget.set_tts_intensity(_tts_level)
 		if expanded and _mode_id == MODE_EXPANDED:
@@ -260,9 +311,30 @@ func _on_backend_message(message: Dictionary) -> void:
 	if expanded and _mode_id == MODE_EXPANDED and not ["audio_level", "tts_level", "activity_state"].has(msg_type):
 		expanded.add_activity(msg_type, payload)
 
+func _normalized_level(value: Variant) -> float:
+	if typeof(value) not in [TYPE_FLOAT, TYPE_INT] or not is_finite(float(value)):
+		return 0.0
+	return clampf(float(value), 0.0, 1.0)
+
+func _apply_agent_snapshot(payload: Dictionary) -> void:
+	var seq: Variant = payload.get("seq")
+	if typeof(seq) not in [TYPE_INT, TYPE_FLOAT] or int(seq) <= int(_agent_snapshot.get("seq", -1)):
+		return
+	if not agent.PALETTE.has(payload.get("state")):
+		return
+	_agent_snapshot = payload
+	if not bool(payload.get("microphone_open", false)):
+		audio.reset()
+	if payload.get("state") != "SPEAKING":
+		tts_audio.reset()
+	agent.apply_snapshot(payload)
+	if _mode_id == MODE_AGENT and _agent_rendering:
+		Engine.max_fps = agent.frame_budget()
+
 # ── Señales del estado ────────────────────────────────────────────────────────
 func _on_state_changed(next_state: String) -> void:
-	_apply_frame_budget(next_state)
+	if _mode_id != MODE_AGENT:
+		_apply_frame_budget(next_state)
 	if widget and widget.neural_field:
 		widget.neural_field.set_agent_state(next_state)
 	if expanded and expanded.neural_field:
@@ -275,19 +347,27 @@ func _on_status_changed(snapshot: Dictionary) -> void:
 		expanded.apply_snapshot(snapshot)
 
 func _on_audio_changed(value: float) -> void:
+	if agent and _mode_id == MODE_AGENT:
+		agent.neural_field.set_audio_intensity(value)
 	if widget:
 		widget.set_audio_intensity(value)
 	if expanded and _mode_id == MODE_EXPANDED:
 		expanded.set_audio_intensity(value)
 
 func _on_activity_changed(activity: Dictionary) -> void:
+	if agent and _mode_id == MODE_AGENT:
+		agent.neural_field.set_activity_state(activity)
 	if widget:
 		widget.apply_activity_state(activity)
 	if expanded and _mode_id == MODE_EXPANDED:
 		expanded.apply_activity_state(activity)
 
 func _on_settings_changed(settings: Dictionary) -> void:
-	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_ALWAYS_ON_TOP, bool(settings.get("always_on_top", false)))
+	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_ALWAYS_ON_TOP, _mode_id != MODE_AGENT and bool(settings.get("always_on_top", false)))
+	if agent and not demo_mode:
+		agent.apply_settings(settings)
+		if _mode_id == MODE_AGENT and _agent_rendering:
+			Engine.max_fps = agent.frame_budget()
 	if widget:
 		widget.apply_settings(settings)
 	if _settings_window:
@@ -352,12 +432,14 @@ func _set_mode(next_id: int, notify_backend := true) -> void:
 		_last_expanded_size = cur_size
 
 	_mode_id = next_id
+	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_BORDERLESS, _mode_id != MODE_AGENT)
+	DisplayServer.window_set_flag(DisplayServer.WINDOW_FLAG_ALWAYS_ON_TOP, _mode_id != MODE_AGENT and bool(state_controller.settings.get("always_on_top", false)))
 
 	# Ajustar geometría de ventana para el nuevo modo
 	_apply_mode_geometry()
 	_layout_surfaces()
 
-	if notify_backend:
+	if notify_backend and _mode_id != MODE_AGENT:
 		match _mode_id:
 			MODE_EXPANDED:
 				backend.send_command("expand_widget", {})
@@ -376,6 +458,17 @@ func _apply_mode_geometry() -> void:
 	var cur_size := DisplayServer.window_get_size()
 	var cur_pos  := DisplayServer.window_get_position()
 
+	if _mode_id == MODE_AGENT:
+		var cfg := ConfigFile.new()
+		cfg.load(_config_path())
+		var maximum := Vector2i(maxi(1, rect.size.x - 24), maxi(1, rect.size.y - 46))
+		var minimum := Vector2i(mini(380, maximum.x), mini(480, maximum.y))
+		get_window().min_size = minimum
+		var requested := Vector2i(cfg.get_value("agent_window", "size", Vector2i(560, 680)))
+		DisplayServer.window_set_size(requested.clamp(minimum, maximum))
+		_center_window_once()
+		return
+	get_window().min_size = Vector2i.ZERO
 	if _mode_id == MODE_EXPANDED:
 		# Restaurar tamaño expandido previo o proponer mínimo necesario
 		var target_size := _last_expanded_size
@@ -409,17 +502,24 @@ func _apply_mode_geometry() -> void:
 func _layout_surfaces() -> void:
 	var win_size      := DisplayServer.window_get_size()
 	var expanded_active := _mode_id == MODE_EXPANDED
+	var agent_active := _mode_id == MODE_AGENT
+	var widget_active := not expanded_active and not agent_active
+	if agent:
+		agent.visible = agent_active
+		agent.neural_field.set_render_enabled(agent_active and _agent_rendering and not disable_neural_render)
+		if agent_active:
+			Engine.max_fps = agent.frame_budget() if _agent_rendering else 5
 	if widget:
-		widget.visible       = not expanded_active
+		widget.visible       = widget_active
 		widget.modulate.a    = 1.0
-		widget.mouse_filter  = Control.MOUSE_FILTER_STOP if not expanded_active else Control.MOUSE_FILTER_IGNORE
+		widget.mouse_filter  = Control.MOUSE_FILTER_STOP if widget_active else Control.MOUSE_FILTER_IGNORE
 		widget.anchor_left   = 0; widget.anchor_top    = 0
 		widget.anchor_right  = 1; widget.anchor_bottom = 1
 		widget.offset_left   = 0; widget.offset_top    = 0
 		widget.offset_right  = 0; widget.offset_bottom = 0
 		if widget.neural_field and widget.neural_field.has_method("set_render_enabled"):
-			widget.neural_field.set_render_enabled(not expanded_active)
-		if not expanded_active and widget.has_method("apply_responsive_layout"):
+			widget.neural_field.set_render_enabled(widget_active and not disable_neural_render)
+		if widget_active and widget.has_method("apply_responsive_layout"):
 			widget.apply_responsive_layout(win_size)
 	if expanded:
 		expanded.visible      = expanded_active
@@ -430,7 +530,7 @@ func _layout_surfaces() -> void:
 		expanded.offset_left  = 0; expanded.offset_top    = 0
 		expanded.offset_right = 0; expanded.offset_bottom = 0
 		if expanded.neural_field and expanded.neural_field.has_method("set_render_enabled"):
-			expanded.neural_field.set_render_enabled(expanded_active)
+			expanded.neural_field.set_render_enabled(expanded_active and not disable_neural_render)
 		if expanded_active:
 			expanded.apply_snapshot(state_controller.snapshot())
 			if _expanded_settings_dirty:
@@ -460,10 +560,7 @@ func _hide_window() -> void:
 func _show_window() -> void:
 	DisplayServer.window_set_mode(DisplayServer.WINDOW_MODE_WINDOWED)
 	_apply_frame_budget(state_controller.state)
-	if widget and widget.neural_field:
-		widget.neural_field.set_render_enabled(true)
-	if expanded and expanded.neural_field:
-		expanded.neural_field.set_render_enabled(true)
+	_layout_surfaces()
 
 func _apply_frame_budget(current_state: String) -> void:
 	if current_state in ["IDLE", "BACKEND_DISCONNECTED"]:
@@ -472,7 +569,11 @@ func _apply_frame_budget(current_state: String) -> void:
 		Engine.max_fps = 30
 
 # ── Demo ──────────────────────────────────────────────────────────────────────
-func _drive_demo(_delta: float) -> void:
+func _drive_demo(delta: float) -> void:
+	if _mode_id == MODE_AGENT:
+		_demo_clock += delta
+		_drive_agent_demo()
+		return
 	var states := ["IDLE", "WAKE", "LISTENING", "UNDERSTANDING", "THINKING", "EXECUTING", "SPEAKING", "SUCCESS"]
 	var idx := int(Time.get_ticks_msec() / 1800) % states.size()
 	var selected_state: String = demo_state if demo_state != "" else String(states[idx])
@@ -498,6 +599,36 @@ func _drive_demo(_delta: float) -> void:
 	state_controller.status_changed.emit(state_controller.snapshot())
 	audio.set_level((sin(Time.get_ticks_msec() * 0.006) + 1.0) * 0.5)
 
+func _drive_agent_demo() -> void:
+	var states := ["IDLE", "LISTENING", "THINKING", "SPEAKING", "LEARNING", "EXECUTING", "CONFIRMATION", "ERROR", "SUCCESS", "BACKEND_DISCONNECTED"]
+	var selected: String = demo_state if agent.PALETTE.has(demo_state) else states[int(_demo_clock / 2.2) % states.size()]
+	var details := {
+		"LISTENING": "Una frase · micrófono de demostración",
+		"THINKING": "Verificando la intención de la petición",
+		"SPEAKING": "Respuesta de demostración",
+		"LEARNING": "Simulación de una relación guardada",
+		"EXECUTING": "Acción de prueba en curso",
+		"CONFIRMATION": "¿Confirmas los cambios de esta prueba?",
+		"ERROR": "No se pudo completar la acción de prueba.",
+		"BACKEND_DISCONNECTED": "El núcleo local no está conectado.",
+	}
+	var microphone := selected == "LISTENING"
+	if _demo_last_state != selected:
+		_demo_last_state = selected
+		agent.apply_snapshot({
+			"state": selected, "detail": details.get(selected, ""),
+			"microphone_open": microphone, "listening_requested": microphone, "voice_enabled": true,
+			"route": ["Petición", "Interpretación", "Cálculo local"] if selected == "THINKING" else [
+				"Petición", "Intención", "Herramienta"] if selected == "EXECUTING" else [],
+			"route_lane": 2 if selected in ["THINKING", "EXECUTING"] else 0,
+			"memory_total": 46 if selected == "LEARNING" else 28,
+		})
+		agent.neural_field.set_activity_state({"memory_activity": 0.6 if selected == "THINKING" else 0.0})
+		Engine.max_fps = agent.frame_budget()
+	var level := (sin(_demo_clock * 8.0) + 1.0) * 0.40 + 0.10
+	agent.neural_field.set_audio_intensity(level if microphone else 0.0)
+	agent.neural_field.set_tts_intensity(level if selected == "SPEAKING" else 0.0)
+
 # ── Diagnóstico ───────────────────────────────────────────────────────────────
 func _emit_diagnostic_metrics(delta: float) -> void:
 	_diag_accumulator += delta
@@ -506,12 +637,15 @@ func _emit_diagnostic_metrics(delta: float) -> void:
 	_diag_accumulator = 0.0
 	var metrics := {
 		"fps":               Performance.get_monitor(Performance.TIME_FPS),
+		"frame_ms":          delta * 1000.0,
+		"static_bytes":      OS.get_static_memory_usage(),
+		"video_bytes":       RenderingServer.get_rendering_info(RenderingServer.RENDERING_INFO_VIDEO_MEM_USED),
 		"object_count":      Performance.get_monitor(Performance.OBJECT_COUNT),
 		"node_count":        Performance.get_monitor(Performance.OBJECT_NODE_COUNT),
 		"resource_count":    Performance.get_monitor(Performance.OBJECT_RESOURCE_COUNT),
 		"orphan_node_count": Performance.get_monitor(Performance.OBJECT_ORPHAN_NODE_COUNT),
 		"waveform_length":   widget.get_waveform_length() if widget and widget.has_method("get_waveform_length") else 0,
-		"pulse_count":       widget.neural_field.get_active_pulse_count() if widget and widget.neural_field and widget.neural_field.has_method("get_active_pulse_count") else 0
+		"pulse_count":       agent.neural_field.get_active_pulse_count() if _mode_id == MODE_AGENT else widget.neural_field.get_active_pulse_count() if widget and widget.neural_field and widget.neural_field.has_method("get_active_pulse_count") else 0
 	}
 	print("JARVIS_GODOT_METRICS=" + JSON.stringify(metrics))
 
@@ -569,7 +703,15 @@ func _center_window_once() -> void:
 	DisplayServer.window_set_position(Vector2i(cx, cy))
 
 func _save_window() -> void:
-	var cfg    := ConfigFile.new()
+	if demo_mode:
+		return
+	var cfg := ConfigFile.new()
+	cfg.load(_config_path())
+	if _mode_id == MODE_AGENT:
+		if DisplayServer.window_get_mode() == DisplayServer.WINDOW_MODE_WINDOWED:
+			cfg.set_value("agent_window", "size", DisplayServer.window_get_size())
+			cfg.save(_config_path())
+		return
 	var pos    := DisplayServer.window_get_position()
 	var wsize  := DisplayServer.window_get_size()
 	cfg.set_value("window", "x",      pos.x)
@@ -607,12 +749,14 @@ func _clamp_position(pos: Vector2i, window_size: Vector2i) -> Vector2i:
 # ── Helpers de conversión de modo ─────────────────────────────────────────────
 func _mode_str_to_id(s: String) -> int:
 	match s.to_upper():
+		"AGENT": return MODE_AGENT
 		"EXPANDED":  return MODE_EXPANDED
 		"COLLAPSED": return MODE_COLLAPSED
 		_:           return MODE_COMPACT
 
 func _mode_id_to_str(id: int) -> String:
 	match id:
+		MODE_AGENT: return "AGENT"
 		MODE_EXPANDED:  return "EXPANDED"
 		MODE_COLLAPSED: return "COLLAPSED"
 		_:              return "COMPACT"

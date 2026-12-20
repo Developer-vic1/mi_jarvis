@@ -1,10 +1,13 @@
 # JARVIS Godot UI Architecture
 
-El arranque normal abre el panel expandido de forma manual. Cerrar la ventana
-termina el renderer y el runtime Python. La vista compacta se puede solicitar
-con `--mode COMPACT`.
+El arranque manual abre la ventana **MI_JARVIS** en modo agente. El modo expandido
+se abre desde Actividad, los ajustes viven en una ventana secundaria y el widget
+sigue disponible mediante `--mode COMPACT`. Cerrar la ventana principal
+termina el renderer y el backend.
 
-Visible product name: **JARVIS**. Internal references may say Godot renderer only to distinguish it from legacy Qt/QML code.
+El contrato y la validación del modo agente están en
+[Neural Core híbrido](desarrollo/neural-core.md). Los contratos descritos abajo
+también se conservan para los modos explícitos anteriores.
 
 ## Renderer Policy
 

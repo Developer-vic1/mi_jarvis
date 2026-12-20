@@ -1,6 +1,6 @@
 # MI_JARVIS
 
-Asistente personal de escritorio en Python con núcleo determinista, memoria SQLite, plugins, macros e interfaz Godot. El arranque es manual y silencioso.
+Asistente personal de escritorio en Python con núcleo determinista, memoria SQLite, plugins, macros e interfaz Godot. El arranque es manual y silencioso. La ventana Neural Core abre el micrófono al pulsar Hablar y comparte el cerebro determinista con el modo de texto.
 
 ## Instalar y abrir
 
@@ -28,4 +28,4 @@ python main.py
 
 El cerebro usa `nucleo/intelligence`, `nucleo/nlp.py` y `nucleo/conversacion.py` para resolver solicitudes y despachar herramientas. Audio, memoria e interfaz publican eventos mediante `eventos/bus.py`. La transcripción de voz heredada usa Google Speech Recognition. Las consultas deterministas de texto funcionan localmente.
 
-Consulta el [flujo Git](docs/desarrollo/flujo-git.md), las [operaciones repetibles](docs/desarrollo/operaciones.md) y el [informe de estabilización](docs/desarrollo/estabilizacion.md).
+Consulta la [guía Neural Core](docs/desarrollo/neural-core.md), el [flujo Git](docs/desarrollo/flujo-git.md), las [operaciones repetibles](docs/desarrollo/operaciones.md) y el [informe de estabilización](docs/desarrollo/estabilizacion.md).

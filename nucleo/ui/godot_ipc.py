@@ -7,6 +7,7 @@ sent back to Python as validated command messages.
 
 from __future__ import annotations
 
+import hmac
 import json
 import socket
 import socketserver
@@ -25,7 +26,10 @@ DEFAULT_HOST = "127.0.0.1"
 DEFAULT_PORT = 8765
 MAX_MESSAGE_BYTES = 64 * 1024
 
+AGENT_COMMANDS = {"agent_attach", "agent_input", "agent_listen", "agent_stop", "agent_decide"}
+
 OUTBOUND_TYPES = {
+    "agent_snapshot",
     "hello",
     "state_changed",
     "audio_level",
@@ -53,7 +57,7 @@ OUTBOUND_TYPES = {
     "error",
 }
 
-COMMAND_TYPES = {
+COMMAND_TYPES = AGENT_COMMANDS | {
     "activar_escucha",
     "toggle_mic",
     "toggle_wake",
@@ -182,7 +186,7 @@ def validate_message(data: Any, *, inbound: bool = False) -> GodotIpcMessage:
     if not isinstance(data, dict):
         raise GodotIpcProtocolError("message_not_object")
     version = data.get("version")
-    if version != PROTOCOL_VERSION:
+    if type(version) is not int or version != PROTOCOL_VERSION:
         raise GodotIpcProtocolError(f"unsupported_version:{version}")
     msg_type = data.get("type")
     if not isinstance(msg_type, str) or not msg_type:
@@ -193,7 +197,28 @@ def validate_message(data: Any, *, inbound: bool = False) -> GodotIpcMessage:
     payload = data.get("payload", {})
     if not isinstance(payload, dict):
         raise GodotIpcProtocolError("payload_not_object")
-    return GodotIpcMessage(type=msg_type, payload=payload, version=version, timestamp=float(data.get("timestamp", time.time())))
+    timestamp = data.get("timestamp", time.time())
+    if type(timestamp) not in (float, int) or not 0 <= timestamp < 100_000_000_000:
+        raise GodotIpcProtocolError("invalid_timestamp")
+    if inbound and msg_type in AGENT_COMMANDS:
+        _validate_agent_payload(msg_type, payload)
+    return GodotIpcMessage(type=msg_type, payload=payload, version=version, timestamp=timestamp)
+
+
+def _validate_agent_payload(command: str, payload: dict) -> None:
+    if command == "agent_attach":
+        token = payload.get("token")
+        valid = isinstance(token, str) and len(token) == 64 and token.isascii()
+    elif command == "agent_input":
+        value = payload.get("text")
+        valid = isinstance(value, str) and 0 < len(value.strip()) <= 500 and value.isprintable()
+    elif command == "agent_decide":
+        identifier = payload.get("id")
+        valid = isinstance(identifier, str) and 0 < len(identifier) <= 64 and type(payload.get("confirmed")) is bool
+    else:
+        valid = not payload
+    if not valid:
+        raise GodotIpcProtocolError("invalid_agent_payload")
 
 
 def encode_message(message: GodotIpcMessage | dict[str, Any]) -> bytes:
@@ -205,7 +230,10 @@ def decode_message(line: bytes | str, *, inbound: bool = True) -> GodotIpcMessag
     if isinstance(line, bytes):
         if len(line) > MAX_MESSAGE_BYTES:
             raise GodotIpcProtocolError("message_too_large")
-        line = line.decode("utf-8")
+        try:
+            line = line.decode("utf-8")
+        except UnicodeDecodeError as exc:
+            raise GodotIpcProtocolError("invalid_encoding") from exc
     try:
         data = json.loads(line)
     except json.JSONDecodeError as exc:
@@ -264,16 +292,23 @@ class _GodotTcpServer(socketserver.ThreadingTCPServer):
 
 
 class _GodotIpcHandler(socketserver.StreamRequestHandler):
+    disable_nagle_algorithm = True
+
     def setup(self) -> None:
         super().setup()
+        self.write_lock = threading.Lock()
         self.server.bridge._register_client(self)  # type: ignore[attr-defined]
 
     def handle(self) -> None:
-        self.server.bridge._send_to_handler(self, GodotIpcMessage("hello", self.server.bridge.status_snapshot()))  # type: ignore[attr-defined]
-        self.server.bridge._send_to_handler(self, GodotIpcMessage("settings_snapshot", self.server.bridge.settings_store.load().as_dict()))  # type: ignore[attr-defined]
-        self.server.bridge._send_to_handler(self, GodotIpcMessage("activity_state", self.server.bridge.activity_tracker.state.as_dict()))  # type: ignore[attr-defined]
+        bridge: GodotIpcServer = self.server.bridge  # type: ignore[attr-defined]
+        bridge._send_to_handler(self, GodotIpcMessage("hello", bridge.status_snapshot()))
+        if bridge._agent is None:
+            bridge._send_to_handler(self, GodotIpcMessage("settings_snapshot", bridge.settings_store.load().as_dict()))
+            bridge._send_to_handler(self, GodotIpcMessage("activity_state", bridge.activity_tracker.state.as_dict()))
         try:
-            for raw in self.rfile:
+            while raw := self.rfile.readline(MAX_MESSAGE_BYTES + 1):
+                if len(raw) > MAX_MESSAGE_BYTES:
+                    return
                 try:
                     message = decode_message(raw.rstrip(b"\n"), inbound=True)
                     self.server.bridge.handle_command(message, source=self)  # type: ignore[attr-defined]
@@ -301,6 +336,8 @@ class GodotIpcServer:
         status_provider: Optional[Callable[[], dict[str, Any]]] = None,
         settings_store: GodotSettingsStore | None = None,
         capability_executor: SafeCapabilityExecutor | None = None,
+        agent_token: str | None = None,
+        agent_voice: bool = True,
     ) -> None:
         if host not in {"127.0.0.1", "localhost"}:
             raise ValueError("godot_ipc_must_bind_localhost")
@@ -315,6 +352,13 @@ class GodotIpcServer:
         self._running = False
         self.settings_store = settings_store or GodotSettingsStore()
         self.capability_executor = capability_executor or SafeCapabilityExecutor(event_bus=event_bus)
+        self._agent_token = agent_token
+        self._agent_client: _GodotIpcHandler | None = None
+        self._agent = None
+        if agent_token is not None:
+            from nucleo.ui.agent_session import AgentSession
+
+            self._agent = AgentSession(self._publish_agent, voice_enabled=agent_voice)
         self.activity_tracker = ActivityStateTracker()
         self._last_activity_broadcast = 0.0
         self._last_high_rate_broadcast: dict[str, float] = {}
@@ -349,6 +393,8 @@ class GodotIpcServer:
 
     def stop(self) -> None:
         if not self._running:
+            if self._agent:
+                self._agent.close()
             return
         try:
             self.event_bus.desuscribir("*", self._on_bus_event)
@@ -371,6 +417,8 @@ class GodotIpcServer:
         self._server = None
         self._thread = None
         self._running = False
+        if self._agent:
+            self._agent.close()
 
     def broadcast(self, message: GodotIpcMessage | dict[str, Any]) -> None:
         msg = message if isinstance(message, GodotIpcMessage) else validate_message(message, inbound=False)
@@ -378,16 +426,57 @@ class GodotIpcServer:
         with self._lock:
             self._outbound_counts[msg.type] += 1
             self._recent_ipc.append({"direction": "out", "type": msg.type, "timestamp": round(time.time(), 3)})
-            clients = list(self._clients)
+            clients = [self._agent_client] if self._agent else list(self._clients)
         for client in clients:
+            if client is not None:
+                self._write(client, payload)
+
+    def _write(self, handler: _GodotIpcHandler, payload: bytes) -> None:
+        try:
+            with handler.write_lock:
+                handler.wfile.write(payload)
+        except OSError:
             try:
-                client.wfile.write(payload)
-                client.wfile.flush()
+                handler.request.shutdown(socket.SHUT_RDWR)
             except OSError:
-                self._unregister_client(client)
+                pass
+
+    def _publish_agent(self, snapshot: dict) -> None:
+        client = self._agent_client
+        if client is not None:
+            self._send_to_handler(client, GodotIpcMessage("agent_snapshot", snapshot))
+
+    def tick_agent(self) -> None:
+        if self._agent:
+            self._agent.tick()
 
     def handle_command(self, message: GodotIpcMessage, source: _GodotIpcHandler | None = None) -> None:
         validate_message(message.as_dict(), inbound=True)
+        if message.type in AGENT_COMMANDS:
+            if not self._agent or source is None:
+                return
+            if message.type == "agent_attach":
+                if not hmac.compare_digest(message.payload["token"], self._agent_token):
+                    raise GodotIpcProtocolError("unauthorized_renderer")
+                with self._lock:
+                    if self._agent_client is not None and source is not self._agent_client:
+                        raise GodotIpcProtocolError("renderer_already_connected")
+                    self._agent_client = source
+                self._agent.set_voice_allowed(not self.settings_store.load().mic_muted)
+                self._agent.connect()
+            elif source is self._agent_client:
+                self._agent.submit(message.type, message.payload)
+            return
+        if self._agent:
+            if message.type == "activar_escucha":
+                if source is not None and source is self._agent_client:
+                    self._agent.submit("agent_listen", {})
+                return
+            if message.type in {"invoke_capability", "set_setting", "toggle_mic", "toggle_wake", "exit_jarvis"}:
+                if source is None or source is not self._agent_client:
+                    return
+                if message.type == "invoke_capability" and self._agent.blocks_tools:
+                    return
         with self._lock:
             self._inbound_counts[message.type] += 1
             self._recent_ipc.append({"direction": "in", "type": message.type, "timestamp": round(time.time(), 3)})
@@ -403,6 +492,8 @@ class GodotIpcServer:
         elif message.type == "toggle_mic":
             current = self.settings_store.load()
             settings = self.settings_store.update("mic_muted", not current.mic_muted)
+            if self._agent:
+                self._agent.set_voice_allowed(not settings.mic_muted)
             self.event_bus.emitir("ui.godot.setting_requested", {"key": "mic_muted", "value": settings.mic_muted})
             self.broadcast(GodotIpcMessage("settings_snapshot", settings.as_dict()))
             self.broadcast(GodotIpcMessage("status_snapshot", self.status_snapshot()))
@@ -446,6 +537,8 @@ class GodotIpcServer:
 
     def send_status_bundle(self, handler: _GodotIpcHandler) -> None:
         self._send_to_handler(handler, GodotIpcMessage("status_snapshot", self.status_snapshot()))
+        if self._agent is not None and handler is not self._agent_client:
+            return
         self._send_to_handler(handler, GodotIpcMessage("settings_snapshot", self.settings_store.load().as_dict()))
         self._send_to_handler(handler, GodotIpcMessage("command_catalog", {"capabilities": [record.as_dict() for record in self.capability_executor.catalog()]}))
         self._send_to_handler(handler, GodotIpcMessage("activity_state", self.activity_tracker.state.as_dict()))
@@ -474,6 +567,8 @@ class GodotIpcServer:
         except ValueError as exc:
             self.broadcast(GodotIpcMessage("error", {"error": str(exc), "setting": key}))
             return
+        if self._agent and key == "mic_muted":
+            self._agent.set_voice_allowed(not settings.mic_muted)
         self.event_bus.emitir("ui.godot.setting_requested", {"key": key, "value": getattr(settings, key)})
         self.broadcast(GodotIpcMessage("settings_changed", {"key": key, "value": getattr(settings, key)}))
         self.broadcast(GodotIpcMessage("settings_snapshot", settings.as_dict()))
@@ -516,8 +611,12 @@ class GodotIpcServer:
             self._clients.add(handler)
 
     def _unregister_client(self, handler: _GodotIpcHandler) -> None:
+        if self._agent and handler is self._agent_client:
+            self._agent.disconnect()
         with self._lock:
             self._clients.discard(handler)
+            if handler is self._agent_client:
+                self._agent_client = None
 
     def diagnostics_snapshot(self) -> dict[str, Any]:
         with self._lock:
@@ -532,14 +631,10 @@ class GodotIpcServer:
             }
 
     def _send_to_handler(self, handler: _GodotIpcHandler, message: GodotIpcMessage) -> None:
-        try:
-            with self._lock:
-                self._outbound_counts[message.type] += 1
-                self._recent_ipc.append({"direction": "out", "type": message.type, "timestamp": round(time.time(), 3)})
-            handler.wfile.write(encode_message(message))
-            handler.wfile.flush()
-        except OSError:
-            self._unregister_client(handler)
+        with self._lock:
+            self._outbound_counts[message.type] += 1
+            self._recent_ipc.append({"direction": "out", "type": message.type, "timestamp": round(time.time(), 3)})
+        self._write(handler, encode_message(message))
 
 
 class GodotRendererLauncher:

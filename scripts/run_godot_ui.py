@@ -9,6 +9,7 @@ import csv
 import json
 import math
 import shutil
+import secrets
 import socket
 import subprocess
 import sys
@@ -365,7 +366,8 @@ def main(argv: list[str] | None = None) -> int:
     parser.add_argument("--ui-only", action="store_true", help="Do not start the Python voice runtime")
     parser.add_argument("--legacy-stt", action="store_true", help="Use legacy sr.Microphone STT explicitly instead of AudioEngine/RingBuffer STT")
     parser.add_argument("--no-launch", action="store_true", help="Only start the IPC server")
-    parser.add_argument("--mode", choices=["COLLAPSED", "COMPACT", "EXPANDED"], default="EXPANDED")
+    parser.add_argument("--screenshot", type=Path, help="Capture the renderer and close it after the first stable frames")
+    parser.add_argument("--mode", choices=["AGENT", "COLLAPSED", "COMPACT", "EXPANDED"], default="AGENT")
     parser.add_argument("--show", action="store_true", help="Show an already running widget")
     parser.add_argument("--hide", action="store_true", help="Hide an already running widget")
     parser.add_argument("--settings", action="store_true", help="Open settings on an already running widget")
@@ -402,20 +404,45 @@ def main(argv: list[str] | None = None) -> int:
             print("JARVIS no esta ejecutandose en el puerto IPC indicado.")
             return 1
 
+    if args.demo:
+        if args.no_launch:
+            parser.error("--demo requiere el renderer")
+        launcher = GodotRendererLauncher(godot_binary=args.godot, rendering_method=args.godot_rendering_method)
+        try:
+            command = launcher.command(demo=True, mode=args.mode)
+            if args.screenshot:
+                command.extend(["--screenshot", str(args.screenshot.resolve())])
+            return subprocess.run(command).returncode
+        except FileNotFoundError:
+            print("No se encontró Godot.", file=sys.stderr)
+            return 1
+
     runtime = RuntimeHandle()
-    server = GodotIpcServer(host=args.host, port=args.port)
+    agent_token = secrets.token_hex(32) if args.mode == "AGENT" else None
+    server = GodotIpcServer(
+        host=args.host, port=args.port, agent_token=agent_token, agent_voice=not args.ui_only,
+    )
     proc = None
     last_runtime_diag = 0.0
     runtime_diag_path = ROOT / "artifacts" / "diagnostics" / "godot_runtime_real.csv"
     try:
         host, port = server.start()
+        if agent_token:
+            from main import configurar_logging
+
+            configurar_logging()
         print(f"JARVIS IPC escuchando en {host}:{port}")
         if not args.no_launch:
             launcher = GodotRendererLauncher(godot_binary=args.godot, rendering_method=args.godot_rendering_method)
-            cmd = launcher.command(port=port, demo=args.demo, mode=args.mode)
-            proc = subprocess.Popen(cmd)
+            cmd = launcher.command(port=port, mode=args.mode)
+            if args.screenshot:
+                cmd.extend(["--screenshot", str(args.screenshot.resolve())])
+            renderer_env = os.environ.copy()
+            if agent_token and not args.demo:
+                renderer_env["JARVIS_AGENT_TOKEN"] = agent_token
+            proc = subprocess.Popen(cmd, env=renderer_env)
             print("JARVIS renderer iniciado:", " ".join(cmd))
-        if not (args.ui_only or args.demo):
+        if not (agent_token or args.ui_only or args.demo):
             if args.legacy_stt:
                 os.environ["JARVIS_LEGACY_STT"] = "1"
             else:
@@ -425,6 +452,7 @@ def main(argv: list[str] | None = None) -> int:
             except (ImportError, RuntimeError) as exc:
                 print(f"Audio no disponible: {exc}", file=sys.stderr)
         while proc is None or proc.poll() is None:
+            server.tick_agent()
             if args.runtime_diagnostics and proc is not None and time.monotonic() - last_runtime_diag >= max(0.5, args.runtime_diagnostic_interval):
                 last_runtime_diag = time.monotonic()
                 _write_runtime_diag_row(runtime_diag_path, proc, server, runtime)

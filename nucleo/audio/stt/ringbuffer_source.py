@@ -79,6 +79,10 @@ class RingBufferSttSource:
             logger.debug("Timeout: no se detectó habla en RingBuffer STT.")
             return None
 
+        return self.transcribe(capture, language=language, stop_event=stop_event)
+
+    def transcribe(self, capture: SttCaptureResult, *, language: str = IDIOMA_STR, stop_event=None) -> str | None:
+        """Transcribe an already captured phrase through the existing provider."""
         if stop_event is not None and stop_event.is_set():
             return None
         try:

@@ -395,6 +395,7 @@ class Cerebro:
 
             resultado_nlp = analizar(texto_crudo)
             route_res = intelligence_router.route(texto_crudo, nlp_result=resultado_nlp)
+            bus.emitir("agent.route", {"route": route_res.route_type.value})
             if route_res.route_type in {
                 RouteType.MATH,
                 RouteType.LOCAL_KNOWLEDGE,

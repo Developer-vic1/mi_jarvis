@@ -15,3 +15,9 @@
 5. Integra la rama en develop cuando pasen sus pruebas de aceptación.
 
 Mantén la documentación compartida en esta carpeta. Guarda los ajustes privados de asistentes, editores y sesiones en el entorno local. Excluye datos personales, muestras de audio y modelos descargados.
+
+## Skills de trabajo
+
+- Usa Caveman e i-have-adhd para comunicar el estado, priorizar el siguiente paso y reducir texto repetido. Conserva el detalle técnico en código, pruebas e informes.
+- En tareas de interfaz, usa UI UX Pro Max cuando esté disponible y añade skills de diseño, accesibilidad o motion design según su aporte. Aplica las referencias aprobadas y comprueba el resultado dentro del producto.
+- Mantén la instalación y configuración de skills en el entorno local. Registra aquí solo las reglas compartidas.

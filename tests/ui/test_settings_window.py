@@ -50,10 +50,12 @@ def test_settings_window_responsive_autowrap_and_scroll():
 
 def test_settings_window_100_cycles_stress_test():
     """Ejecuta la prueba de estrés de 100 aperturas y cierres en Godot headless."""
+    import shutil
     import subprocess
-    godot_bin = "/usr/local/bin/godot"
-    if not Path(godot_bin).exists():
-        pytest.skip("Godot binary no disponible en /usr/local/bin/godot")
+
+    godot_bin = shutil.which("godot")
+    if not godot_bin:
+        pytest.skip("Godot no está en PATH")
 
     cmd = [
         godot_bin,

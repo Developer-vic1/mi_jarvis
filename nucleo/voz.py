@@ -286,10 +286,6 @@ def _reproducir_tts(texto: str) -> None:
         _tts_active = True
         _last_tts_text = texto
 
-    # Notificar a la UI que Jarvis está hablando
-    bus.emitir(Eventos.HABLANDO, {"texto": texto})
-    bus.emitir(Eventos.VOICE_STARTED, {"texto": texto})
-
     if not os.path.exists(MODELO_VOZ):
         logger.warning("Modelo de voz no encontrado: %s", MODELO_VOZ)
         with _proc_lock:
@@ -322,6 +318,8 @@ def _reproducir_tts(texto: str) -> None:
                 stderr=subprocess.DEVNULL,
             )
 
+        bus.emitir(Eventos.HABLANDO, {"texto": texto})
+        bus.emitir(Eventos.VOICE_STARTED, {"texto": texto})
         piper.stdout.close()
         piper.stdin.write(texto.encode("utf-8"))
         piper.stdin.close()
