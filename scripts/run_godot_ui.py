@@ -461,13 +461,16 @@ def main(argv: list[str] | None = None) -> int:
         if isinstance(exc, FileNotFoundError) and not args.no_launch and proc is None:
             print("No se encontró Godot. Prueba python main.py --text para la consola.", file=sys.stderr)
             return 1
-        if exc.errno in {98, 10048} or getattr(exc, "winerror", None) == 10048:
+        if exc.errno in {98, 10048} or getattr(exc, "winerror", None) in {10013, 10048}:
             try:
-                send_control_command("request_status", host=args.host, port=args.port)
+                current = send_control_command("request_status", host=args.host, port=args.port)
+            except (OSError, ValueError):
+                current = None
+            if current and current.get("renderer") == "godot_primary":
                 print("JARVIS ya está ejecutándose.")
                 return 0
-            except OSError:
-                raise
+            print("No se pudo reservar el puerto IPC local de JARVIS.", file=sys.stderr)
+            return 1
         raise
     except KeyboardInterrupt:
         print("Deteniendo JARVIS.")

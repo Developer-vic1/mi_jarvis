@@ -10,6 +10,7 @@ from __future__ import annotations
 import hmac
 import json
 import math
+import os
 import re
 import socket
 import socketserver
@@ -305,12 +306,17 @@ def _clamp01(value: float) -> float:
 
 
 class _GodotTcpServer(socketserver.ThreadingTCPServer):
-    allow_reuse_address = True
+    allow_reuse_address = os.name != "nt"
     daemon_threads = True
 
     def __init__(self, server_address, handler_cls, bridge: "GodotIpcServer") -> None:
         super().__init__(server_address, handler_cls)
         self.bridge = bridge
+
+    def server_bind(self) -> None:
+        if os.name == "nt":
+            self.socket.setsockopt(socket.SOL_SOCKET, socket.SO_EXCLUSIVEADDRUSE, 1)
+        super().server_bind()
 
 
 class _GodotIpcHandler(socketserver.StreamRequestHandler):

@@ -103,6 +103,25 @@ def test_server_rejects_non_localhost_bind():
         GodotIpcServer(host="0.0.0.0")
 
 
+def test_running_server_owns_port_and_stop_releases_it():
+    first = _renderer_server(event_bus=EventBus(), port=0)
+    host, port = first.start()
+    second = _renderer_server(event_bus=EventBus(), host=host, port=port)
+    try:
+        with pytest.raises(OSError):
+            second.start()
+        with socket.create_connection((host, port), timeout=2) as client:
+            with client.makefile("rb") as reader:
+                assert _recv_json(reader)["type"] == "hello"
+    finally:
+        first.stop()
+        second.stop()
+    try:
+        assert second.start() == (host, port)
+    finally:
+        second.stop()
+
+
 def test_server_broadcasts_audio_and_state_messages():
     bus = EventBus()
     server = _renderer_server(event_bus=bus, port=0)
