@@ -1,0 +1,39 @@
+{
+  "phase": "F2-E",
+  "branch": "feature/nlu-in-domain-data",
+  "state": "BLOQUEADA",
+  "previous_review_base": "c9dee47be54b3c244530bca291faf9b1e845fe2b",
+  "candidate": "02aa99d1bb9872b33cf6d78057c0f8b839a1267e",
+  "windows": {
+    "tests": 778,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 4,
+    "passed": 774,
+    "seconds": 70.459
+  },
+  "targeted_mango": {
+    "tests": 8,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 8,
+    "seconds": 0.212
+  },
+  "deselected_by_explicit_no_training_request": [
+    "test_f2_11_f2_12_f2_14_numerical_smoke_ephemeral",
+    "test_f2_17_f2_18_normalization_and_frozen_relevance"
+  ],
+  "inherited_skips": [
+    "OpenWakeWord deferred by owner",
+    "Linux .desktop",
+    "AF_UNIX for Linux",
+    "GTK/PyGObject Linux"
+  ],
+  "executed_dataset_commands": 0,
+  "B1_B2_B3_fit_runs": 0,
+  "training_rows_approved": 0,
+  "public_utterances": 0,
+  "pending_acceptance_criteria_unchanged": true,
+  "next_acquisition_authorized": false
+}

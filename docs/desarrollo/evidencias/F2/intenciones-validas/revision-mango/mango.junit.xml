@@ -1,0 +1,13 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="8" time="0.212" timestamp="2026-12-20T13:04:32.170228-04:00">
+    <testcase classname="tests.f2.test_mango_review" name="test_review_receipt_is_fixed_and_cannot_authorize_training[columns_allowed-value0]" time="0.003" />
+    <testcase classname="tests.f2.test_mango_review" name="test_review_receipt_is_fixed_and_cannot_authorize_training[max_rows-101]" time="0.001" />
+    <testcase classname="tests.f2.test_mango_review" name="test_review_receipt_is_fixed_and_cannot_authorize_training[original_split-test]" time="0.001" />
+    <testcase classname="tests.f2.test_mango_review" name="test_review_receipt_is_fixed_and_cannot_authorize_training[training_approved-True]" time="0.001" />
+    <testcase classname="tests.f2.test_mango_review" name="test_review_receipt_is_fixed_and_cannot_authorize_training[revision-main]" time="0.001" />
+    <testcase classname="tests.f2.test_mango_review" name="test_review_receipt_is_fixed_and_cannot_authorize_training[declared_license-unknown]" time="0.001" />
+    <testcase classname="tests.f2.test_mango_review" name="test_verified_artifact_reads_only_instruction_and_never_exceeds_100" time="0.059" />
+    <testcase classname="tests.f2.test_mango_review" name="test_review_deduplicates_and_preserves_constraints_without_authority" time="0.007" />
+  </testsuite>
+</testsuites>
