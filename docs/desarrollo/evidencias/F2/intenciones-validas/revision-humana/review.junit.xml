@@ -1,0 +1,31 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="26" time="1.041" timestamp="2026-12-20T20:26:48.621336-04:00">
+    <testcase classname="tests.f2.test_human_review" name="test_prepare_and_apply_four_explicit_decisions_with_evidence" time="0.060" />
+    <testcase classname="tests.f2.test_human_review" name="test_blank_sheet_and_missing_attestation_do_not_generate_decisions" time="0.020" />
+    <testcase classname="tests.f2.test_human_review" name="test_sheet_tampering_or_unscoped_decision_is_rejected[fields0-human_review_frozen_fields_changed]" time="0.022" />
+    <testcase classname="tests.f2.test_human_review" name="test_sheet_tampering_or_unscoped_decision_is_rejected[fields1-human_review_frozen_fields_changed]" time="0.014" />
+    <testcase classname="tests.f2.test_human_review" name="test_sheet_tampering_or_unscoped_decision_is_rejected[fields2-human_review_note_required]" time="0.018" />
+    <testcase classname="tests.f2.test_human_review" name="test_sheet_tampering_or_unscoped_decision_is_rejected[fields3-human_review_correction_fields]" time="0.014" />
+    <testcase classname="tests.f2.test_human_review" name="test_sheet_tampering_or_unscoped_decision_is_rejected[fields4-human_review_correction_required]" time="0.022" />
+    <testcase classname="tests.f2.test_human_review" name="test_partial_attested_batch_can_approve_explicit_replacement_and_detect_edits" time="0.040" />
+    <testcase classname="tests.f2.test_human_review" name="test_guided_review_does_not_write_without_final_confirmation" time="0.011" />
+    <testcase classname="tests.f2.test_human_review" name="test_guided_teaching_initially_stays_pending" time="0.013" />
+    <testcase classname="tests.f2.test_human_review" name="test_guided_teaching_refused_consent_creates_no_record" time="0.004" />
+    <testcase classname="tests.f2.test_human_review" name="test_leakage_audit_links_aliases_and_shared_human_groups" time="0.001" />
+    <testcase classname="tests.f2.test_teachings" name="test_annotation_valid_but_f1_rejects_it_as_operational_args" time="0.001" />
+    <testcase classname="tests.f2.test_teachings" name="test_negation_and_compatibility_cannot_indicate_a_ready_action" time="0.001" />
+    <testcase classname="tests.f2.test_teachings" name="test_teaching_and_correction_are_local_append_only" time="0.027" />
+    <testcase classname="tests.f2.test_teachings" name="test_invalid_teaching_cannot_write_review_records[change0]" time="0.006" />
+    <testcase classname="tests.f2.test_teachings" name="test_invalid_teaching_cannot_write_review_records[change1]" time="0.006" />
+    <testcase classname="tests.f2.test_teachings" name="test_invalid_teaching_cannot_write_review_records[change2]" time="0.013" />
+    <testcase classname="tests.f2.test_teachings" name="test_invalid_teaching_cannot_write_review_records[change3]" time="0.006" />
+    <testcase classname="tests.f2.test_teachings" name="test_invalid_teaching_cannot_write_review_records[change4]" time="0.007" />
+    <testcase classname="tests.f2.test_teachings" name="test_invalid_teaching_cannot_write_review_records[change5]" time="0.006" />
+    <testcase classname="tests.f2.test_teachings" name="test_invalid_teaching_cannot_write_review_records[change6]" time="0.006" />
+    <testcase classname="tests.f2.test_teachings" name="test_input_bound_and_git_tree_are_enforced" time="0.006" />
+    <testcase classname="tests.f2.test_teachings" name="test_cli_accepts_json_and_never_echoes_text" time="0.499" />
+    <testcase classname="tests.f2.test_teachings" name="test_teaching_module_has_no_executor_network_or_learning_import" time="0.009" />
+    <testcase classname="tests.f2.test_teachings" name="test_consolidation_reports_conflict_and_holdout_without_text_or_merge" time="0.002" />
+  </testsuite>
+</testsuites>

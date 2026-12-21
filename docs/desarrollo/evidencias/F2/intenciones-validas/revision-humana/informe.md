@@ -34,3 +34,13 @@ Se compararon 486 candidatos con los 76 borradores de evaluación por coincidenc
 No se localizó un extracto oficial de AgentNet que cumpla el límite y la proyección. El [resultado de búsqueda y alternativa](agentnet-metadatos.md) documenta los punteros verificados. No se descargaron archivos del corpus.
 
 **F2-E sigue bloqueada.** El reglamento, las políticas F0, los contratos F1 y los criterios de evaluación siguen vigentes. B1, B2 y B3 no se ajustaron ni se inició F3.
+
+## Regresión de Windows
+
+Con Godot 4.6.3, la regresión aislada dio **818 aprobadas, 0 fallos** y la selección focalizada **26 aprobadas**. Se verificaron los cuatro tipos de decisión, la atestación explícita, el rechazo de una fila alterada, la integridad del recibo, la no captura sin consentimiento y los detectores de solapamiento. Las decisiones de prueba usaron fixtures temporales.
+
+**Omitidas por entorno (4).** OpenWakeWord y tres casos de Linux que requieren aplicaciones .desktop, sockets Unix o GTK/PyGObject.
+
+**Excluidas deliberadamente (2).** test_f2_11_f2_12_f2_14_numerical_smoke_ephemeral y test_f2_17_f2_18_normalization_and_frozen_relevance ajustan B1 o B2 con fixtures. Siguen en el repositorio.
+
+[JUnit focalizado](review.junit.xml) · [JUnit de Windows](windows.junit.xml) · [Resultados por entorno](pruebas.json)
