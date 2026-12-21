@@ -126,5 +126,10 @@
     "file": "revision-es2bash/propuesta-massive-volumen.json",
     "finished": true
   },
-  "next_proposal": null
+  "next_proposal": {
+    "source_id": "agentnet",
+    "purpose": "sanitized_metadata_only",
+    "approved": false,
+    "file": "consolidacion-semantica/propuesta-agentnet.json"
+  }
 }

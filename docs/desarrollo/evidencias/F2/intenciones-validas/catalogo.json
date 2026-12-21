@@ -1,6 +1,6 @@
 {
   "schema_version": 1,
-  "state": "massive_volume_local_review_completed_f2_blocked",
+  "state": "semantic_review_consolidated_f2_blocked",
   "base_f2_reference": "6e95bd9797b0c21bc399e006a8c6126c8e0250db",
   "branch_base": "4d76ce05c615a414634708274c70c3b33300ec66",
   "target_real_in_domain": 1250,
@@ -171,7 +171,8 @@
       "sha256": "9bb101e8373cd8cd1316f29d53c938b378f96aae1f09776a32bcc27454a0184d",
       "language": "en",
       "evaluation_disposition": "metadata_reference_only",
-      "reason": "El fichero de metadatos supera el límite de 16 MiB del importador. Haría falta un extracto oficial autorizado sin imágenes, trazas, instrucciones de ejecución ni datos personales. No se adquirió contenido multimedia ni metadatos de filas."
+      "reason": "El fichero de metadatos supera el límite de 16 MiB del importador. Haría falta un extracto oficial autorizado sin imágenes, trazas, instrucciones de ejecución ni datos personales. No se adquirió contenido multimedia ni metadatos de filas.",
+      "limited_metadata_review_proposal": "consolidacion-semantica/propuesta-agentnet.json"
     },
     {
       "source_id": "nl2bash",
@@ -201,5 +202,14 @@
       "reason": "Documentación de uso, no solicitudes humanas ni corpus de entrenamiento. Solo vocabulario e información de referencia para revisión."
     }
   ],
-  "local_massive_utterances_reviewed_in_this_scope": 93
+  "local_massive_utterances_reviewed_in_this_scope": 93,
+  "local_consolidation": {
+    "summary": "consolidacion-semantica/consolidacion.json",
+    "pools": {
+      "seed": 160,
+      "positive_draft": 285,
+      "evaluation_draft": 76
+    },
+    "training_approved": false
+  }
 }

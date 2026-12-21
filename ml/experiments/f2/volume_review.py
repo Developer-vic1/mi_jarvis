@@ -180,7 +180,7 @@ def audit_volume(sampled, seeds: list[str], oos: list[dict]) -> tuple[list[dict]
         if type(text) is not str or not 0 < len(text.strip()) <= 2_048 or SENSITIVE.search(normalized(text)):
             raise ValueError("invalid_massive_volume_review_text")
         judgment, reason, family = VOLUME[record_id]
-        evidence = judgment.record(family=family, entities=audio_entities(text, judgment))
+        evidence = judgment.record(family=family, entities=audio_entities(text, judgment), text=text)
         finger = _fingerprint(text)
         duplicate = _collision(finger, batch_refs)
         seed_hit = _collision(finger, seed_refs)

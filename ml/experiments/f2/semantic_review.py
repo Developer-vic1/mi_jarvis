@@ -2,44 +2,12 @@
 
 from __future__ import annotations
 
-from dataclasses import dataclass
 import re
 
 from nucleo.platform_tools.registry import REGISTRY
 
 from .mango_review import folded
-
-
-@dataclass(frozen=True)
-class Judgment:
-    intent: str | None
-    domain: str
-    fit: str
-    parameters: str
-    mode: str = "request"
-    polarity: str = "positive"
-    related_contract: str | None = None
-    missing: tuple[str, ...] = ()
-    clarification: tuple[str, ...] = ()
-    platform: str = "runtime_unverified"
-
-    def record(self, *, family: str, entities: list[dict]) -> dict:
-        spec = REGISTRY.specs[self.related_contract] if self.related_contract else None
-        return {
-            "schema_version": 1, "semantic_intent": self.intent, "domain": self.domain,
-            "mode": self.mode, "polarity": self.polarity, "entities": entities,
-            "f1_contract_reference": self.related_contract, "contract_fit": self.fit,
-            "parameter_status": self.parameters, "missing_parameters": list(self.missing),
-            "platform": self.platform if spec else "not_applicable",
-            "reference_platforms": list(spec.platforms) if spec else [],
-            "required_grant": spec.grant if spec else None,
-            "reference_requires_confirmation": spec.requires_confirmation if spec else None,
-            "reference_risk": spec.risk if spec else None,
-            "permission_status": "not_evaluated",
-            "execution_status": "blocked_review_only", "action_authorized": False,
-            "clarification": list(self.clarification), "semantic_family_candidate": family,
-            "review_status": "pending_human_review", "training_approved": False,
-        }
+from .semantic_contract import Judgment
 
 
 def _audio(intent, fit, parameters, tool=None, **fields):
@@ -199,4 +167,4 @@ def previous_semantics(text, reason):
     entities = _spans(text, _FILE, "filename_mention") + _spans(text, _LINES, "line_slice_mention")
     if judgment.related_contract == "apps.open":
         entities += _spans(text, re.compile(r"\b(?:Spotify|Flatpak)\b", re.I), "application_or_platform_mention")
-    return judgment.record(family=family, entities=entities)
+    return judgment.record(family=family, entities=entities, text=text)

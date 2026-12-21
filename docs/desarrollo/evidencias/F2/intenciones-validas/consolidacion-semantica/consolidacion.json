@@ -1,0 +1,376 @@
+{
+  "pools": {
+    "seed": 160,
+    "positive_draft": 285,
+    "evaluation_draft": 76
+  },
+  "external_candidate_counts": {
+    "massive_priority": 5,
+    "massive_relative": 26,
+    "retrospective": 10
+  },
+  "family_counts": {
+    "seed": 80,
+    "positive_draft": 20
+  },
+  "prior_seed_spans_verified": 38,
+  "flags": {
+    "legacy_intent_without_F1_reference": 65,
+    "granted_inventory_vs_all_installed": 1,
+    "absolute_value_without_unit": 4,
+    "mute_vs_power_off": 1,
+    "availability_vs_live_confirmation": 1,
+    "timing_or_confirmation_context": 2,
+    "shutdown_vs_sign_out": 1,
+    "restart_vs_startup": 3
+  },
+  "flagged_ids": {
+    "SYN-NLU-011": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-012": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-013": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-014": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-015": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-026": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-027": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-028": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-029": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-030": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-031": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-032": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-033": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-034": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-035": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-046": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-047": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-048": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-049": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-050": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-056": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-057": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-058": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-059": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-060": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-061": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-062": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-063": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-064": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-065": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-066": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-067": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-068": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-069": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-070": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-071": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-072": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-073": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-074": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-075": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-076": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-077": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-078": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-079": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-080": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-081": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-082": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-083": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-084": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-085": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-086": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-087": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-088": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-089": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-090": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-091": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-092": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-093": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-094": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-095": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-096": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-097": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-098": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-099": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "SYN-NLU-100": [
+      "legacy_intent_without_F1_reference"
+    ],
+    "pos-draft-006": [
+      "granted_inventory_vs_all_installed"
+    ],
+    "pos-draft-167": [
+      "absolute_value_without_unit"
+    ],
+    "pos-draft-170": [
+      "absolute_value_without_unit"
+    ],
+    "pos-draft-173": [
+      "absolute_value_without_unit"
+    ],
+    "pos-draft-179": [
+      "absolute_value_without_unit"
+    ],
+    "pos-draft-183": [
+      "mute_vs_power_off"
+    ],
+    "pos-draft-249": [
+      "availability_vs_live_confirmation"
+    ],
+    "pos-draft-257": [
+      "timing_or_confirmation_context"
+    ],
+    "pos-draft-260": [
+      "shutdown_vs_sign_out"
+    ],
+    "pos-draft-261": [
+      "timing_or_confirmation_context"
+    ],
+    "pos-draft-275": [
+      "restart_vs_startup"
+    ],
+    "pos-draft-278": [
+      "restart_vs_startup"
+    ],
+    "pos-draft-280": [
+      "restart_vs_startup"
+    ]
+  },
+  "by_f1_contract": {
+    "apps.open": {
+      "seed": 5,
+      "flagged": 0,
+      "positive_draft": 15
+    },
+    "windows.focus": {
+      "seed": 5,
+      "flagged": 0,
+      "positive_draft": 15
+    },
+    "files.list": {
+      "seed": 5,
+      "flagged": 0,
+      "positive_draft": 15
+    },
+    "files.read": {
+      "seed": 6,
+      "flagged": 1,
+      "positive_draft": 15
+    },
+    "git.status": {
+      "seed": 5,
+      "flagged": 0,
+      "positive_draft": 15
+    },
+    "git.diff": {
+      "seed": 5,
+      "flagged": 0,
+      "positive_draft": 15
+    },
+    "system.info": {
+      "seed": 4,
+      "flagged": 0,
+      "positive_draft": 15
+    },
+    "apps.list": {
+      "positive_draft": 15,
+      "flagged": 1
+    },
+    "files.create": {
+      "positive_draft": 15,
+      "flagged": 0
+    },
+    "files.copy": {
+      "positive_draft": 15,
+      "flagged": 0
+    },
+    "git.log": {
+      "positive_draft": 15,
+      "flagged": 0
+    },
+    "audio.get": {
+      "positive_draft": 15,
+      "flagged": 0
+    },
+    "audio.set_volume": {
+      "positive_draft": 15,
+      "flagged": 4
+    },
+    "audio.set_mute": {
+      "positive_draft": 15,
+      "flagged": 1
+    },
+    "windows.list": {
+      "positive_draft": 15,
+      "flagged": 0
+    },
+    "windows.active": {
+      "positive_draft": 15,
+      "flagged": 0
+    },
+    "power.probe": {
+      "positive_draft": 15,
+      "flagged": 1
+    },
+    "power.request_shutdown": {
+      "positive_draft": 15,
+      "flagged": 3
+    },
+    "power.request_restart": {
+      "positive_draft": 15,
+      "flagged": 3
+    }
+  },
+  "candidate_links": [],
+  "evaluation_overlap_links": [],
+  "concerns_are_review_candidates": true,
+  "training_rows": 0,
+  "review_approved": 0,
+  "evaluation_draft_sha256": "7516d16ef716b90bcb00a48adb791e479cbd6f56c0cb295aa9598c2c13d2391a",
+  "evaluation_kept_separate": true,
+  "evaluation_frozen": false,
+  "worksheets": {
+    "massive-prioridad-v1.csv": "9063b26d8aed17d7820261a89fc6f4d5fe3ebfca9fc0694572028f5aa4a78bb2",
+    "massive-relativas-semantica-v1.csv": "ac531108c027aedc2a635aaa38127053f3b3c7c97796b6ecaa32212f001c4b05",
+    "retrospectiva-consolidada-v1.csv": "476e6f6649a7e3ff09e62c757853a1cf4b7ccd4d5655f3a26f1046c78c3c2411",
+    "propios-consolidados-v2.csv": "962440ae0fc2fbfaaa07ceaf9ba0fb62dffa43de97a21063045c895a29c0f8b8"
+  },
+  "duplicates_by_kind": {},
+  "contradictory_text_pairs": 0,
+  "evaluation_overlap_by_kind": {},
+  "text_comparison": "NFKD, Unicode casefold, diacritics and punctuation folded, exact or char trigram Jaccard >= .85",
+  "downloaded_corpus_bytes": 0,
+  "operator_teachings_from_fixtures_only": true,
+  "reference_only_portions": {
+    "seed_nlu": 100,
+    "seed_task_routing": 30,
+    "seed_unlabeled": 30,
+    "synthetic_drafts_with_review_flags": 13,
+    "legacy_seed_labels_without_direct_F1_reference": 65,
+    "out_of_domain_evaluation_drafts_preserved": 76
+  }
+}

@@ -4,6 +4,7 @@ from __future__ import annotations
 
 import argparse
 import json
+import sys
 from pathlib import Path
 
 from .massive import inspect_a1
@@ -32,6 +33,11 @@ def main() -> int:
     volume = work.add_parser("review-massive-volume", help="Revisa volumen y silencio del lote local autorizado")
     volume.add_argument("--root", type=Path, required=True)
     volume.add_argument("--receipt", required=True)
+    teaching = work.add_parser("teach-local", help="Registra una enseñanza local desde JSON por entrada estándar")
+    teaching.add_argument("--root", type=Path, required=True)
+    teaching.add_argument("--correction-of")
+    consolidate = work.add_parser("consolidate-semantic", help="Contrasta los borradores fijados y prepara hojas locales")
+    consolidate.add_argument("--root", type=Path, required=True)
     for command in (prepare_oos, record_oos):
         command.add_argument("--root", type=Path, required=True)
         command.add_argument("--receipt", required=True)
@@ -80,6 +86,14 @@ def main() -> int:
             from .volume_review import prepare_review
 
             output = prepare_review(args.root, args.receipt)
+        elif args.command == "teach-local":
+            from .teachings import capture_stdin
+
+            output = capture_stdin(args.root, sys.stdin.buffer, correction_of=args.correction_of)
+        elif args.command == "consolidate-semantic":
+            from .consolidate_review import consolidate
+
+            output = consolidate(args.root)
         else:
             from .oos_review import record_review
 

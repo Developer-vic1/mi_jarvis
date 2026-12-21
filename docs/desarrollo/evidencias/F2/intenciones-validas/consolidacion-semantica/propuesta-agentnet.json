@@ -1,0 +1,61 @@
+{
+  "source_id": "agentnet",
+  "dataset": "xlangai/AgentNet",
+  "source_revision": "d76ee50a63fad81cfdbe576416757d7c2091ed50",
+  "source_card": "https://huggingface.co/datasets/xlangai/AgentNet/blob/d76ee50a63fad81cfdbe576416757d7c2091ed50/README.md",
+  "published_language": "en",
+  "declared_license": "MIT",
+  "attribution": "XLang NLP Lab, Wang et al., OpenCUA: Open Foundations for Computer-Use Agents (arXiv:2508.09123)",
+  "existing_full_metadata_pointer_not_requested": {
+    "path": "meta_data_merged.jsonl",
+    "bytes": 18840344,
+    "sha256": "9bb101e8373cd8cd1316f29d53c938b378f96aae1f09776a32bcc27454a0184d",
+    "reason": "Supera el límite de ingestión de 16 MiB y puede incluir campos no permitidos."
+  },
+  "requested_artifact": {
+    "publisher_preprojected": true,
+    "path": null,
+    "url": null,
+    "sha256": null,
+    "format": "JSONL UTF-8 sin compresión",
+    "max_bytes": 524288,
+    "max_rows": 100,
+    "metadata_allowlist_proposed": [
+      "opaque_task_id",
+      "os_family",
+      "application_family",
+      "desktop_action_category"
+    ]
+  },
+  "priority": [
+    "apps.list",
+    "apps.open",
+    "windows.list",
+    "windows.active",
+    "windows.focus"
+  ],
+  "priority_platform": "Windows",
+  "do_not_include": [
+    "instructions",
+    "task descriptions",
+    "trajectories and code",
+    "reasoning",
+    "screen captures",
+    "URLs",
+    "personal data",
+    "accounts",
+    "session IDs",
+    "actual paths"
+  ],
+  "purpose": "Refinar categorías benignas y detectar huecos de cobertura en solicitudes propias.",
+  "scope": "metadata_reference_only",
+  "download_authorized": false,
+  "training_authorized": false,
+  "new_bytes_downloaded": 0,
+  "gates": [
+    "Confirmar que el editor ofrece un extracto con el esquema propuesto.",
+    "Fijar su URL, revisión, tamaño y SHA-256 exactos y verificar licencia y esquema.",
+    "Pedir autorización de ese único archivo antes de leer bytes.",
+    "Rechazar formatos o campos extra. No automatizar ni ejecutar interacciones."
+  ]
+}
