@@ -38,6 +38,29 @@ def main() -> int:
     teaching.add_argument("--correction-of")
     consolidate = work.add_parser("consolidate-semantic", help="Contrasta los borradores fijados y prepara hojas locales")
     consolidate.add_argument("--root", type=Path, required=True)
+    plans = work.add_parser("prepare-human-review", help="Prepara una página de revisión humana local")
+    save = work.add_parser("record-human-review", help="Registra una hoja completada por una persona")
+    status = work.add_parser("human-review-status", help="Cuenta decisiones verificadas, sin imprimir textos")
+    for command in (plans, save, status):
+        command.add_argument("--root", type=Path, required=True)
+    for command in (plans, save):
+        command.add_argument("--queue", required=True)
+        command.add_argument("--page", type=int, default=1)
+    save.add_argument("--sheet", required=True)
+    save.add_argument("--reviewer", required=True)
+    save.add_argument("--reference", required=True)
+    save.add_argument("--attest-human-review", action="store_true")
+    guided = work.add_parser("teach-guided", help="Abre una sesión manual para una enseñanza auténtica")
+    guided.add_argument("--root", type=Path, required=True)
+    guided.add_argument("--contract")
+    overlap = work.add_parser("audit-review-drafts", help="Comprueba solapamientos con los borradores de evaluación")
+    overlap.add_argument("--root", type=Path, required=True)
+    review = work.add_parser("review-human-guided", help="El operador revisa en terminal y confirma su atestación")
+    review.add_argument("--root", type=Path, required=True)
+    review.add_argument("--queue", required=True)
+    review.add_argument("--page", type=int, default=1)
+    review.add_argument("--reviewer", required=True)
+    review.add_argument("--reference", required=True)
     for command in (prepare_oos, record_oos):
         command.add_argument("--root", type=Path, required=True)
         command.add_argument("--receipt", required=True)
@@ -94,6 +117,35 @@ def main() -> int:
             from .consolidate_review import consolidate
 
             output = consolidate(args.root)
+        elif args.command == "prepare-human-review":
+            from .human_review import prepare
+
+            output = prepare(args.root, args.queue, args.page)
+        elif args.command == "record-human-review":
+            from .human_review import record
+
+            output = record(args.root, args.queue, args.page, args.sheet, reviewer=args.reviewer,
+                            reference=args.reference, attests=args.attest_human_review)
+        elif args.command == "human-review-status":
+            from .human_review import status
+
+            output = status(args.root)
+        elif args.command == "teach-guided":
+            from .teaching_session import guided
+
+            if not sys.stdin.isatty():
+                raise ValueError("guided_teaching_requires_terminal")
+            output = guided(args.root, args.contract)
+        elif args.command == "audit-review-drafts":
+            from .review_overlap import audit_drafts
+
+            output = audit_drafts(args.root)
+        elif args.command == "review-human-guided":
+            from .human_review import guided_review
+
+            if not sys.stdin.isatty():
+                raise ValueError("human_review_requires_terminal")
+            output = guided_review(args.root, args.queue, args.page, reviewer=args.reviewer, reference=args.reference)
         else:
             from .oos_review import record_review
 

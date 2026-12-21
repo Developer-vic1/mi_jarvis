@@ -1,0 +1,231 @@
+{
+  "phase": "F2-E",
+  "state": "BLOQUEADA",
+  "based_on": "a6097d03ccb2cefedaa78aa738a95d4680e0e7a1",
+  "queue_pages": {
+    "massive": {
+      "rows": 5,
+      "worksheets": [
+        {
+          "worksheet": "massive-01-747017e232.csv",
+          "sha256": "747017e2321cba1ec07a311987fe5367c9765c57a7e47ed0ce985637340faa42",
+          "rows": 5
+        }
+      ]
+    },
+    "retrospectiva": {
+      "rows": 10,
+      "worksheets": [
+        {
+          "worksheet": "retrospectiva-01-5eac7887cb.csv",
+          "sha256": "5eac7887cbc54edf14a55fba89a3a0673b9de008f07b9437b06725031c5c6786",
+          "rows": 10
+        }
+      ]
+    },
+    "relativas": {
+      "rows": 26,
+      "worksheets": [
+        {
+          "worksheet": "relativas-01-dc1a1bd197.csv",
+          "sha256": "dc1a1bd197535ee712986b0f1074a872a6a8b5d9b154b857ac1655edf52feb35",
+          "rows": 15
+        },
+        {
+          "worksheet": "relativas-02-8af73dd02f.csv",
+          "sha256": "8af73dd02fb12e37e96af385f9397fe1ae8aba0437b8663bd475791f7a08876a",
+          "rows": 11
+        }
+      ]
+    },
+    "aclaraciones": {
+      "rows": 13,
+      "worksheets": [
+        {
+          "worksheet": "aclaraciones-01-745cdb51f1.csv",
+          "sha256": "745cdb51f13e66ffb9cebc69f2cfc0446c8266da566cd16109be39afc3dabc2c",
+          "rows": 13
+        }
+      ]
+    },
+    "semillas": {
+      "rows": 160,
+      "worksheets": [
+        {
+          "worksheet": "semillas-01-a7254e9f97.csv",
+          "sha256": "a7254e9f97087762f9d51b704ef58f2b024424de25251bce982183b824b9fc60",
+          "rows": 15
+        },
+        {
+          "worksheet": "semillas-02-0d132d8c01.csv",
+          "sha256": "0d132d8c01625a5653721a8624c87e5a7f0930da2805837a1e6a91ef11165f95",
+          "rows": 15
+        },
+        {
+          "worksheet": "semillas-03-874c7d54bb.csv",
+          "sha256": "874c7d54bbe567bba2d45352e75faa7530292ea17c19a5cb0b22b2b547a3c0f1",
+          "rows": 15
+        },
+        {
+          "worksheet": "semillas-04-2a68d798d6.csv",
+          "sha256": "2a68d798d6d99e2772cef0de0e513e937cdf60588e14ad3408e8ec38c2182326",
+          "rows": 15
+        },
+        {
+          "worksheet": "semillas-05-ada0eb418e.csv",
+          "sha256": "ada0eb418e3e7e03f601a4ec91d6f28a549ebd88ecda7de43ee5f23ff5fd0c11",
+          "rows": 15
+        },
+        {
+          "worksheet": "semillas-06-81cbaf0ed5.csv",
+          "sha256": "81cbaf0ed53c8fee85c368e53c81271f8d7822d9da4e2a98497e6cbc9d0daad8",
+          "rows": 15
+        },
+        {
+          "worksheet": "semillas-07-48ac713895.csv",
+          "sha256": "48ac7138951100cccf0a89c116a8db5d1b9e8a941190bbb63144b565c61d4673",
+          "rows": 15
+        },
+        {
+          "worksheet": "semillas-08-80a84a882b.csv",
+          "sha256": "80a84a882b4a3f5ae32b1a7458f1e0dd7654152571496315d5ff24ffc94a603d",
+          "rows": 15
+        },
+        {
+          "worksheet": "semillas-09-5e273dd568.csv",
+          "sha256": "5e273dd568c1bb469c5f119efdd518e6212fb54f2641b6c760d41d2ec4017312",
+          "rows": 15
+        },
+        {
+          "worksheet": "semillas-10-068a1556b5.csv",
+          "sha256": "068a1556b506111179269ed04b9fb21e881529a6384338d0a873381085862c36",
+          "rows": 15
+        },
+        {
+          "worksheet": "semillas-11-1b44c07d83.csv",
+          "sha256": "1b44c07d833348447025ca9be5de3f26b7e097ec473e2757c5e17c833b059674",
+          "rows": 10
+        }
+      ]
+    },
+    "borradores": {
+      "rows": 272,
+      "worksheets": [
+        {
+          "worksheet": "borradores-01-4a0be4d7fa.csv",
+          "sha256": "4a0be4d7fa4a0e38da32e105798060f44efeb410ce219d329a638b9b2c5ca3a7",
+          "rows": 15
+        },
+        {
+          "worksheet": "borradores-02-2bfd1422c0.csv",
+          "sha256": "2bfd1422c0f0bfd925ecef539abc6fe1833c33a6c105ca9b8d09c4efc38f1130",
+          "rows": 15
+        },
+        {
+          "worksheet": "borradores-03-68e863eae9.csv",
+          "sha256": "68e863eae9612b2f72d8f03c5a0a04da380202d55b17229e1c90ee6ac14d6b1f",
+          "rows": 15
+        },
+        {
+          "worksheet": "borradores-04-5e2d9a2d9a.csv",
+          "sha256": "5e2d9a2d9aba91e6b85386a8e72d337f30af77839dc6abb0022c8c628f8100e8",
+          "rows": 15
+        },
+        {
+          "worksheet": "borradores-05-930b41aaba.csv",
+          "sha256": "930b41aaba1ddd530227b6ec124cc4139802cfd8eeb1b6d27ff4643ea144edd2",
+          "rows": 15
+        },
+        {
+          "worksheet": "borradores-06-c459a70c1a.csv",
+          "sha256": "c459a70c1a36ed2b8c90785e4f4fa969c8367513768e319d805cc3bc89b012f3",
+          "rows": 15
+        },
+        {
+          "worksheet": "borradores-07-dca14040c7.csv",
+          "sha256": "dca14040c79583847b66b77864dc2b4b7c5d2ba4f68a23892d88f6c6322eb9e2",
+          "rows": 15
+        },
+        {
+          "worksheet": "borradores-08-83cb4685b7.csv",
+          "sha256": "83cb4685b7f394a591a788330ac758f2e81108f14cc572eed7e86a2daf5fc421",
+          "rows": 15
+        },
+        {
+          "worksheet": "borradores-09-9382a9cae5.csv",
+          "sha256": "9382a9cae5d1ea871744e0274e61c023491041bca5b986593e5ac7c4f97262aa",
+          "rows": 15
+        },
+        {
+          "worksheet": "borradores-10-46780eb224.csv",
+          "sha256": "46780eb22454ccb6439747df38e61438245140ca12d4a06a4eb7afcf3647fbd3",
+          "rows": 15
+        },
+        {
+          "worksheet": "borradores-11-1591ff758e.csv",
+          "sha256": "1591ff758e49c36b8e6765b3e35c95a388632444aaad3c7c8b73359f9504dafe",
+          "rows": 15
+        },
+        {
+          "worksheet": "borradores-12-44f95adc05.csv",
+          "sha256": "44f95adc059a67c438db8d433fc5cb23c74ba27a11b0e8a4eda3ca4828135ae5",
+          "rows": 15
+        },
+        {
+          "worksheet": "borradores-13-2f1f1ed77f.csv",
+          "sha256": "2f1f1ed77f12ebb09f4ccf5ce546f03d08ebcb6b85953320bfc499413fb77545",
+          "rows": 15
+        },
+        {
+          "worksheet": "borradores-14-bc431d4c94.csv",
+          "sha256": "bc431d4c94dc986cba3cfbdbc51d6ac7d7a7fae37b07ef02ff5105735f03d3b0",
+          "rows": 15
+        },
+        {
+          "worksheet": "borradores-15-59c7024305.csv",
+          "sha256": "59c7024305650439f42bbd4050359c892da638beb0ef5013bb754efdc4b4aaad",
+          "rows": 15
+        },
+        {
+          "worksheet": "borradores-16-f7eefdeac7.csv",
+          "sha256": "f7eefdeac75fe8f92ac9d60cbde2147d47765e037706faf244c3fd6031539776",
+          "rows": 15
+        },
+        {
+          "worksheet": "borradores-17-51a5b9b19f.csv",
+          "sha256": "51a5b9b19f483c2125ac52aecb01ecb2ac0e748c07a17e86af31df8f39bdb1ca",
+          "rows": 15
+        },
+        {
+          "worksheet": "borradores-18-2e69344294.csv",
+          "sha256": "2e693442946c4398c066f3e896d1aff7d9dd1e875e86c889d7d0a9d2acf65ca4",
+          "rows": 15
+        },
+        {
+          "worksheet": "borradores-19-1b7912b6e0.csv",
+          "sha256": "1b7912b6e0d2fbe220c2d4a5e2244255a351c318960795917c505b4b68671154",
+          "rows": 2
+        }
+      ]
+    },
+    "ensenanzas": {
+      "rows": 0,
+      "worksheets": []
+    }
+  },
+  "initial_review_candidates": 54,
+  "total_static_candidates": 486,
+  "local_ledger": {
+    "receipts": 0,
+    "records_with_decision": 0,
+    "decisions": {},
+    "semantic_approvals_by_provenance": {},
+    "semantic_approvals_by_contract": {},
+    "operator_teaching_events": 0,
+    "training_eligible": 0
+  },
+  "data_downloaded_bytes": 0,
+  "published_utterances": 0,
+  "review_approval_is_training_permission": false,
+  "independent_evaluation_frozen": false
+}

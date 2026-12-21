@@ -1,0 +1,10 @@
+{
+  "review_candidates": 486,
+  "evaluation_drafts": 76,
+  "candidate_links": [],
+  "method": "exact, char trigram Jaccard >= .85, conservative lexical alias overlap >= .80, shared reviewed family",
+  "evaluation_sha256": "7516d16ef716b90bcb00a48adb791e479cbd6f56c0cb295aa9598c2c13d2391a",
+  "independent_human_holdout_frozen": false,
+  "verified_real_partitions": 0,
+  "training_performed": false
+}
