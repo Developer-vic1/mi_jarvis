@@ -1,0 +1,25 @@
+<?xml version='1.0' encoding='utf-8'?>
+<testsuites name="pytest tests">
+  <testsuite name="pytest" errors="0" failures="0" skipped="0" tests="20" time="0.838" timestamp="2026-12-20T20:17:27.373923-04:00">
+    <testcase classname="tests.f2.test_teachings" name="test_annotation_valid_but_f1_rejects_it_as_operational_args" time="0.004" />
+    <testcase classname="tests.f2.test_teachings" name="test_negation_and_compatibility_cannot_indicate_a_ready_action" time="0.002" />
+    <testcase classname="tests.f2.test_teachings" name="test_teaching_and_correction_are_local_append_only" time="0.047" />
+    <testcase classname="tests.f2.test_teachings" name="test_invalid_teaching_cannot_write_review_records[change0]" time="0.005" />
+    <testcase classname="tests.f2.test_teachings" name="test_invalid_teaching_cannot_write_review_records[change1]" time="0.007" />
+    <testcase classname="tests.f2.test_teachings" name="test_invalid_teaching_cannot_write_review_records[change2]" time="0.007" />
+    <testcase classname="tests.f2.test_teachings" name="test_invalid_teaching_cannot_write_review_records[change3]" time="0.006" />
+    <testcase classname="tests.f2.test_teachings" name="test_invalid_teaching_cannot_write_review_records[change4]" time="0.006" />
+    <testcase classname="tests.f2.test_teachings" name="test_invalid_teaching_cannot_write_review_records[change5]" time="0.009" />
+    <testcase classname="tests.f2.test_teachings" name="test_invalid_teaching_cannot_write_review_records[change6]" time="0.006" />
+    <testcase classname="tests.f2.test_teachings" name="test_input_bound_and_git_tree_are_enforced" time="0.006" />
+    <testcase classname="tests.f2.test_teachings" name="test_cli_accepts_json_and_never_echoes_text" time="0.516" />
+    <testcase classname="tests.f2.test_teachings" name="test_teaching_module_has_no_executor_network_or_learning_import" time="0.008" />
+    <testcase classname="tests.f2.test_teachings" name="test_consolidation_reports_conflict_and_holdout_without_text_or_merge" time="0.001" />
+    <testcase classname="tests.f2.test_semantic_dataset_review" name="test_review_permission_is_read_only_and_local" time="0.002" />
+    <testcase classname="tests.f2.test_semantic_dataset_review" name="test_artifact_must_verify_before_parsing" time="0.029" />
+    <testcase classname="tests.f2.test_semantic_dataset_review" name="test_metadata_selection_caps_each_category_and_never_selects_held_out" time="0.002" />
+    <testcase classname="tests.f2.test_semantic_dataset_review" name="test_relative_absolute_clarification_and_negation_are_distinct" time="0.001" />
+    <testcase classname="tests.f2.test_semantic_dataset_review" name="test_file_semantics_are_independent_of_root_and_platform_permissions" time="0.001" />
+    <testcase classname="tests.f2.test_semantic_dataset_review" name="test_review_holds_duplicates_and_oos_collisions_without_leaking_text" time="0.002" />
+  </testsuite>
+</testsuites>

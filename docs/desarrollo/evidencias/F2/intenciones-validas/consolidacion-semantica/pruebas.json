@@ -1,0 +1,67 @@
+{
+  "candidate": "6e46bc163cb575c49755909081baf6f0c64b74ce",
+  "base": "081c8af79f8afd7485ee0c55bb339f112ed797a0",
+  "branch": "feature/nlu-in-domain-data",
+  "phase": "F2-E",
+  "state": "BLOQUEADA",
+  "environment": {
+    "os": "Windows 11 10.0.26300",
+    "python": "3.14.11",
+    "pytest": "9.2.0",
+    "godot": "4.6.3.stable.official.7d41c59c4",
+    "pyarrow_lab": "26.0.1"
+  },
+  "targeted": {
+    "tests": 20,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 0,
+    "passed": 20,
+    "seconds": 0.838
+  },
+  "windows": {
+    "tests": 810,
+    "failures": 0,
+    "errors": 0,
+    "skipped": 4,
+    "passed": 806,
+    "seconds": 69.015
+  },
+  "windows_omitted": [
+    {
+      "test": "tests.audio.test_wake_word.test_discover_openwakeword_base_model_real_installation",
+      "reason": "could not import 'openwakeword': No module named 'openwakeword'"
+    },
+    {
+      "test": "tests.test_aplicaciones.TestIndiceApps.test_construir_indice_no_vacio",
+      "reason": "Requiere aplicaciones .desktop de Linux"
+    },
+    {
+      "test": "tests.test_final_producto.test_single_instance_segunda_invocacion_activa_existente",
+      "reason": "Requiere sockets Unix"
+    },
+    {
+      "test": "tests.test_final_producto.test_nucleo_visual_estados_minimos_si_hay_display",
+      "reason": "could not import 'gi': No module named 'gi'"
+    }
+  ],
+  "windows_deliberately_deselected": [
+    {
+      "test": "test_f2_11_f2_12_f2_14_numerical_smoke_ephemeral",
+      "reason": "Ajusta B1 y B2 con fixtures."
+    },
+    {
+      "test": "test_f2_17_f2_18_normalization_and_frozen_relevance",
+      "reason": "Ajusta B2 con fixtures."
+    }
+  ],
+  "criteria_and_F0_F1_contracts_changed": false,
+  "new_data_download_bytes": 0,
+  "training_rows_added": 0,
+  "evaluation_rows_added": 0,
+  "tools_executed_from_captured_teachings": 0,
+  "fit_runs_B1_B2_B3": 0,
+  "private_worksheets_outside_git": true,
+  "user_records_collected": 0,
+  "collector_exercised_with_fixtures": true
+}

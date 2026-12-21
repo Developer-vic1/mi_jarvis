@@ -27,3 +27,18 @@ El [recolector manual](recolector-local.md) guarda una enseñanza o corrección 
 La [propuesta limitada](propuesta-agentnet.json) contempla hasta 100 filas y 512 KiB de metadatos prefiltrados por el editor para inventario y apertura de aplicaciones, listado, foco y ventana activa. Se verificó únicamente la ficha pública fijada. MIT es la licencia declarada, con atribución a XLang NLP Lab y Wang et al., OpenCUA. El corpus está en inglés y la proyección propuesta solo orientaría la taxonomía. El archivo oficial completo de metadatos supera 16 MiB. La propuesta depende de encontrar un extracto oficial con esquema, revisión y SHA-256 fijados, y de una autorización específica. No se descargó ningún archivo del corpus. [Ficha fijada de AgentNet](https://huggingface.co/datasets/xlangai/AgentNet/blob/d76ee50a63fad81cfdbe576416757d7c2091ed50/README.md) · [OpenCUA](https://arxiv.org/abs/2508.09123)
 
 **F2-E permanece bloqueada.** No se modificaron las políticas F0, los contratos F1, la taxonomía de entrenamiento, los pesos ni los criterios de aceptación. No se aprobaron filas ni se asignaron nuevos splits.
+
+## Regresión Windows
+
+Con Python 3.14.11 y Godot 4.6.3 se registraron **806 pruebas aprobadas, 0 fallos**, y **20 aprobadas** en la ejecución focalizada. Esta última incluyó el CLI con una entrada ficticia, la corrección de un evento inmutable y el rechazo de una anotación semántica al usarla como argumentos F1. Se usó un directorio de regresión aislado.
+
+**Omitidas por el entorno (4).** OpenWakeWord diferido y tres casos Linux sobre aplicaciones .desktop, sockets Unix y GTK/PyGObject.
+
+**Excluidas deliberadamente (2).** test_f2_11_f2_12_f2_14_numerical_smoke_ephemeral y test_f2_17_f2_18_normalization_and_frozen_relevance ajustan B1 o B2 con fixtures. Quedaron fuera solo de esta regresión.
+
+```powershell
+python -m pytest -q tests/f2/test_teachings.py tests/f2/test_semantic_dataset_review.py
+python -m pytest -q -rs -k "not test_f2_11_f2_12_f2_14_numerical_smoke_ephemeral and not test_f2_17_f2_18_normalization_and_frozen_relevance"
+```
+
+[JUnit focalizado](semantic.junit.xml) · [JUnit Windows](windows.junit.xml) · [Resultados y omisiones](pruebas.json)
